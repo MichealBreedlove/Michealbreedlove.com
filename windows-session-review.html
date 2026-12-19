@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content="Micheal Breedlove" />
+        <title>Matching Windows logon sessions | Micheal Breedlove</title>
+        <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/mb-windows.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Two sign-ins. Which session ended? A simulated Windows event review." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/mb-windows.png" />
+        <meta name="twitter:image:alt" content="Two sign-ins. Which session ended? A simulated Windows event review." />
+        <meta name="description" content="A simulated Wazuh review comparing Windows Security events 4624 and 4634. Match logon IDs to see which session actually ended." />
+        <link rel="canonical" href="https://www.michealbreedlove.com/windows-session-review.html" />
+        <meta property="og:title" content="Matching Windows logon sessions | Micheal Breedlove" />
+        <meta property="og:description" content="A simulated Wazuh review comparing Windows Security events 4624 and 4634. Match logon IDs to see which session actually ended." />
+        <meta property="og:url" content="https://www.michealbreedlove.com/windows-session-review.html" />
+        <meta property="og:type" content="article" />
+
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/windows-session-review.html#article","url":"https://www.michealbreedlove.com/windows-session-review.html","headline":"Matching Windows logon sessions","description":"A simulated Wazuh review comparing Windows Security events 4624 and 4634. Match logon IDs to see which session actually ended.","image":"https://www.michealbreedlove.com/assets/og/mb-windows.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Windows Security","Event correlation","Wazuh"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <style>
+            .work-story {
+                width: min(100% - 2.5rem, 49rem);
+                margin: 0 auto;
+                padding: clamp(1.5rem, 5vw, 3rem) 0 3.5rem;
+                color: #334155;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+            }
+            .work-story .work-tools, .work-story .work-links {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: .7rem 1rem;
+            }
+            .work-story .work-tools { margin-bottom: 2rem; font-size: .9rem; }
+            .work-story .btn-copy-link { min-height: 2.35rem; color: #334155; border-color: #cbd5e1; }
+            .work-story .work-label {
+                color: #1e40af;
+                margin: 0 0 .55rem;
+                font-weight: 700;
+                font-size: .8rem;
+                text-transform: uppercase;
+                letter-spacing: .07em;
+            }
+            .work-story h1, .work-story h2 { text-wrap: balance; font-weight: 800; }
+            .work-story h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+            .work-story h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 .9rem; }
+            .work-story p { max-width: 71ch; }
+            .work-story .work-intro { margin: 1.1rem 0 0; font-size: 1.125rem; max-width: 65ch; }
+            .work-story section { margin-top: 2rem; padding: 1.8rem 0 0; border-top: 1px solid #d7e0ea; }
+            .work-story section > :last-child { margin-bottom: 0; }
+            .work-story a { font-weight: 600; text-underline-offset: .18em; color: #1d4ed8; }
+            .work-story a:hover { color: #1e3a8a; }
+            .work-story .work-panel {
+                padding: clamp(1rem, 3vw, 1.6rem);
+                border: 1px solid #d7e0ea;
+                border-radius: .8rem;
+                background: #fff;
+                margin: 1.25rem 0;
+            }
+            .work-story .work-panel > :last-child { margin-bottom: 0; }
+            .work-story .work-panel figcaption { font-size: .9rem; font-weight: 700; margin-bottom: .85rem; }
+            .work-story .work-links { padding-top: 1.5rem; border-top: 1px solid #d7e0ea; margin-top: 2rem; font-size: .94rem; }
+            .work-story .work-note { font-size: .92rem; color: #475569; }
+            .work-story code { color: #1342a3; }
+            .work-story strong { color: #0f172a; }
+            @media print {
+                .work-story .work-tools, .work-story .work-links, .navbar { display: none; }
+                .work-story { width: 100%; padding: 0; line-height: 1.4; font-size: 10.5pt; }
+                .work-story h1 { font-size: 22pt; }
+                .work-story h2 { font-size: 14pt; }
+                .work-story .work-intro { font-size: 11pt; }
+                .work-story section { margin-top: .9rem; padding-top: .8rem; }
+                .work-story .work-panel { break-inside: avoid; }
+            }
+            .work-verdict { border-left: .22rem solid #2563eb; padding-left:1.1rem; margin-top:1.2rem }
+            .sessions { margin-block:1.1rem; border-block:1px solid #dce4ef; }
+            .sessions li { padding:.9rem 0; display:grid; grid-template-columns:6.25rem 1fr; align-items:baseline; gap:.3rem .5rem; border-bottom:1px solid #dce4ef; }
+            .sessions li:last-child { border:0; }
+            .sessions time { font:600 .95rem Consolas,monospace; color:#1e40af; }
+            .sessions small { display:block; color:#465c76; margin-top:.15rem; }
+            .sessions span { color:#112745; font-weight:700; }
+            .sessions li[hidden] { display:none; }
+            .window-options { display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.8rem; }
+            .window-options button { color:#16459c; font-size:.91rem; font-weight:700; padding:.55rem .9rem; border-radius:.5rem; border:1px solid #a4bada; background:white; min-height:44px; }
+            .window-options button[aria-pressed="true"] { color:white; background:#174eb0; border-color:#174eb0; }
+            .window-options button:focus-visible {outline:3px solid #b6560d;outline-offset:3px}
+            .window-options button:hover { border-color:#143250; }
+            #assessment { padding:.8rem 1rem; background:#eaf3ff; border-radius:.45rem; color:#163c71; }
+            @media(max-width:520px){.sessions li {grid-template-columns:1fr}.work-story .work-panel { padding:.95rem } }
+            @media print {.window-options {display:none}.sessions li[hidden]{display:grid}}
+        </style>
+    <link rel="stylesheet" href="/css/portfolio.css">
+    </head>
+    <body class="d-flex flex-column h-100 bg-light">
+        <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
+        <main class="flex-shrink-0" id="page-main">
+            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+            <article class="work-story">
+                <div class="work-tools">
+                    <a href="/projects.html"><span aria-hidden="true">← </span>All projects</a>
+                    <button type="button" class="btn-copy-link" onclick="copyPageLink(this)" aria-label="Copy a link to this case study"><i class="bi bi-link-45deg me-1" aria-hidden="true"></i>Copy link</button>
+                </div>
+                <header>
+                    <p class="work-label">Windows Security &nbsp; / &nbsp; Simulated Wazuh review</p>
+                    <h1>Two sign-ins. Which session ended?</h1>
+                    <p class="work-intro">A remote sign-in is followed by a logoff less than two minutes later. The account and computer match. The session IDs tell a different story.</p>
+                    <p class="work-note">All records are fictional. This exercise models an alert review using Windows event fields. No live Wazuh alert or employee activity is shown.</p>
+                </header>
+                <section aria-labelledby="question">
+                    <h2 id="question">The alert I’m reviewing</h2>
+                    <p>Suppose Wazuh flags a remote interactive sign-in at 15:02 UTC for <code>demo-operator</code> on <code>WIN-LAB</code>. My first question is whether the logoff at 15:04 belongs to that session. I’d check the source computer’s Security log alongside the alert.</p>
+                    <figure class="work-panel">
+                        <figcaption>Windows Security &nbsp; / &nbsp; December 10, 2026 · UTC</figcaption>
+                        <p class="work-note">Each event is for the same account and computer, with no intervening restart. Filter by the target logon ID to pair the events.</p>
+                        <div class="window-options" role="group" aria-label="Show events for a logon ID" hidden>
+                            <button type="button" data-logon="all" aria-pressed="true">All events</button>
+                            <button type="button" data-logon="0x71A" aria-pressed="false">0x71A</button>
+                            <button type="button" data-logon="0x842" aria-pressed="false">0x842</button>
+                        </div>
+                        <ol class="sessions list-unstyled">
+                            <li data-id="0x71A"><time datetime="2026-12-10T15:02:11Z">15:02:11</time><div><span>Remote interactive sign-in</span><small>Event 4624 &nbsp; · &nbsp; Type 10 &nbsp; · &nbsp; <code>0x71A</code></small></div></li>
+                            <li data-id="0x842"><time datetime="2026-12-10T15:03:20Z">15:03:20</time><div><span>Network sign-in</span><small>Event 4624 &nbsp; · &nbsp; Type 3 &nbsp; · &nbsp; <code>0x842</code></small></div></li>
+                            <li data-id="0x842"><time datetime="2026-12-10T15:04:02Z">15:04:02</time><div><span>Network session ends</span><small>Event 4634 &nbsp; · &nbsp; Type 3 &nbsp; · &nbsp; <code>0x842</code></small></div></li>
+                            <li data-id="0x71A"><time datetime="2026-12-10T15:11:11Z">15:11:11</time><div><span>Remote interactive session ends</span><small>Event 4634 &nbsp; · &nbsp; Type 10 &nbsp; · &nbsp; <code>0x71A</code></small></div></li>
+                        </ol>
+                        <p id="assessment" role="status" aria-atomic="true">Four events cover two sessions. The first logoff ends the second session.</p>
+                        <a href="/assets/proof/windows-sessions.csv" download>Download the four sample records (CSV)</a>
+                    </figure>
+                </section>
+                <section aria-labelledby="review">
+                    <h2 id="review">Why the first logoff is the wrong match</h2>
+                    <p>Windows records a successful logon as event <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624">4624</a> and the end of a session as <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4634">4634</a>. I paired each event on the same computer using <code>TargetLogonId</code>. I’d check the boot time first because Windows can reuse an ID after a restart.</p>
+                    <p><strong>The network session lasted 42 seconds.</strong> Both records use type 3 and ID <code>0x842</code>. That accounts for the logoff at 15:04:02.</p>
+                    <p><strong>The remote interactive session lasted nine minutes.</strong> The matching type 10 logoff for <code>0x71A</code> arrived at 15:11:11. These records show the session’s lifetime. They don’t say what the person did or whether access was authorized.</p>
+                </section>
+                <section aria-labelledby="decision">
+                    <h2 id="decision">What I’d hand to the next analyst</h2>
+                    <div class="work-verdict"><p class="work-label">Open pending access verification</p>
+                    <p>Review the full 15:02–15:12 UTC window for <code>WIN-LAB</code>. Confirm the source device and approved support window with the account owner. Escalate immediately if the owner denies the session or related activity is unexpected.</p></div>
+                    <p>Before relying on missing events, I’d check whether the <a href="https://github.com/MichealBreedlove/aegis-cluster-mcp">Wazuh agent was reporting</a> and whether its <a href="https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/configuring-log-collection/configuration.html">event collection settings</a> included the Security channel. A quiet alert list alone can’t establish that no other activity occurred.</p>
+                </section>
+                <div class="work-links"><a href="/auth-log-review.html">Review the Linux sign-ins →</a><a href="/contact.html">Contact Micheal</a></div>
+                <script>
+                (() => {
+                    const group = document.querySelector('.window-options');
+                    const records = Array.from(document.querySelectorAll('.sessions li'));
+                    const choices = Array.from(group.querySelectorAll('button'));
+                    const note = document.querySelector('#assessment');
+                    const overview = note.textContent;
+                    for (const button of choices) button.addEventListener('click', () => {
+                        const id = button.dataset.logon;
+                        for (const option of choices) option.setAttribute('aria-pressed', String(option === button));
+                        const selected = records.filter(row => id === 'all' || row.dataset.id === id);
+                        for (const row of records) row.hidden = !selected.includes(row);
+                        if (id === 'all') { note.textContent = overview; return; }
+                        const times = selected.map(row => Date.parse(row.querySelector('time').dateTime));
+                        const sec = (times[1] - times[0]) / 1000;
+                        note.textContent = id + ' · ' + (id === '0x71A' ? 'Remote interactive' : 'Network') + ' session · ' + (sec % 60 === 0 ? String(sec/60) + ' minutes' : String(sec) + ' seconds') + ' from logon to logoff.';
+                    });
+                    group.hidden = false;
+                })();
+                </script>
+            </article>
+        </main>
+        <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/scripts.js"></script>
+    </body>
+</html>

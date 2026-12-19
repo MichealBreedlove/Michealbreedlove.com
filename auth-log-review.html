@@ -5,22 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="author" content="Micheal Breedlove" />
         <title>Reviewing failed SSH sign-ins | Micheal Breedlove</title>
+        <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/mb-ssh.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Five failed SSH sign-ins and one successful login. A synthetic exercise." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/mb-ssh.png" />
+        <meta name="twitter:image:alt" content="Five failed SSH sign-ins and one successful login. A synthetic exercise." />
         <meta name="description" content="How I would investigate five failed SSH sign-ins and a later success from a different address. A synthetic case with my Bash log analyzer and Wazuh integration." />
         <link rel="canonical" href="https://www.michealbreedlove.com/auth-log-review.html" />
         <meta property="og:title" content="Reviewing failed SSH sign-ins | Micheal Breedlove" />
         <meta property="og:description" content="How I would investigate five failed SSH sign-ins and a later success from a different address. A synthetic case with my Bash log analyzer and Wazuh integration." />
         <meta property="og:url" content="https://www.michealbreedlove.com/auth-log-review.html" />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://www.michealbreedlove.com/assets/profile-800.png" />
-        <meta property="og:image:alt" content="Micheal Breedlove" />
-        <meta name="twitter:card" content="summary" />
+
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/auth-log-review.html#article","url":"https://www.michealbreedlove.com/auth-log-review.html","headline":"Reviewing failed SSH sign-ins","description":"How I would investigate five failed SSH sign-ins and a later success from a different address. A synthetic case with my Bash log analyzer and Wazuh integration.","image":"https://www.michealbreedlove.com/assets/profile-800.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Security operations","Authentication log analysis","Wazuh","Linux","SSH"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/auth-log-review.html#article","url":"https://www.michealbreedlove.com/auth-log-review.html","headline":"Reviewing failed SSH sign-ins","description":"How I would investigate five failed SSH sign-ins and a later success from a different address. A synthetic case with my Bash log analyzer and Wazuh integration.","image":"https://www.michealbreedlove.com/assets/og/mb-ssh.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Security operations","Authentication log analysis","Wazuh","Linux","SSH"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
         <style>
             .work-story {
                 width: min(100% - 2.5rem, 49rem);
@@ -152,10 +157,17 @@
 
                 <section aria-labelledby="tooling">
                     <h2 id="tooling">What my tools can tell me</h2>
-                    <p>My <a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/scripts/log_analysis.sh">Bash log analyzer</a> counts failed SSH attempts by source IPv4 address. For this sample, the first address meets the default threshold of five failures. The successful login falls outside that count. I’d miss it if I only reviewed the summary.</p>
+                    <p>My <a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/scripts/log_analysis.sh">Bash log analyzer</a> counts failed SSH attempts by source IPv4 address. For this sample, the first address meets the default threshold of five failures. The accepted key appears in the session count. I need the detailed log to see that it came from a different address.</p>
                     <p>I’d use my <a href="https://github.com/MichealBreedlove/aegis-cluster-mcp">Wazuh integration</a> to check agent status and recent alerts for this host, then compare them with the source logs. A gap in reporting would limit what I could conclude from a quiet dashboard.</p>
                 </section>
 
+                <section aria-labelledby="reproduce">
+                    <h2 id="reproduce">Run the same six records</h2>
+                    <p>From the root of <a href="https://github.com/MichealBreedlove/security-toolkit">Security Toolkit</a>, run this command in Bash. It reads the <a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/tests/fixtures/ssh-signins.log">included sample</a> without touching the machine’s own sign-in logs.</p>
+                    <pre><code>bash scripts/log_analysis.sh --file tests/fixtures/ssh-signins.log --verbose</code></pre>
+                    <p><strong>Expected result</strong> &nbsp; Five failures, one source at the threshold and one accepted session. The two addresses must stay distinct.</p>
+                    <p>A category with zero matches used to stop the script before it printed a report. The <a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/tests/test_log_analysis.py">regression tests</a> now exercise these records and an empty log. <a href="https://github.com/MichealBreedlove/security-toolkit/actions/runs/50471257602">See the test run</a>.</p>
+                </section>
                 <section aria-labelledby="call">
                     <h2 id="call">What would change my decision</h2>
                     <p>I’d compare the accepted key’s fingerprint in the full log with the account’s authorized keys and confirm the session with the owner through a trusted channel. I’d also review subsequent privileged commands and any changes to authorized keys.</p>
@@ -167,7 +179,7 @@
                     </div>
                 </section>
                 <div class="work-links">
-                    <a href="/press-farm.html">Next project &nbsp; / &nbsp; PRESS Farm <span aria-hidden="true">→</span></a>
+                    <a href="/windows-session-review.html">Next exercise &nbsp; / &nbsp; Windows sessions <span aria-hidden="true">→</span></a>
                     <a href="/contact.html">Contact Micheal</a>
                 </div>
             </article>
