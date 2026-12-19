@@ -1,0 +1,6 @@
+---
+layout: null
+---
+{% comment %}Public share link. Keep one source for the case study, one canonical search URL and a distinct preview for sites with an older cached image.{% endcomment %}
+{% capture project %}{% include_relative auth-log-review.html %}{% endcapture %}
+{{ project | replace: 'property="og:url" content="https://www.michealbreedlove.com/auth-log-review.html"', 'property="og:url" content="https://www.michealbreedlove.com/linux-sign-in-review.html"' }}

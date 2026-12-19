@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-node lab | Code and recovery tests</title>
+<meta name="description" content="Review my Windows and Linux lab on GitHub. Start with the architecture, then inspect a DNS trace and the results of a 30-trial recovery test.">
+<link rel="canonical" href="https://www.michealbreedlove.com/lab-code.html">
+<meta property="og:title" content="My four-node lab | Code and recovery tests">
+<meta property="og:description" content="Windows and Linux lab documentation, a controlled DNS exercise and a file recovery drill.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.michealbreedlove.com/lab-code.html">
+<meta property="og:image" content="https://www.michealbreedlove.com/assets/og/mb-lab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monitoring and recovery in a four-node Windows and Linux lab.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/mb-lab.png">
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="stylesheet" href="/css/portfolio.css">
+<style>.labskip{position:absolute;left:1rem;top:-10rem;padding:.7rem;background:white}.labskip:focus{top:.5rem;z-index:20}.mbarticle header h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.1;text-wrap:balance}.mbarticle code{overflow-wrap:anywhere}.mbarticle .mbacts a{flex:0 1 auto}</style>
+</head>
+<body><a class="labskip" href="#page-main">Skip to content</a>
+<nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+<main id="page-main" class="mbhome"><div class="mbframe">
+<article class="mbarticle">
+<header><p class="mbkicker">Personal lab &nbsp; / &nbsp; Windows and Linux</p><h1>Inside my four-node lab</h1>
+<p class="mbintro">I use this lab to practice troubleshooting, monitoring and recovery. The repository documents how the machines work together. Two small tests show what I check when something fails.</p>
+<div class="mbacts"><a href="https://github.com/MichealBreedlove/Lab">Open the lab on GitHub ↗</a><a href="/ai-cluster.html">See the architecture →</a></div></header>
+<section><h2>Where do I start when a service slows down?</h2><p>I compare the response time with the work running on the same machine. When a request took more than two seconds, I traced the slowdown to competing GPU workloads. After I stopped the competing process, response time fell below half a second.</p>
+<div class="mbrowlinks"><a href="/assets/proof/postmortem-example.md">Read the incident report</a><a href="https://github.com/MichealBreedlove/Lab/blob/main/OBSERVABILITY.md">Monitoring notes</a></div></section>
+<section><h2>Did the DNS server reply?</h2><p>A timeout and a server error call for different follow-up checks. I used two local endpoints to generate five messages with fictional data and scripted outcomes. The first request timed out, the second returned <code>SERVFAIL</code> and the third succeeded.</p>
+<div class="mbrowlinks"><a href="https://github.com/MichealBreedlove/security-toolkit/tree/main/examples/loopback">Inspect the five messages</a><a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/examples/loopback/decoded.tsv">Read the TShark output</a></div></section>
+<section><h2>Can I trust the newest backup?</h2><p>In a 30-trial exercise with a fictional file, the test recovered an older version in all 20 fallback trials. When neither copy passed validation, it preserved the existing file. The test covers one configuration file. Full service recovery needs separate checks.</p>
+<div class="mbrowlinks"><a href="https://github.com/MichealBreedlove/gitops-backup-system/blob/main/docs/restore-fallback.md">Review the results</a><a href="/case-study-gitops-backups.html">Backup workflow</a></div></section>
+</article></div></main>
+<footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
+</body></html>

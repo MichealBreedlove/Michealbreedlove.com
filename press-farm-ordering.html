@@ -1,0 +1,6 @@
+---
+layout: null
+---
+{% comment %}Public share link. Keep one source for the case study, one canonical search URL and a distinct preview for sites with an older cached image.{% endcomment %}
+{% capture project %}{% include_relative press-farm.html %}{% endcapture %}
+{{ project | replace: 'property="og:url" content="https://www.michealbreedlove.com/press-farm.html"', 'property="og:url" content="https://www.michealbreedlove.com/press-farm-ordering.html"' }}
