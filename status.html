@@ -55,6 +55,8 @@
                             <div class="card-body p-4 text-center">
                                 <span id="overall-dot" class="d-inline-block rounded-circle bg-secondary me-2" style="width:12px;height:12px;"></span>
                                 <span id="overall-status" class="fw-bolder">Snapshot pending</span>
+                                <div class="small mt-2">The weekly collector counts its own machine locally and pings the other three. A missing reply can have several causes, including name resolution, routing or a blocked ping. This check cannot establish whether a machine is powered off.</div>
+                                <details class="small mt-2"><summary>Follow-up on December 19, 2026</summary><p class="mt-2 mb-0">A separate check could not resolve the three remote names from the environment available for testing. The published measurement is unchanged. The next step is to verify name resolution from the collector before checking individual services.</p></details>
                                 <div id="overall-note" class="small text-muted mt-1" style="display:none;"></div>
                                 <div id="measured-note" class="small text-muted mt-1" style="display:none;"></div>
                             </div>
@@ -86,21 +88,21 @@
                                 <div class="row g-2 small">
                                     <div class="col-md-6">
                                         <div class="d-flex justify-content-between py-1">
-                                            <span><span class="d-inline-block rounded-circle bg-success me-2" style="width:8px;height:8px;"></span>Jasper</span>
+                                            <span>Jasper</span>
                                             <span class="text-muted">i9-13900K · RTX 4090 · 64 GB</span>
                                         </div>
                                         <div class="d-flex justify-content-between py-1">
-                                            <span><span class="d-inline-block rounded-circle bg-success me-2" style="width:8px;height:8px;"></span>Nova</span>
+                                            <span>Nova</span>
                                             <span class="text-muted">N305 · 32 GB DDR5</span>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="d-flex justify-content-between py-1">
-                                            <span><span class="d-inline-block rounded-circle bg-success me-2" style="width:8px;height:8px;"></span>Mira</span>
+                                            <span>Mira</span>
                                             <span class="text-muted">i7-2600K · 16 GB</span>
                                         </div>
                                         <div class="d-flex justify-content-between py-1">
-                                            <span><span class="d-inline-block rounded-circle bg-success me-2" style="width:8px;height:8px;"></span>Orin</span>
+                                            <span>Orin</span>
                                             <span class="text-muted">2× Xeon E5-2667v4 · 16 GB ECC</span>
                                         </div>
                                     </div>
@@ -188,11 +190,11 @@
                                     <div class="row g-3 mb-3">
                                         <div class="col-6 col-md-3 text-center">
                                             <div id="cd-nodes" class="display-6 fw-bolder text-primary">—</div>
-                                            <div class="small text-muted">Nodes Online</div>
+                                            <div class="small text-muted">Reachable at last check</div>
                                         </div>
                                         <div class="col-6 col-md-3 text-center">
-                                            <div id="cd-status" class="display-6 fw-bolder text-success">—</div>
-                                            <div class="small text-muted">Status at last check</div>
+                                            <div id="cd-status" class="display-6 fw-bolder text-muted">—</div>
+                                            <div class="small text-muted">Reachability</div>
                                         </div>
                                         <div class="col-6 col-md-3 text-center">
                                             <div id="cd-completed" class="display-6 fw-bolder text-primary">—</div>
@@ -302,6 +304,7 @@
                 .then(d => {
                     if (d.last_updated) {
                         document.getElementById('overall-status').textContent = d.nodes_online + ' of ' + d.nodes_total + ' nodes reachable at last check';
+                        document.getElementById('overall-dot').className = 'd-inline-block rounded-circle me-2 ' + (d.nodes_online === d.nodes_total ? 'bg-success' : 'bg-warning');
                         const snapDate = d.last_updated.slice(0, 10);
                         document.getElementById('page-updated').textContent = snapDate;
                         const ageDays = Math.floor((Date.now() - new Date(d.last_updated + 'Z').getTime()) / 86400000);
@@ -316,7 +319,7 @@
                             document.getElementById('overall-dot').className = 'd-inline-block rounded-circle bg-secondary me-2';
                             document.getElementById('overall-status').textContent = 'Archived Snapshot';
                             const note = document.getElementById('overall-note');
-                            note.textContent = 'Metrics below reflect the last published cluster snapshot (' + snapDate + '), not live state.';
+                            note.textContent = 'The last reachability check is archived (' + snapDate + ').';
                             note.style.display = 'block';
                         }
                     }
@@ -334,15 +337,16 @@
                     document.getElementById('cluster-dash').style.display = 'block';
                     document.getElementById('cd-nodes').textContent = d.nodes_online + '/' + d.nodes_total;
                     const statusEl = document.getElementById('cd-status');
-                    statusEl.textContent = d.cluster_status;
+                    statusEl.textContent = d.nodes_online === d.nodes_total ? 'All' : d.nodes_online > 0 ? 'Partial' : 'None';
                     statusEl.className = 'display-6 fw-bolder ' + (d.cluster_status === 'Healthy' ? 'text-success' : 'text-warning');
                     document.getElementById('cd-completed').textContent = d.queue.completed_24h;
                     document.getElementById('cd-docs').textContent = d.knowledge.shared_documents;
                     const nodesList = document.getElementById('cd-nodes-list');
                     d.nodes.forEach(n => {
-                        const color = n.status === 'Online' ? 'success' : n.status === 'Degraded' ? 'warning' : 'danger';
+                        const color = n.status === 'Online' ? 'success' : 'warning';
+                        const label = n.status !== 'Online' ? 'No reply' : n.name === 'Jasper' ? 'Local' : 'Reply';
                         nodesList.innerHTML += '<div class="col-md-6"><div class="d-flex justify-content-between py-1">' +
-                            '<span><span class="d-inline-block rounded-circle bg-' + color + ' me-2" style="width:8px;height:8px;"></span>' + n.name + '</span>' +
+                            '<span><span class="d-inline-block rounded-circle bg-' + color + ' me-2" style="width:8px;height:8px;"></span>' + n.name + ' · ' + label + '</span>' +
                             '<span class="text-muted">' + n.role + '</span></div></div>';
                     });
                     document.getElementById('cd-adaptive').innerHTML = d.orchestrator.adaptive_routing_enabled

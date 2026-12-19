@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRESS Farm · Recovering from a failed save | Micheal Breedlove</title>
+  <meta name="description" content="A 26-second simulated harvest pick list and text walkthrough showing immediate feedback, a failed save, and a successful retry.">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#16372e;background:#f1f7f2;font:1.04rem/1.55 system-ui,sans-serif}
+    main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+    a{color:#0d5946;font-weight:650;text-underline-offset:.2em}
+    a:focus-visible,video:focus-visible{outline:3px solid #994700;outline-offset:5px}
+    header{margin:2.5rem 0 1.5rem}
+    header span,.key,.tally{font:700 .88rem/1.45 ui-monospace,Consolas,monospace}
+    header span,.key{color:#105b47;letter-spacing:.065em;text-transform:uppercase}
+    h1,h2,h3{letter-spacing:-.035em;line-height:1.13;color:#0c352e}
+    h1{font-size:clamp(2.2rem,6vw,3.5rem);margin:.6rem 0 1rem;max-width:21ch}
+    h2{font-size:clamp(1.7rem,4vw,2.2rem);margin:2.3rem 0 1.3rem}
+    h3{font-size:1.4rem;margin:.9rem 0 .6rem}
+    p{margin:0;max-width:68ch}
+    video{display:block;background:#0c352e;border-radius:.8rem;width:100%;height:auto;aspect-ratio:16/9}
+    nav,.key,.tally{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+    nav{margin:1rem 0}
+    ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+    li{padding:clamp(1rem,3vw,1.5rem);border:1px solid #c9ded2;background:#fff;border-radius:1rem;display:flex;flex-direction:column}
+    li p{margin-bottom:1.25rem}
+    .state{background:#eef7f3;color:#204a40;margin-top:auto;border-radius:.55rem;padding:1rem;font-size:.96rem}
+    .error .state{background:#fff2e6;color:#7d3610}
+    .tally{margin-bottom:.5rem}
+    .bar{flex:1;min-width:3rem;border-radius:1rem;background:#cfdfd9}
+    .bar i{display:block;border-radius:inherit;height:.46rem;background:#11674f}
+    footer{padding:1rem 0 2rem}
+    @media print{video,nav,footer,main>a{display:none}body{background:white}li{break-inside:avoid}main,header{padding:0;margin:0}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="/press-farm.html#farm-demo">← Try the PRESS Farm demo</a>
+  <header>
+    <span>PRESS Farm · Simulated order</span>
+    <h1>What happens when a pick fails to save?</h1>
+    <p>I built the pick list so a farm worker can see each tap immediately and trust the saved count. This 26-second walkthrough recreates the public demo with fictional orders and simulated delays.</p>
+  </header>
+  <video controls playsinline preload="none" width="1280" height="720" poster="press-farm-poster.webp" aria-label="Simulated harvest pick list, failed save and retry" aria-describedby="format">
+    <source src="press-farm-demo.mp4" type="video/mp4">
+    <a href="press-farm-demo.mp4">Open the MP4</a> or read the walkthrough below.
+  </video>
+  <nav aria-label="Walkthrough formats">
+    <a href="#steps">Read the six steps</a>
+    <a href="press-farm-demo.mp4" download>Download video (340 KB)</a>
+  </nav>
+  <p id="format">The video is silent. Each step below includes the on-screen captions and a description of what changes in the pick list.</p>
+  <section aria-labelledby="steps">
+    <h2 id="steps">Pick list walkthrough</h2>
+    <ol role="list">
+      <li>
+        <div class="key"><span>Step 1</span><span>00:00</span></div>
+        <h3>A slow connection.</h3>
+        <p>Each tap used to reload the order. In the field, that took 7–9 seconds.</p>
+        <div class="state">
+          <div class="tally">0 of 3 picked <span class="bar" aria-hidden="true"><i style="width:0%"></i></span></div>
+          The list starts with three unchecked items.
+        </div>
+      </li>
+      <li>
+        <div class="key"><span>Step 2</span><span>00:05</span></div>
+        <h3>Check the basil.</h3>
+        <p>The checkmark appears right away. The count waits for the save to succeed.</p>
+        <div class="state">
+          <div class="tally">1 of 3 picked <span class="bar" aria-hidden="true"><i style="width:33.333333333333336%"></i></span></div>
+          Lemon basil stays checked after the save.
+        </div>
+      </li>
+      <li>
+        <div class="key"><span>Step 3</span><span>00:10</span></div>
+        <h3>What if the save fails?</h3>
+        <p>The radishes briefly look picked. Watch the checkmark and the count.</p>
+        <div class="state">
+          <div class="tally">1 of 3 picked <span class="bar" aria-hidden="true"><i style="width:33.333333333333336%"></i></span></div>
+          “Simulate a failed save” checks Radishes. The count stays at one.
+        </div>
+      </li>
+      <li class="error">
+        <div class="key"><span>Step 4</span><span>00:13.5</span></div>
+        <h3>Keep the last save.</h3>
+        <p>The radishes return to the list. The basil stays checked. Only one pick is saved.</p>
+        <div class="state">
+          <div class="tally">1 of 3 picked <span class="bar" aria-hidden="true"><i style="width:33.333333333333336%"></i></span></div>
+          An error message asks the picker to try the checkbox again.
+        </div>
+      </li>
+      <li>
+        <div class="key"><span>Step 5</span><span>00:18</span></div>
+        <h3>Try the radishes again.</h3>
+        <p>I tap the same box. This time the save succeeds and the count advances to two.</p>
+        <div class="state">
+          <div class="tally">2 of 3 picked <span class="bar" aria-hidden="true"><i style="width:66.66666666666667%"></i></span></div>
+          Radishes now stay checked alongside the basil.
+        </div>
+      </li>
+      <li>
+        <div class="key"><span>Step 6</span><span>00:22</span></div>
+        <h3>All three picks saved.</h3>
+        <p>The final tap confirms the squash. The list stays in place through the entire harvest.</p>
+        <div class="state">
+          <div class="tally">3 of 3 picked <span class="bar" aria-hidden="true"><i style="width:100%"></i></span></div>
+          The status reads “Yellow squash marked as picked. All items picked.”
+        </div>
+      </li>
+    </ol>
+  </section>
+  <footer><a href="/press-farm.html#farm-demo">Try a failed save in the interactive demo →</a></footer>
+</main>
+</body>
+</html>
+
