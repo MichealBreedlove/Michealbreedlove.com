@@ -1,117 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PRESS Farm · Recovering from a failed save | Micheal Breedlove</title>
-  <meta name="description" content="A 26-second simulated harvest pick list and text walkthrough showing immediate feedback, a failed save, and a successful retry.">
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;color:#16372e;background:#f1f7f2;font:1.04rem/1.55 system-ui,sans-serif}
-    main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
-    a{color:#0d5946;font-weight:650;text-underline-offset:.2em}
-    a:focus-visible,video:focus-visible{outline:3px solid #994700;outline-offset:5px}
-    header{margin:2.5rem 0 1.5rem}
-    header span,.key,.tally{font:700 .88rem/1.45 ui-monospace,Consolas,monospace}
-    header span,.key{color:#105b47;letter-spacing:.065em;text-transform:uppercase}
-    h1,h2,h3{letter-spacing:-.035em;line-height:1.13;color:#0c352e}
-    h1{font-size:clamp(2.2rem,6vw,3.5rem);margin:.6rem 0 1rem;max-width:21ch}
-    h2{font-size:clamp(1.7rem,4vw,2.2rem);margin:2.3rem 0 1.3rem}
-    h3{font-size:1.4rem;margin:.9rem 0 .6rem}
-    p{margin:0;max-width:68ch}
-    video{display:block;background:#0c352e;border-radius:.8rem;width:100%;height:auto;aspect-ratio:16/9}
-    nav,.key,.tally{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
-    nav{margin:1rem 0}
-    ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
-    li{padding:clamp(1rem,3vw,1.5rem);border:1px solid #c9ded2;background:#fff;border-radius:1rem;display:flex;flex-direction:column}
-    li p{margin-bottom:1.25rem}
-    .state{background:#eef7f3;color:#204a40;margin-top:auto;border-radius:.55rem;padding:1rem;font-size:.96rem}
-    .error .state{background:#fff2e6;color:#7d3610}
-    .tally{margin-bottom:.5rem}
-    .bar{flex:1;min-width:3rem;border-radius:1rem;background:#cfdfd9}
-    .bar i{display:block;border-radius:inherit;height:.46rem;background:#11674f}
-    footer{padding:1rem 0 2rem}
-    @media print{video,nav,footer,main>a{display:none}body{background:white}li{break-inside:avoid}main,header{padding:0;margin:0}}
-  </style>
-</head>
-<body>
-<main>
-  <a href="/press-farm.html#farm-demo">← Try the PRESS Farm demo</a>
-  <header>
-    <span>PRESS Farm · Simulated order</span>
-    <h1>What happens when a pick fails to save?</h1>
-    <p>I built the pick list so a farm worker can see each tap immediately and trust the saved count. This 26-second walkthrough recreates the public demo with fictional orders and simulated delays.</p>
-  </header>
-  <video controls playsinline preload="none" width="1280" height="720" poster="press-farm-poster.webp" aria-label="Simulated harvest pick list, failed save and retry" aria-describedby="format">
-    <source src="press-farm-demo.mp4" type="video/mp4">
-    <a href="press-farm-demo.mp4">Open the MP4</a> or read the walkthrough below.
-  </video>
-  <nav aria-label="Walkthrough formats">
-    <a href="#steps">Read the six steps</a>
-    <a href="press-farm-demo.mp4" download>Download video (340 KB)</a>
-  </nav>
-  <p id="format">The video is silent. Each step below includes the on-screen captions and a description of what changes in the pick list.</p>
-  <section aria-labelledby="steps">
-    <h2 id="steps">Pick list walkthrough</h2>
-    <ol role="list">
-      <li>
-        <div class="key"><span>Step 1</span><span>00:00</span></div>
-        <h3>A slow connection.</h3>
-        <p>Each tap used to reload the order. In the field, that took 7–9 seconds.</p>
-        <div class="state">
-          <div class="tally">0 of 3 picked <span class="bar" aria-hidden="true"><i style="width:0%"></i></span></div>
-          The list starts with three unchecked items.
-        </div>
-      </li>
-      <li>
-        <div class="key"><span>Step 2</span><span>00:05</span></div>
-        <h3>Check the basil.</h3>
-        <p>The checkmark appears right away. The count waits for the save to succeed.</p>
-        <div class="state">
-          <div class="tally">1 of 3 picked <span class="bar" aria-hidden="true"><i style="width:33.333333333333336%"></i></span></div>
-          Lemon basil stays checked after the save.
-        </div>
-      </li>
-      <li>
-        <div class="key"><span>Step 3</span><span>00:10</span></div>
-        <h3>What if the save fails?</h3>
-        <p>The radishes briefly look picked. Watch the checkmark and the count.</p>
-        <div class="state">
-          <div class="tally">1 of 3 picked <span class="bar" aria-hidden="true"><i style="width:33.333333333333336%"></i></span></div>
-          “Simulate a failed save” checks Radishes. The count stays at one.
-        </div>
-      </li>
-      <li class="error">
-        <div class="key"><span>Step 4</span><span>00:13.5</span></div>
-        <h3>Keep the last save.</h3>
-        <p>The radishes return to the list. The basil stays checked. Only one pick is saved.</p>
-        <div class="state">
-          <div class="tally">1 of 3 picked <span class="bar" aria-hidden="true"><i style="width:33.333333333333336%"></i></span></div>
-          An error message asks the picker to try the checkbox again.
-        </div>
-      </li>
-      <li>
-        <div class="key"><span>Step 5</span><span>00:18</span></div>
-        <h3>Try the radishes again.</h3>
-        <p>I tap the same box. This time the save succeeds and the count advances to two.</p>
-        <div class="state">
-          <div class="tally">2 of 3 picked <span class="bar" aria-hidden="true"><i style="width:66.66666666666667%"></i></span></div>
-          Radishes now stay checked alongside the basil.
-        </div>
-      </li>
-      <li>
-        <div class="key"><span>Step 6</span><span>00:22</span></div>
-        <h3>All three picks saved.</h3>
-        <p>The final tap confirms the squash. The list stays in place through the entire harvest.</p>
-        <div class="state">
-          <div class="tally">3 of 3 picked <span class="bar" aria-hidden="true"><i style="width:100%"></i></span></div>
-          The status reads “Yellow squash marked as picked. All items picked.”
-        </div>
-      </li>
-    </ol>
-  </section>
-  <footer><a href="/press-farm.html#farm-demo">Try a failed save in the interactive demo →</a></footer>
-</main>
-</body>
-</html>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside PressFarm.io | Screenshots and video</title>
+<meta name="description" content="See the actual PressFarm.io website, from the edible flower index to the farm management menu and planter box form. Explore the ordering app I built for two kitchens.">
+<link rel="canonical" href="https://www.michealbreedlove.com/assets/demo/press-farm-steps.html">
+<meta property="og:image" content="https://www.michealbreedlove.com/assets/demo/pressfarm-card.jpg">
+<meta property="og:title" content="Inside PressFarm.io">
+<meta property="og:description" content="Five screens from the site I built for a culinary farm and two kitchens.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.michealbreedlove.com/assets/demo/pressfarm-card.jpg">
+<link href="/assets/favicon.ico" rel="icon">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#15362e;font:1rem/1.6 system-ui,sans-serif}main{max-width:65rem;padding:clamp(1.15rem,4vw,3.25rem);margin:auto}a{color:#135d4b;text-underline-offset:.18em;font-weight:600}a:focus-visible,video:focus-visible{outline:3px solid #9a5524;outline-offset:5px}h1,h2{font-family:Georgia,serif;font-weight:400;text-wrap:balance}h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.06;letter-spacing:-.04em;margin:2rem 0 1rem}h2{font-size:1.9rem;line-height:1.14;margin:.6rem 0}p{max-width:68ch}video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f8f7f1;border-radius:12px;border:1px solid #d6dcd5;margin:1.65rem 0 1.1rem}nav,footer{display:flex;gap:.75rem 1.45rem;flex-wrap:wrap}section{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(1.25rem,4vw,3.6rem);padding:2.35rem 0;border-top:1px solid #c7d2c8;align-items:center}img{display:block;width:100%;height:auto;border:1px solid #d6dcd5;border-radius:9px}time{font:bold .88rem/1.4 ui-monospace,monospace;color:#22694e}footer{border-top:1px solid #c7d2c8;padding-top:1.5rem}#screens{margin-top:2.35rem}@media(max-width:650px){section{grid-template-columns:1fr;gap:.6rem;padding:1.7rem 0}nav{font-size:.93rem}h2{font-size:1.7rem}}@media print{nav,video,footer{display:none}section{break-inside:avoid}}
+</style></head>
+<body><main>
+<nav aria-label="Project links"><a href="/press-farm.html">← PRESS Farm case study</a><a href="https://pressfarm.io/about">Visit PressFarm.io ↗</a></nav>
+<h1>Inside PressFarm.io</h1>
+<p>I built Press Farm for two restaurant kitchens and the farm I manage. These five views come from the running website. The staff screens show navigation and an empty form, keeping individual orders private.</p>
+<video width="1280" height="720" controls playsinline preload="none" poster="press-farm-poster.webp" aria-label="PressFarm.io screen tour" aria-describedby="format"><source src="press-farm-demo.mp4" type="video/mp4"><a href="press-farm-demo.mp4">Open the video</a></video>
+<nav aria-label="Video options"><a href="#screens">Read the screen descriptions ↓</a><a download href="press-farm-demo.mp4">Download the MP4</a></nav>
+<p id="format">The silent video combines screen captures from December 19, 2026. Select any image below to open it at full size.</p>
+<div id="screens">
+<section aria-labelledby="s0"><div><time datetime="PT0S">00:00</time><h2 id="s0">The farm in Yountville</h2><p>The public page introduces the half-acre farm I manage in Yountville, California.</p></div><a href="pressfarm-about.jpg" aria-label="Open full-size screenshot of the farm in yountville"><img src="pressfarm-about.jpg" alt="Press Farm’s illustrated floral emblem above the words “Half an acre, grown for chefs.”" width="872" height="874" loading="lazy"></a></section>
+<section aria-labelledby="s1"><div><time datetime="PT5S">00:05</time><h2 id="s1">The edible flower index</h2><p>The index pairs squash blossom, nasturtium, borage and calendula with illustrations and flavor notes. The register below lists other flowers by common and botanical name.</p></div><a href="pressfarm-flower-index.jpg" aria-label="Open full-size screenshot of the edible flower index"><img src="pressfarm-flower-index.jpg" alt="The flower index with four botanical illustrations and a two-column register." width="1140" height="1100" loading="lazy"></a></section>
+<section aria-labelledby="s2"><div><time datetime="PT10S">00:10</time><h2 id="s2">From cultivation to delivery</h2><p>The site explains how kitchen requests shape planting and how I harvest for delivery. The page also introduces the two kitchens the farm supplies.</p></div><a href="pressfarm-kitchens.jpg" aria-label="Open full-size screenshot of from cultivation to delivery"><img src="pressfarm-kitchens.jpg" alt="Three illustrated steps for cultivation, harvest and delivery above the PRESS and Under-Study kitchen cards." width="1088" height="1120" loading="lazy"></a></section>
+<section aria-labelledby="s3"><div><time datetime="PT14S">00:14</time><h2 id="s3">Farm management</h2><p>On the staff side, the More menu groups deliveries and weekly updates together. Calendar, reports and settings have separate sections.</p></div><a href="pressfarm-menu.jpg" aria-label="Open full-size screenshot of farm management"><img src="pressfarm-menu.jpg" alt="The More menu groups links under Kitchen, Farm, Finances and Setup." width="792" height="445" loading="lazy"></a></section>
+<section aria-labelledby="s4"><div><time datetime="PT17S">00:17</time><h2 id="s4">A new planter box</h2><p>This form records a bed of flowers or herbs that chefs harvest themselves. The video moves through the empty fields and stops before submission.</p></div><a href="pressfarm-new-box.jpg" aria-label="Open full-size screenshot of a new planter box"><img src="pressfarm-new-box.jpg" alt="An empty New Box form with name, location, size, notes and an Active checkbox." width="824" height="604" loading="lazy"></a></section>
+</div><footer><a href="/press-farm.html#field">How I fixed the slow harvest checklist →</a><a href="/projects.html">All projects</a></footer>
+</main></body></html>
