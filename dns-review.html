@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content="Micheal Breedlove" />
+        <title>Troubleshooting DNS with Wireshark | Micheal Breedlove</title>
+        <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/mb-work.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Micheal Breedlove, security and IT operations projects." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/mb-work.png" />
+        <meta name="twitter:image:alt" content="Micheal Breedlove, security and IT operations projects." />
+        <meta name="description" content="Compare four synthetic DNS packets in Wireshark. Match replies, measure response times and check what a corrected address can prove." />
+        <link rel="canonical" href="https://www.michealbreedlove.com/dns-review.html" />
+        <meta property="og:title" content="Troubleshooting DNS with Wireshark | Micheal Breedlove" />
+        <meta property="og:description" content="Compare four synthetic DNS packets in Wireshark. Match replies, measure response times and check what a corrected address can prove." />
+        <meta property="og:url" content="https://www.michealbreedlove.com/dns-review.html" />
+        <meta property="og:type" content="article" />
+
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/dns-review.html#article","url":"https://www.michealbreedlove.com/dns-review.html","headline":"Troubleshooting DNS with Wireshark","description":"Compare four synthetic DNS packets in Wireshark. Match replies, measure response times and check what a corrected address can prove.","image":"https://www.michealbreedlove.com/assets/og/mb-work.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["DNS","Wireshark","Network troubleshooting"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <style>
+            .work-story {
+                width: min(100% - 2.5rem, 49rem);
+                margin: 0 auto;
+                padding: clamp(1.5rem, 5vw, 3rem) 0 3.5rem;
+                color: #334155;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+            }
+            .work-story .work-tools, .work-story .work-links {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: .7rem 1rem;
+            }
+            .work-story .work-tools { margin-bottom: 2rem; font-size: .9rem; }
+            .work-story .btn-copy-link { min-height: 2.35rem; color: #334155; border-color: #cbd5e1; }
+            .work-story .work-label {
+                color: #1e40af;
+                margin: 0 0 .55rem;
+                font-weight: 700;
+                font-size: .8rem;
+                text-transform: uppercase;
+                letter-spacing: .07em;
+            }
+            .work-story h1, .work-story h2 { text-wrap: balance; font-weight: 800; }
+            .work-story h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+            .work-story h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 .9rem; }
+            .work-story p { max-width: 71ch; }
+            .work-story .work-intro { margin: 1.1rem 0 0; font-size: 1.125rem; max-width: 65ch; }
+            .work-story section { margin-top: 2rem; padding: 1.8rem 0 0; border-top: 1px solid #d7e0ea; }
+            .work-story section > :last-child { margin-bottom: 0; }
+            .work-story a { font-weight: 600; text-underline-offset: .18em; color: #1d4ed8; }
+            .work-story a:hover { color: #1e3a8a; }
+            .work-story .work-panel {
+                padding: clamp(1rem, 3vw, 1.6rem);
+                border: 1px solid #d7e0ea;
+                border-radius: .8rem;
+                background: #fff;
+                margin: 1.25rem 0;
+            }
+            .work-story .work-panel > :last-child { margin-bottom: 0; }
+            .work-story .work-panel figcaption { font-size: .9rem; font-weight: 700; margin-bottom: .85rem; }
+            .work-story .work-links { padding-top: 1.5rem; border-top: 1px solid #d7e0ea; margin-top: 2rem; font-size: .94rem; }
+            .work-story .work-note { font-size: .92rem; color: #475569; }
+            .work-story code { color: #1342a3; }
+            .work-story strong { color: #0f172a; }
+            @media print {
+                .work-story .work-tools, .work-story .work-links, .navbar { display: none; }
+                .work-story { width: 100%; padding: 0; line-height: 1.4; font-size: 10.5pt; }
+                .work-story h1 { font-size: 22pt; }
+                .work-story h2 { font-size: 14pt; }
+                .work-story .work-intro { font-size: 11pt; }
+                .work-story section { margin-top: .9rem; padding-top: .8rem; }
+                .work-story .work-panel { break-inside: avoid; }
+            }
+            .work-verdict { border-left: .22rem solid #2563eb; padding-left:1.1rem; margin-top:1.2rem }
+            .frames { margin:1rem 0; border-block:1px solid #cddbeb; padding:0; list-style:none; }
+            .frames li { display:grid; grid-template-columns:6.25rem 1fr 1.1fr; gap:.4rem .85rem; align-items:baseline; padding:.8rem .1rem; border-bottom:1px solid #dce4ef; }
+            .frames li:last-child { border:0; }
+            .frames time, .frames b { font:600 1rem Consolas,monospace; color:#142d51; }
+            .frames small { display:block; font-size:.82rem; line-height:1.55; color:#425a76; }
+            .frames strong { font-size:.96rem; }
+            .frames mark { padding:.1em; color:#654407; background:#ffedba; }
+            .frames .answer { color:#086554; }
+            .dns-options { display:flex; gap:.45rem; flex-wrap:wrap; margin:.7rem 0; }
+            .dns-options button { min-height:44px; border-radius:.45rem; background:white; border:1px solid #9db3cf; color:#19499a; font-weight:700; font-size:.89rem; padding:.5rem .78rem; }
+            .dns-options button[aria-pressed="true"] { color:white; background:#174eb0; border-color:#174eb0; }
+            .dns-options button:hover { border-color:#122e51; }
+            .dns-options button:focus-visible { outline:3px solid #ad5309; outline-offset:3px; }
+            .dns-options[hidden], .frames [hidden], .work-story [hidden] { display:none; }
+            .dns-filter { margin:0; font-size:.94rem; color:#415675; }
+            #assessment { padding:.8rem 1rem; background:#eaf3ff; border-radius:.45rem; color:#163c71; font-size:.95rem; }
+            #packets { scroll-margin-top:1rem; }
+            @media(max-width:670px) {
+                .frames li { grid-template-columns:5.65rem minmax(0,1fr); gap:.25rem .5rem; }
+                .frames li > div:last-child { grid-column:2; }
+                .frames b { font-size:.94rem; }
+                .work-story .work-panel { padding:.9rem; }
+            }
+            @media(max-width:375px) {
+                .frames li { grid-template-columns:minmax(0,1fr); }
+                .frames li > div:last-child { grid-column:1; }
+                .frames time + small { display:inline; margin-left:.6rem; }
+            }
+            @media print {
+                .dns-options, .dns-filter, #assessment { display:none; }
+                .work-story .frames li[hidden] { display:grid !important; }
+            }
+        </style>
+    <link rel="stylesheet" href="/css/portfolio.css">
+    </head>
+    <body class="d-flex flex-column h-100 bg-light">
+        <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
+        <main class="flex-shrink-0" id="page-main">
+            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+            <article class="work-story">
+                <div class="work-tools">
+                    <a href="/projects.html"><span aria-hidden="true">← </span>All projects</a>
+                    <button type="button" hidden class="btn-copy-link" onclick="copyPageLink(this)" aria-label="Copy a link to this case study"><i class="bi bi-link-45deg me-1" aria-hidden="true"></i>Copy link</button>
+                </div>
+                <header>
+                    <p class="work-label">Wireshark &nbsp; / &nbsp; Simulated support ticket</p>
+                    <h1>The ordering page won’t open. Is DNS down?</h1>
+                    <p class="work-intro">A saved link fails, but a second lookup works. I followed four packets to see what changed between the two requests.</p>
+                    <p class="work-note">I generated this short capture offline. All names, addresses and times are fictional. It contains no workplace traffic.</p>
+                </header>
+                <section aria-labelledby="question">
+                    <h2 id="question">Compare the names in the two requests</h2>
+                    <p>One workstation, <code>192.0.2.10</code>, asks the same resolver, <code>192.0.2.53</code>, for an IPv4 address twice. Watch the two letters after the “d” and the time between each question and its reply.</p>
+                    <figure class="work-panel" id="packets">
+                        <figcaption>DNS over UDP &nbsp; / &nbsp; Time since the first frame</figcaption>
+                        <div class="dns-options" role="group" aria-label="Filter the four DNS frames" hidden>
+                            <button type="button" data-view="all" aria-pressed="true">All frames</button>
+                            <button type="button" data-view="0x4101" aria-pressed="false">First lookup</button>
+                            <button type="button" data-view="0x4102" aria-pressed="false">Second lookup</button>
+                            <button type="button" data-view="replies" aria-pressed="false">Replies only</button>
+                        </div>
+                        <p class="dns-filter">Wireshark filter &nbsp; <code id="display-filter">dns</code></p>
+                        <ol class="frames" aria-label="Packet timeline">
+                            <li data-id="0x4101" data-ms="0"><div><time datetime="PT0S">0.000 s</time><small>Frame 1</small></div><div><b>ord<mark>re</mark>s.example</b><small>Query · ID 0x4101</small></div><div><strong>IPv4 lookup</strong><small>UDP 53101 → 53</small></div></li>
+                            <li data-id="0x4101" data-ms="12" data-reply><div><time datetime="PT0.012S">0.012 s</time><small>Frame 2</small></div><div><b>ord<mark>re</mark>s.example</b><small>Reply · ID 0x4101</small></div><div><strong>NXDOMAIN</strong><small>UDP 53 → 53101</small></div></li>
+                            <li data-id="0x4102" data-ms="1500"><div><time datetime="PT1.5S">1.500 s</time><small>Frame 3</small></div><div><b>ord<mark>er</mark>s.example</b><small>Query · ID 0x4102</small></div><div><strong>IPv4 lookup</strong><small>UDP 53102 → 53</small></div></li>
+                            <li data-id="0x4102" data-ms="1508" data-reply><div><time datetime="PT1.508S">1.508 s</time><small>Frame 4</small></div><div><b>ord<mark>er</mark>s.example</b><small>Reply · ID 0x4102</small></div><div><strong class="answer">A · 203.0.113.80</strong><small>UDP 53 → 53102</small></div></li>
+                        </ol>
+                        <p id="assessment" role="status" aria-atomic="true">Four frames cover 1.508 seconds. Both queries received a reply. Only the second reply contained an address.</p>
+                        <a href="/assets/proof/dns-spelling.pcap" download>Download the Wireshark capture (PCAP, 472 bytes)</a>
+                    </figure>
+                </section>
+                <section aria-labelledby="timing">
+                    <h2 id="timing">Where did the 1.5 seconds go?</h2>
+                    <p>I matched each reply to its request using the DNS transaction ID and the reversed UDP ports. The resolver answered <code>ordres.example</code> in <strong>12 ms</strong> with <a href="https://www.rfc-editor.org/rfc/rfc2308.html#section-2.1">NXDOMAIN</a>, meaning the requested name didn’t exist.</p>
+                    <p>Then <strong>1.488 seconds</strong> passed before the next question. Neither lookup was waiting for an answer during that gap. The second name, <code>orders.example</code>, resolved to <code>203.0.113.80</code> in <strong>8 ms</strong>.</p>
+                    <p>Try <code>dns.a == 203.0.113.80</code> in Wireshark. It finds frame 4. Switch to <code>ip.addr == 203.0.113.80</code> and the list is empty. The address appears in a DNS answer, but no packet in this sample goes to the server.</p>
+                </section>
+                <section aria-labelledby="handoff">
+                    <h2 id="handoff">What I’d hand to the support team</h2>
+                    <div class="work-verdict"><p class="work-label">Open pending a retest</p>
+                        <p>Compare the saved link with the approved address. The first spelling could come from a bookmark or a link inside the application. Confirm where the user clicked and try the approved link. If it works, update the source and verify the change with the user.</p>
+                    </div>
+                    <p>If the correct name resolves and the page still fails, collect the browser error and check the connection and TLS handshake next. These four packets can’t establish whether the page loaded.</p>
+                </section>
+                <section aria-labelledby="evidence">
+                    <h2 id="evidence">Reproduce the packet review</h2>
+                    <p>I checked the capture with TShark 4.6.4. All four IPv4 and UDP checksums passed. The <a href="/assets/proof/dns-spelling.tsv" download>packet export (TSV)</a> includes the frame pairings and response times.</p>
+                    <p class="work-note"><a href="/assets/proof/dns-spelling.md" download>Download the walkthrough (Markdown)</a> and the <a href="/assets/proof/dns-spelling.py" download>offline Python generator</a> to rebuild the capture. See the <a href="https://www.wireshark.org/docs/dfref/d/dns.html">Wireshark DNS field reference</a> for the display filters.</p>
+                </section>
+                <div class="work-links"><a href="/windows-session-review.html">Match Windows sessions →</a><a href="/proof.html">More evidence</a><a href="/contact.html">Contact Micheal</a></div>
+                <script>
+                (() => {
+                    const controls = document.querySelector('.dns-options');
+                    const rows = Array.from(document.querySelectorAll('.frames li'));
+                    const choices = Array.from(controls.querySelectorAll('button'));
+                    const filter = document.querySelector('#display-filter');
+                    const note = document.querySelector('#assessment');
+                    const overview = note.textContent;
+                    for (const choice of choices) choice.addEventListener('click', () => {
+                        const view = choice.dataset.view;
+                        for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
+                        const selected = rows.filter(row => view === 'all' || view === row.dataset.id ||
+                            (view === 'replies' && row.hasAttribute('data-reply')));
+                        for (const row of rows) row.hidden = !selected.includes(row);
+                        if (view === 'all') {
+                            filter.textContent = 'dns';
+                            note.textContent = overview;
+                        } else if (view === 'replies') {
+                            filter.textContent = 'dns.flags.response == 1';
+                            note.textContent = 'Two replies from the same resolver. Frame 2 reports a missing name. Frame 4 returns an IPv4 address.';
+                        } else {
+                            filter.textContent = 'dns.id == ' + view;
+                            const ms = Number(selected[1].dataset.ms) - Number(selected[0].dataset.ms);
+                            note.textContent = view === '0x4101'
+                                ? 'Frames 1 and 2 · ' + ms + ' ms · The resolver answered, but it found no such name.'
+                                : 'Frames 3 and 4 · ' + ms + ' ms · The corrected name resolved. Application access still needs a retest.';
+                        }
+                    });
+                    controls.hidden = false;
+                    window.addEventListener('load', () => {
+                        if (typeof copyPageLink === 'function') document.querySelector('.btn-copy-link').hidden = false;
+                    });
+                })();
+                </script>
+            </article>
+        </main>
+        <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/scripts.js"></script>
+    </body>
+</html>

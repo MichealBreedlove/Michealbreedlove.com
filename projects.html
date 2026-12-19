@@ -117,6 +117,24 @@
             <a href="/proof.html#verification" class="stretched-link mt-auto fw-semibold">See the test results <span aria-hidden="true">→</span></a>
             </div></article>
             </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-diagram-3 me-2"></i>Wireshark · Synthetic capture</p>
+            <h2 class="h5 fw-bolder">Why did the saved link fail?</h2>
+            <p class="text-muted">Four packets, two similar names and one negative answer. Test a DNS explanation before changing the network.</p>
+            <a href="/dns-review.html" class="stretched-link mt-auto fw-semibold">Filter the packets <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-terminal me-2"></i>PowerShell · Simulated Active Directory ticket</p>
+            <h2 class="h5 fw-bolder">Why did the account lock again?</h2>
+            <p class="text-muted">An account locks again six minutes after an unlock. Compare the two device names and review the handoff to identity support.</p>
+            <a href="https://github.com/MichealBreedlove/security-toolkit/tree/main/examples/ad-lockout" class="stretched-link mt-auto fw-semibold">Run the offline case <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
             </div>
             <p class="mb-5"><a href="/proof.html">Browse code, reports and test evidence</a> <span class="mx-2" aria-hidden="true">·</span> <a href="/ai-cluster.html">Explore the lab architecture</a></p>
             <h2 class="h3 fw-bolder mb-4">Inside my four-node lab</h2>
@@ -154,7 +172,8 @@
                 <h3 class="h5 fw-bolder">Network segmentation and access control</h3>
                 <p>I separated management, storage, inference and connected devices with VLANs and OPNsense firewall rules. I use Tailscale for remote access and SSH keys for administration.</p>
                 <p class="small text-muted">A dedicated Qotom appliance runs OPNsense. The lab includes a UniFi U7 Pro XG access point and separate 2.5 and 10 GbE network segments.</p>
-                <div class="d-flex flex-wrap gap-3 small"><a href="/assets/proof/security-segmentation.md">Segmentation notes</a>
+                <div class="d-flex flex-wrap gap-3 small"><a href="/ai-cluster.html#network-map">Network diagram</a>
+            <a href="/assets/proof/security-segmentation.md">Segmentation notes</a>
             <a href="/auth-log-review.html">Authentication log exercise</a></div>
             </article>
             <article class="py-4 border-top" id="resilience">

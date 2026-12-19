@@ -1,5 +1,7 @@
 # Network Security & Segmentation Summary
 
+[View the logical network diagram](https://www.michealbreedlove.com/ai-cluster.html#network-map)
+
 ## Firewall
 - **Hardware:** Qotom Q20342G9 (dedicated appliance, not a VM)
 - **Software:** OPNsense (FreeBSD-based, open source)
@@ -20,8 +22,8 @@
 - **OpenClaw:** Pairing-based trust model. Nodes must be approved by gateway.
 
 ## Secrets Hygiene
-- No credentials in Git repos (CI-enforced)
-- Sanitize scripts strip 11 pattern types before commit
+- Local scripts redact selected values before staging. GitHub Actions checks 11 patterns and runs TruffleHog.
+- A passing scan only covers the patterns, files and revisions checked. Review changes before sharing them.
 - Credentials stored locally in node-specific credential stores
 - Rotation policy: API keys rotated on any suspected exposure
 
