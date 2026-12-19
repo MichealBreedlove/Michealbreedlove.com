@@ -31,7 +31,7 @@
         <link href="css/styles.css" rel="stylesheet" />
         <link href="assets/cluster/cluster-diagram.css" rel="stylesheet" />
 
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/ai-cluster.html#article","url":"https://www.michealbreedlove.com/ai-cluster.html","headline":"Four-node lab architecture","description":"How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-12-18","about":["Distributed Systems","Service Monitoring","Disaster Recovery","Network Segmentation","Proxmox VE","ZFS","Infrastructure Automation","Self-Hosted LLM Inference"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/ai-cluster.html#article","url":"https://www.michealbreedlove.com/ai-cluster.html","headline":"Four-node lab architecture","description":"How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-12-19","about":["Distributed Systems","Service Monitoring","Disaster Recovery","Network Segmentation","Proxmox VE","ZFS","Infrastructure Automation","Self-Hosted LLM Inference"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
         <style>
             .project-reading { color: #334155; line-height: 1.7; overflow-wrap: anywhere; }
             .project-reading h1, .project-reading h2, .project-reading h3 { text-wrap: balance; color: #102344; }
@@ -50,6 +50,21 @@
                 .project-reading .btn { width: 100%; }
                 .project-reading .card-body { padding: 1.2rem !important; }
             }
+            #network-map { scroll-margin-top: 5rem; }
+            .netmap { --wire:#829dbc; margin:1.4rem 0 2rem; }
+            .netmap .netgate { display:flex;align-items:center;gap:1rem;background:#102e50; color:white; padding:1.15rem 1.4rem;border-radius:.8rem; }
+            .netgate i { color:#8fe7da; font-size:1.6rem; }
+            .netgate small { display:block; color:#d3e5f7;line-height:1.5; }
+            .netmap ul { list-style:none;margin:0;padding:0 0 0 2rem; }
+            .netmap li { position:relative; padding:1rem 0 0 1.6rem; }
+            .netmap li::before { content:""; position:absolute;left:0;top:0; height:100%;border-left:2px solid var(--wire); }
+            .netmap li:last-child::before { height:calc(50% + .5rem); }
+            .netmap li::after { content:""; position:absolute; left:0; top:calc(50% + .5rem); width:1.6rem; border-top:2px solid var(--wire); }
+            .netmap .netrow {display:grid;grid-template-columns: minmax(10rem, .85fr) 1.45fr;gap:1rem;align-items:center;border:1px solid #cbdbea;background:#f6f9fd;color:#233f59;border-radius:.65rem;padding:.95rem 1.2rem;line-height:1.45;font-size:.94rem; }
+            .netmap .netrow strong { color:#154d8b;display:flex;gap:.6rem;align-items:center;font-weight:750;}
+            .netmap .segiso {background:#f3faf8;border:1px dashed #338579;}
+            .netmap .segiso strong {color:#136457;}
+            @media(max-width: 767px){.netmap ul {padding-left:.75rem}.netmap .netgate {padding:1rem;gap:.7rem}.netmap .netrow {grid-template-columns:1fr;gap:.45rem;padding:.85rem}.netmap li {padding-left:1rem}.netmap li::after {width:1rem}}
         </style>
     <link rel="stylesheet" href="/css/portfolio.css">
     </head>
@@ -65,6 +80,7 @@
             <h1 class="display-5 fw-bolder mb-3"><span class="text-primary d-inline">How my four-node lab works</span></h1>
             <p class="lead mb-4">I built a scheduler to distribute jobs across Windows and Linux machines. The lab runs local AI workloads and gives me a place to test monitoring, backup and recovery procedures.</p>
             <div class="d-flex flex-wrap gap-2"><a href="#node-diagram" class="btn btn-primary">Explore the nodes</a>
+            <a href="#network-map" class="btn btn-outline-primary">View network diagram</a>
             <a href="#star" class="btn btn-outline-primary">Read the design decisions</a>
             <a href="/status.html" class="btn btn-outline-primary">Status snapshot</a></div>
             <section class="mt-5">
@@ -149,7 +165,18 @@
             </div>
             </div></section>
             <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
-            <h2 class="h4 fw-bolder text-primary mb-3">Network and recovery controls</h2>
+            <h2 id="network-map" class="h4 fw-bolder text-primary mb-3">How I separate traffic in the lab</h2>
+            <p>One machine can use more than one network. I group traffic by purpose and allow specific services across VLANs. For example, a worker needs files from storage. A camera has no reason to reach the management network.</p>
+            <figure class="netmap" aria-labelledby="netcaption">
+              <div class="netgate"><i class="bi bi-shield-check" aria-hidden="true"></i><div><strong>OPNsense firewall</strong><small>Routing and access rules between network segments</small></div></div>
+              <ul>
+                <li><div class="netrow"><strong><i class="bi bi-terminal" aria-hidden="true"></i>Management</strong><span>All four nodes. SSH and Ansible handle administration. OpenClaw coordinates work.</span></div></li>
+                <li><div class="netrow"><strong><i class="bi bi-hdd-stack" aria-hidden="true"></i>Storage</strong><span>Nova serves TrueNAS shares to the lab over SMB and NFS.</span></div></li>
+                <li><div class="netrow"><strong><i class="bi bi-cpu" aria-hidden="true"></i>Inference</strong><span>Jasper and Nova exchange model files and Ollama requests.</span></div></li>
+                <li><div class="netrow segiso"><strong><i class="bi bi-wifi" aria-hidden="true"></i>Isolated devices</strong><span>Sensors and cameras use their own segment, separate from administration and storage.</span></div></li>
+              </ul>
+              <figcaption id="netcaption" class="mt-3 small text-muted">Logical design from my <a href="/assets/proof/security-segmentation.md">segmentation notes</a>. Addresses, VLAN numbers and individual firewall rules are omitted. The diagram describes the intended policy. Verifying enforcement requires testing each traffic path.</figcaption>
+            </figure>
             <div class="row g-4">
             <div class="col-md-6"><h3 class="h6 fw-bolder">Network boundaries</h3><p class="mb-0 text-muted">I use OPNsense and VLANs to separate management, storage, inference and connected devices. Tailscale provides remote access, and SSH keys authenticate administrative sessions.</p></div>
             <div class="col-md-6"><h3 class="h6 fw-bolder">Configuration history</h3><p class="mb-0 text-muted">Linux and Windows collectors capture settings. Local redaction runs before Git commits. GitHub Actions scans for 11 known patterns. <a href="/case-study-gitops-backups.html">Read the backup case study</a>.</p></div>

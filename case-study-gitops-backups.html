@@ -28,7 +28,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/case-study-gitops-backups.html#article","url":"https://www.michealbreedlove.com/case-study-gitops-backups.html","headline":"Protecting configuration backups","description":"How I back up Windows and Linux settings, redact sensitive values locally and run 11 pattern checks with GitHub Actions.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-12-18","about":["GitOps","Secret Scanning","CI/CD Security Gates","Disaster Recovery","Infrastructure as Code","Configuration Management"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/case-study-gitops-backups.html#article","url":"https://www.michealbreedlove.com/case-study-gitops-backups.html","headline":"Protecting configuration backups","description":"How I back up Windows and Linux settings, redact sensitive values locally and run 11 pattern checks with GitHub Actions.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-12-19","about":["GitOps","Secret Scanning","CI/CD Security Gates","Disaster Recovery","Infrastructure as Code","Configuration Management"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
             <!-- Analytics: uncomment and set domain for Plausible (privacy-friendly, no cookies) -->
         <!-- <script defer data-domain="michealbreedlove.com" src="https://plausible.io/js/script.js"></script> -->
         <style>
@@ -102,6 +102,17 @@
                 </table>
             </div>
             <p class="mb-0">I still need to check the last successful capture before relying on a backup. A green run alone cannot establish how much data a restore would recover.</p>
+            </div></section>
+            <section id="file-drill" class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
+            <h2 class="h4 fw-bolder text-primary mb-3">Would a damaged backup pass?</h2>
+            <p>I tested a 142-byte fictional configuration in a temporary directory on Windows. Each trial restored a clean copy, compared its bytes with the original and checked its settings. I also supplied a damaged copy to see whether the same process would leave an unusable file behind.</p>
+            <ul>
+                <li><strong>Five clean copies</strong> restored and passed verification.</li>
+                <li><strong>Five altered copies</strong> were rejected before any output file was written.</li>
+                <li><strong>2.227 ms</strong> was the median time to restore and verify this one local file across five runs. The range was 1.653 to 2.589 ms.</li>
+            </ul>
+            <p>The drill leaves out network transfer, credentials, hardware replacement and service startup. A full node rebuild needs a separate timed test.</p>
+            <div class="d-flex flex-wrap gap-3"><a href="https://github.com/MichealBreedlove/gitops-backup-system/blob/main/docs/restore-drill-sample.json">Read the measurements</a><a href="https://github.com/MichealBreedlove/gitops-backup-system/blob/main/tests/restore_drill.py">Inspect the Python test</a><a href="https://github.com/MichealBreedlove/gitops-backup-system/actions/runs/50473560682">Check the automated run</a></div>
             </div></section>
             <section id="recovery" class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
             <h2 class="h4 fw-bolder text-primary mb-3">Restoring a node</h2>

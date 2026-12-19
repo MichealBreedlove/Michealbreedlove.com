@@ -116,15 +116,33 @@
             <a href="#verification" class="stretched-link mt-auto fw-semibold">See the test results <span aria-hidden="true">→</span></a>
             </div></article>
             </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-diagram-3 me-2"></i>Wireshark · Synthetic capture</p>
+            <h3 class="h5 fw-bolder">Why did the saved link fail?</h3>
+            <p class="text-muted">Four packets, two similar names and one negative answer. Test a DNS explanation before changing the network.</p>
+            <a href="/dns-review.html" class="stretched-link mt-auto fw-semibold">Filter the packets <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-terminal me-2"></i>PowerShell · Simulated Active Directory ticket</p>
+            <h3 class="h5 fw-bolder">Why did the account lock again?</h3>
+            <p class="text-muted">An account locks again six minutes after an unlock. Compare the two device names and review the handoff to identity support.</p>
+            <a href="https://github.com/MichealBreedlove/security-toolkit/tree/main/examples/ad-lockout" class="stretched-link mt-auto fw-semibold">Run the offline case <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
             </div>
             <section id="verification" class="mb-5 ps-4 border-start border-3 border-primary" aria-labelledby="checks-title">
                 <h2 id="checks-title" class="h4 fw-bolder mb-3">What I checked in GitHub Actions</h2>
                 <p>These runs are from December 19, 2026 (UTC). They test the public code with sample inputs. They don’t measure the live lab.</p>
                 <ul class="mb-0">
                     <li class="mb-2"><a href="https://github.com/MichealBreedlove/aegis-cluster-mcp/actions/runs/50471049385"><strong>Aegis integration</strong></a> — A major SDK update broke server startup. Constraining the dependency to the supported API restored all 31 tests on Python 3.10–3.12, including the restart confirmation check.</li>
-                    <li class="mb-2"><a href="https://github.com/MichealBreedlove/security-toolkit/actions/runs/50471257602"><strong>Security Toolkit</strong></a> — Seven regression tests cover log analysis and the scanner. The documentation no longer trips the scanner on example text. All 11 detection patterns have positive tests. See the <a href="https://github.com/MichealBreedlove/security-toolkit/actions/runs/50471257539">repository scan</a>.</li>
+                    <li class="mb-2"><a href="https://github.com/MichealBreedlove/security-toolkit/actions/runs/50473733526"><strong>Security Toolkit</strong></a> — Seven Linux checks and 26 Windows checks passed. The <a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/scripts/Get-AccountTriage.ps1">PowerShell script</a> filters eight fictional events to the six in scope and writes a <a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/examples/ad-lockout/handoff.md">support handoff</a>. See the <a href="https://github.com/MichealBreedlove/security-toolkit/actions/runs/50473733506">repository scan</a>.</li>
                     <li class="mb-2"><a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/actions/runs/50471190068"><strong>Reliability pipeline</strong></a> — 83 tests passed on each of three Python versions. The <a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py#L178">recovery test</a> checks that a restart doesn’t create a duplicate incident.</li>
-                    <li><a href="https://github.com/MichealBreedlove/gitops-backup-system/actions/runs/50471180715"><strong>Configuration backups</strong></a> — The pattern scan and TruffleHog both passed. This code change contained no new backup snapshot, so the backup integrity job was skipped.</li>
+                    <li><a href="https://github.com/MichealBreedlove/gitops-backup-system/actions/runs/50473560694"><strong>Configuration backups</strong></a> — The pattern scan and TruffleHog passed. The separate <a href="https://github.com/MichealBreedlove/gitops-backup-system/actions/runs/50473560682">restore test</a> uses a fictional configuration. See the <a href="/case-study-gitops-backups.html#file-drill">measured results</a> and the limits of that test.</li>
                 </ul>
             </section>
             <h2 class="h4 fw-bolder mb-3">Service reliability</h2>
@@ -221,7 +239,7 @@
             <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-hdd-network me-2"></i>Lab design</p>
             <h3 class="h5 fw-bolder">Network segmentation</h3>
             <p class="text-muted">Review management, storage and device network boundaries, along with the policy for remote access and SSH keys.</p>
-            <a href="/assets/proof/security-segmentation.md" class="stretched-link mt-auto fw-semibold">View the network notes <span aria-hidden="true">→</span></a>
+            <a href="/ai-cluster.html#network-map" class="stretched-link mt-auto fw-semibold">Explore the network diagram <span aria-hidden="true">→</span></a>
             </div></article>
             </div>
             </div>
