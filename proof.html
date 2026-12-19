@@ -3,19 +3,19 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="Evidence pack — real artifacts from Micheal Breedlove's AI cluster and SRE pipeline. SLO dashboards, incident postmortems, test reports, security policies." />
+        <meta name="description" content="Browse code, incident notes, test results and recovery procedures from my personal lab alongside a workplace app case study." />
         <meta name="author" content="Micheal Breedlove" />
-        <title>Proof Pack | Micheal Breedlove — Cybersecurity &amp; Infrastructure Portfolio</title>
+        <title>Project evidence | Micheal Breedlove</title>
         <link rel="canonical" href="https://www.michealbreedlove.com/proof.html" />
-        <meta property="og:title" content="Evidence Pack — Micheal Breedlove" />
-        <meta property="og:description" content="Real artifacts: SLO dashboards, incident postmortems, test reports, security policies from a 4-node AI cluster." />
+        <meta property="og:title" content="Project evidence | Micheal Breedlove" />
+        <meta property="og:description" content="Browse code, incident notes, test results and recovery procedures from my personal lab alongside a workplace app case study." />
         <meta property="og:url" content="https://www.michealbreedlove.com/proof.html" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/og-proof.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        
-        <meta name="twitter:title" content="Evidence Pack — Micheal Breedlove" />
-        <meta name="twitter:description" content="Real artifacts: SLO dashboards, incident postmortems, test reports, security policies from a 4-node AI cluster." />
+
+        <meta name="twitter:title" content="Project evidence | Micheal Breedlove" />
+        <meta name="twitter:description" content="Browse code, incident notes, test results and recovery procedures from my personal lab alongside a workplace app case study." />
         <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/og-proof.png" />
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,199 +25,180 @@
         <link href="css/styles.css" rel="stylesheet" />
             <!-- Analytics: uncomment and set domain for Plausible (privacy-friendly, no cookies) -->
         <!-- <script defer data-domain="michealbreedlove.com" src="https://plausible.io/js/script.js"></script> -->
+        <style>
+            .project-reading { color: #334155; line-height: 1.7; overflow-wrap: anywhere; }
+            .project-reading h1, .project-reading h2, .project-reading h3 { text-wrap: balance; color: #102344; }
+            .project-reading h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+            .project-reading .lead { max-width: 70ch; font-size: 1.125rem; font-weight: 400; }
+            .project-reading a:not(.btn) { color: #1d4ed8; font-weight: 600; text-underline-offset: .18em; }
+            .project-reading .text-muted { color: #475569 !important; }
+            .project-reading .btn-copy-link { color: #334155; border-color: #cbd5e1; min-height: 2.35rem; }
+            .project-reading .btn-primary { background: #1d4ed8; color: #fff; }
+            .project-reading .btn-primary:hover { background: #1e40af; }
+            .project-reading .stretched-link:focus-visible::after { outline: 3px solid #1d4ed8; border-radius: 1rem; }
+            .project-reading .table > :not(caption) > * > * { padding-block: .8rem; }
+            .project-reading .card:has(.stretched-link:hover) { box-shadow: 0 0 0 2px #96b9f6 !important; }
+            @media (max-width: 36rem) {
+                .project-reading .table { font-size: .89rem; }
+                .project-reading .btn { width: 100%; }
+                .project-reading .card-body { padding: 1.2rem !important; }
+            }
+        </style>
+    <link rel="stylesheet" href="/css/portfolio.css">
     </head>
     <body class="d-flex flex-column h-100 bg-light">
         <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
         <main class="flex-shrink-0" id="page-main">
-            <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
-                <div class="container px-5">
-                    <a class="navbar-brand" href="index.html"><span class="fw-bolder text-primary">Micheal Breedlove</span></a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
-                            <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/resume.html">Resume</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/projects.html">Projects</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/ai-cluster.html">Architecture</a></li>
-                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/proof.html">Proof</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/now.html">Now</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/status.html">Status</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </nav>
-            <!-- Open to roles -->
-            <div class="subnav-strip">
-                <div class="container">
-                    Seeking entry-level SOC Analyst · Security Analyst · IT Operations roles &nbsp;·&nbsp; Prior TS/SCI (eligible for reinvestigation) &nbsp;·&nbsp; Fairfield, CA / Remote &nbsp;·&nbsp; <a href="/contact.html">Get in touch →</a>
-                </div>
+            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html" aria-current="page">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+
+            <div class="project-reading container px-4 px-md-5 py-5">
+            <div class="row justify-content-center"><div class="col-lg-10">
+            <h1 class="display-5 fw-bolder mb-3"><span class="text-primary d-inline">Project evidence</span></h1>
+            <p class="lead mb-4">Read the code, follow a decision or check the original notes. Each example identifies whether it comes from a workplace project, a personal lab or a practice exercise.</p>
+            <h2 class="h4 fw-bolder mb-3">Security and operations</h2>
+            <div class="row g-4 mb-5">
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-shield-check me-2"></i>Synthetic exercise</p>
+            <h3 class="h5 fw-bolder">SSH sign-in review</h3>
+            <p class="text-muted">Compare failed attempts with a successful session and see what I would verify before escalating.</p>
+            <a href="/auth-log-review.html" class="stretched-link mt-auto fw-semibold">Read the exercise <span aria-hidden="true">→</span></a>
+            </div></article>
             </div>
-
-            <section class="py-5">
-                <div class="container px-5">
-                    <div class="text-center mb-5">
-                        <h1 class="display-5 fw-bolder mb-0"><span class="text-gradient d-inline">Proof Pack</span></h1>
-                        <p class="lead fw-normal text-muted mt-3">Real artifacts from real infrastructure. Not mockups — these are sanitized exports from the live cluster.</p>
-                    </div>
-                    <div class="row gx-5 justify-content-center">
-                        <div class="col-lg-10">
-                            <div class="row gx-4 gy-4">
-
-                                <!-- 1: SLO Dashboard -->
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <div class="d-flex align-items-center mb-3">
-                                                <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 me-3" style="width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-bar-chart-fill"></i></div>
-                                                <h3 class="h5 fw-bolder mb-0">SLO Dashboard</h3>
-                                            </div>
-                                            <p class="small text-muted mb-3">Live dashboard tracking 6 SLOs across 5 rolling windows. Budget bars, burn rate table, alert feed. Auto-refreshes every 5 minutes.</p>
-                                            <span class="badge bg-success mb-2">Live on cluster</span>
-                                            <div><a href="/ai-cluster.html" class="small text-decoration-none">View architecture →</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 2: Incident Timeline -->
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <div class="d-flex align-items-center mb-3">
-                                                <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 me-3" style="width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-clock-history"></i></div>
-                                                <h3 class="h5 fw-bolder mb-0">Incident Timeline</h3>
-                                            </div>
-                                            <p class="small text-muted mb-3">Auto-generated timeline from a real SEV2 incident: Ollama latency spike caused by VRAM contention. 13-minute resolution.</p>
-                                            <span class="badge bg-info mb-2">Real incident</span>
-                                            <div><a href="/assets/proof/incident-timeline.md" class="small text-decoration-none">View timeline →</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 3: Postmortem -->
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <div class="d-flex align-items-center mb-3">
-                                                <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 me-3" style="width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-file-earmark-medical"></i></div>
-                                                <h3 class="h5 fw-bolder mb-0">Postmortem</h3>
-                                            </div>
-                                            <p class="small text-muted mb-3">Recruiter-grade postmortem with root cause, impact, timeline, lessons learned, and action items. Auto-generated by the Incident Commander.</p>
-                                            <span class="badge bg-info mb-2">Auto-generated</span>
-                                            <div><a href="/assets/proof/postmortem-example.md" class="small text-decoration-none">View postmortem →</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 4: Sanitized Config -->
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <div class="d-flex align-items-center mb-3">
-                                                <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 me-3" style="width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-shield-lock"></i></div>
-                                                <h3 class="h5 fw-bolder mb-0">Secret Sanitization</h3>
-                                            </div>
-                                            <p class="small text-muted mb-3">Before/after showing how 11 secret patterns are stripped before commit. CI gate blocks any push containing credentials.</p>
-                                            <span class="badge bg-warning text-dark mb-2">Security</span>
-                                            <div><a href="/assets/proof/sanitized-config.md" class="small text-decoration-none">View example →</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 5: Test Report -->
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <div class="d-flex align-items-center mb-3">
-                                                <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 me-3" style="width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-check2-square"></i></div>
-                                                <h3 class="h5 fw-bolder mb-0">Test Report</h3>
-                                            </div>
-                                            <p class="small text-muted mb-3">Full test coverage across SLO, Incident, and Portfolio pipelines. Config validation, math verification, secret scanning, import checks.</p>
-                                            <span class="badge bg-success mb-2">All tests passing</span>
-                                            <div><a href="/assets/proof/test-report.md" class="small text-decoration-none">View report →</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 6: Architecture Diagram -->
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <div class="d-flex align-items-center mb-3">
-                                                <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 me-3" style="width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-diagram-3"></i></div>
-                                                <h3 class="h5 fw-bolder mb-0">Architecture Diagram</h3>
-                                            </div>
-                                            <p class="small text-muted mb-3">Interactive SVG diagram with clickable nodes, animated connections, detail panels, and "Why This Matters" recruiter explanations.</p>
-                                            <span class="badge bg-primary mb-2">Interactive</span>
-                                            <div><a href="/ai-cluster.html" class="small text-decoration-none">Explore diagram →</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 7: GitOps Policy -->
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <div class="d-flex align-items-center mb-3">
-                                                <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 me-3" style="width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-git"></i></div>
-                                                <h3 class="h5 fw-bolder mb-0">GitOps Backup Policy</h3>
-                                            </div>
-                                            <p class="small text-muted mb-3">Automated daily backups from 4 nodes to GitHub. Schedule, retention, restore procedure, and CI-enforced secret scanning.</p>
-                                            <span class="badge bg-secondary mb-2">Policy doc</span>
-                                            <div><a href="/assets/proof/gitops-policy.md" class="small text-decoration-none">View policy →</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 8: Security Segmentation -->
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <div class="d-flex align-items-center mb-3">
-                                                <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 me-3" style="width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="bi bi-hdd-network"></i></div>
-                                                <h3 class="h5 fw-bolder mb-0">Security Segmentation</h3>
-                                            </div>
-                                            <p class="small text-muted mb-3">VLAN architecture, firewall rules, access control, WiFi isolation, and Tailscale zero-trust overlay. OPNsense on dedicated hardware.</p>
-                                            <span class="badge bg-warning text-dark mb-2">Security</span>
-                                            <div><a href="/assets/proof/security-segmentation.md" class="small text-decoration-none">View summary →</a></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <!-- GitHub callout -->
-                            <div class="card shadow border-0 rounded-4 mt-5" style="background: linear-gradient(135deg, #0a0e27, #1a1f3a);">
-                                <div class="card-body p-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
-                                    <div>
-                                        <h5 class="fw-bolder mb-1" style="color: #ccd6f6;"><i class="bi bi-github me-2"></i>All code is open source</h5>
-                                        <p class="mb-0 small" style="color: #8892b0;">50+ automation priorities, 200+ acceptance tests, full SRE pipeline — browse the actual code.</p>
-                                    </div>
-                                    <a href="https://github.com/MichealBreedlove/Lab" target="_blank" class="btn btn-light fw-bolder">View on GitHub →</a>
-                                </div>
-                            </div>
-                            <p class="small text-muted text-center mt-4 mb-0">Metrics reflect lab measurements; sensitive details are redacted where needed.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-basket me-2"></i>Workplace project</p>
+            <h3 class="h5 fw-bolder">PRESS Farm</h3>
+            <p class="text-muted">See how an ordering app serves two kitchens and four service areas without exposing individual orders.</p>
+            <a href="/press-farm.html" class="stretched-link mt-auto fw-semibold">View the project <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-terminal me-2"></i>Bash · Personal lab</p>
+            <h3 class="h5 fw-bolder">Log analyzer</h3>
+            <p class="text-muted">Inspect the grouping and threshold logic for repeated SSH failures, plus checks for privileged activity.</p>
+            <a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/scripts/log_analysis.sh" class="stretched-link mt-auto fw-semibold">Read the Bash script <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-activity me-2"></i>Monitoring · Personal lab</p>
+            <h3 class="h5 fw-bolder">Wazuh integration</h3>
+            <p class="text-muted">Review the integration for retrieving recent security alerts and checking which agents are reporting.</p>
+            <a href="https://github.com/MichealBreedlove/aegis-cluster-mcp" class="stretched-link mt-auto fw-semibold">Inspect the integration <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            </div>
+            <h2 class="h4 fw-bolder mb-3">Service reliability</h2>
+            <p>The timeline and postmortem describe a single service slowdown. The public integration tests use separate simulated inputs.</p>
+            <div class="row g-4 mb-5">
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-clock-history me-2"></i>February 28, 2026 · Lab record</p>
+            <h3 class="h5 fw-bolder">Incident timeline</h3>
+            <p class="text-muted">The incident opened at 14:32 UTC and closed at 14:45. The recorded burn rate is below the listed threshold, so the precise trigger remains uncertain.</p>
+            <a href="/assets/proof/incident-timeline.md" class="stretched-link mt-auto fw-semibold">Read the original timeline <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-journal-text me-2"></i>February 28, 2026 · Lab record</p>
+            <h3 class="h5 fw-bolder">Incident report</h3>
+            <p class="text-muted">The report covers GPU memory contention, recovery checks and a follow-up reservation policy. I reviewed and annotated the generated report.</p>
+            <a href="/assets/proof/postmortem-example.md" class="stretched-link mt-auto fw-semibold">Read the postmortem <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-code-slash me-2"></i>Python · Simulated readings</p>
+            <h3 class="h5 fw-bolder">Reliability tests</h3>
+            <p class="text-muted">Compare healthy and degraded API readings. The tests check incident creation, duplicate suppression and the decision to block a VM restart.</p>
+            <a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py" class="stretched-link mt-auto fw-semibold">Inspect the tests <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-clipboard-check me-2"></i>March 4, 2026 · Lab record</p>
+            <h3 class="h5 fw-bolder">Test run</h3>
+            <p class="text-muted">This dated report records configuration, calculation and workflow checks for the monitoring, incident and portfolio pipelines.</p>
+            <a href="/assets/proof/test-report.md" class="stretched-link mt-auto fw-semibold">View the dated report <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-bar-chart me-2"></i>Historical display sample</p>
+            <h3 class="h5 fw-bolder">Service dashboard</h3>
+            <p class="text-muted">The example shows error budgets, burn rates and incident summaries for one historical configuration.</p>
+            <a href="/assets/proof/sre-dashboard.svg" class="stretched-link mt-auto fw-semibold">Open the dashboard example <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-diagram-3 me-2"></i>Interactive diagram</p>
+            <h3 class="h5 fw-bolder">Node topology</h3>
+            <p class="text-muted">Select a machine to explore its hardware, role, services and relationship to the rest of the cluster.</p>
+            <a href="/ai-cluster.html#node-diagram" class="stretched-link mt-auto fw-semibold">Explore the diagram <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            </div>
+            <h2 class="h4 fw-bolder mb-3">Backups and network controls</h2>
+            <p>The policy notes describe the intended process. The published workflow shows which events trigger a scan and when a finding produces a warning or failure.</p>
+            <div class="row g-4 mb-5">
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-git me-2"></i>GitHub Actions</p>
+            <h3 class="h5 fw-bolder">Secret scanning</h3>
+            <p class="text-muted">The workflow checks 11 credential patterns on pushes and pull requests. A separate job checks metadata on backup commits.</p>
+            <a href="https://github.com/MichealBreedlove/gitops-backup-system/blob/main/.github/workflows/secret-scan.yml" class="stretched-link mt-auto fw-semibold">Read the workflow <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-file-earmark-lock me-2"></i>Illustrative configuration</p>
+            <h3 class="h5 fw-bolder">Before and after redaction</h3>
+            <p class="text-muted">See how a collector replaces sensitive configuration fields before a commit. The example uses sample values.</p>
+            <a href="/assets/proof/sanitized-config.md" class="stretched-link mt-auto fw-semibold">View the example <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-archive me-2"></i>Lab policy</p>
+            <h3 class="h5 fw-bolder">Configuration recovery</h3>
+            <p class="text-muted">Read the Windows and Linux schedules, exclusions and steps to return a node to service.</p>
+            <a href="/assets/proof/gitops-policy.md" class="stretched-link mt-auto fw-semibold">Read the policy <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-hdd-network me-2"></i>Lab design</p>
+            <h3 class="h5 fw-bolder">Network segmentation</h3>
+            <p class="text-muted">Review management, storage and device network boundaries, along with the policy for remote access and SSH keys.</p>
+            <a href="/assets/proof/security-segmentation.md" class="stretched-link mt-auto fw-semibold">View the network notes <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2"><a href="/projects.html" class="btn btn-primary">All projects</a>
+            <a href="/status.html" class="btn btn-outline-primary">Dated lab snapshot</a>
+            <a href="https://github.com/MichealBreedlove" class="btn btn-outline-primary">GitHub profile</a></div>
+            </div></div>
+            </div>
         </main>
-        <footer class="bg-white py-4 mt-auto">
-            <div class="container px-5">
-                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0">Copyright &copy; Micheal Breedlove <span data-year>2026</span></div></div>
-                    <div class="col-auto">
-                        <a class="small" href="mailto:mikejohnbreedlove@gmail.com">Email</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="https://www.linkedin.com/in/micheal-breedlove" target="_blank">LinkedIn</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="https://github.com/MichealBreedlove" target="_blank">GitHub</a>
-                        <span class="mx-1">&middot;</span>
-                        <span class="small text-muted">Fairfield, CA</span>
-                    </div>
-                </div>
-            </div>
-        </footer>
+        <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>
     </body>

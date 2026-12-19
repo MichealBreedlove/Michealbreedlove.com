@@ -4,18 +4,18 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-        <meta name="description" content="AI Cluster Orchestration Platform — self-healing control plane for a four-node high-availability private cloud: adaptive scheduling, distributed immutable state, blast-radius-limited automation with approval gates, and monthly validated disaster recovery. STAR case study by Micheal Breedlove." />
+        <meta name="description" content="How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab." />
         <meta name="author" content="Micheal Breedlove" />
-        <title>Platform Architecture | Micheal Breedlove</title>
+        <title>Four-node lab architecture | Micheal Breedlove</title>
         <link rel="canonical" href="https://www.michealbreedlove.com/ai-cluster.html" />
-        <meta property="og:title" content="Platform Architecture — Micheal Breedlove" />
-        <meta property="og:description" content="AI Cluster Orchestration Platform — adaptive routing, shared knowledge, self-healing infrastructure, and automated disaster recovery." />
+        <meta property="og:title" content="Four-node lab architecture | Micheal Breedlove" />
+        <meta property="og:description" content="How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab." />
         <meta property="og:url" content="https://www.michealbreedlove.com/ai-cluster.html" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/og-architecture.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Platform Architecture — Micheal Breedlove" />
-        <meta name="twitter:description" content="AI Cluster Orchestration Platform — adaptive routing, shared knowledge, self-healing infrastructure, and automated disaster recovery." />
+        <meta name="twitter:title" content="Four-node lab architecture | Micheal Breedlove" />
+        <meta name="twitter:description" content="How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab." />
         <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/og-architecture.png" />
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,114 +24,59 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
         <link href="assets/cluster/cluster-diagram.css" rel="stylesheet" />
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/","image":"https://www.michealbreedlove.com/assets/profile-800.png","email":"mailto:mikejohnbreedlove@gmail.com","jobTitle":"Cybersecurity Student (B.S. Cybersecurity & Information Assurance, WGU)","description":"Cybersecurity student and career changer who builds and documents a self-hosted security and infrastructure lab. U.S. Army veteran (Unit Supply Specialist, 92Y; Signals Intelligence Analyst (35N) training) with a prior TS/SCI clearance (eligible for reinvestigation). CompTIA Tech+ certified; CompTIA Security+ in progress; B.S. Cybersecurity & Information Assurance at Western Governors University in progress. Designs and operates a self-healing, zero-trust private cloud with SLO-driven reliability, automated incident response, CI-enforced secrets controls, and monthly validated disaster recovery. Seeking entry-level SOC Analyst, Security Analyst, and IT Operations roles (remote or Northern California).","address":{"@type":"PostalAddress","addressLocality":"Fairfield","addressRegion":"CA","addressCountry":"US"},"sameAs":["https://github.com/MichealBreedlove","https://www.linkedin.com/in/micheal-breedlove"],"hasOccupation":{"@type":"Occupation","name":"Cybersecurity Student","occupationalCategory":["15-1212.00 Information Security Analysts","15-1244.00 Network and Computer Systems Administrators"],"skills":"Site Reliability Engineering (SLOs, error budgets, burn-rate alerting); Zero-Trust Network Segmentation; Infrastructure as Code (Ansible, GitHub Actions, GitOps); Disaster Recovery & Chaos Engineering; Incident Response; Proxmox VE; ZFS/TrueNAS; OPNsense; Tailscale; Linux; Windows; Python; PowerShell; Bash"},"seeks":{"@type":"Demand","name":"Entry-level SOC Analyst / Security Analyst / IT Operations role","description":"Actively seeking and available for interviews. Remote or on-site in Northern California. Prior TS/SCI clearance, eligible for reinvestigation."},"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"CompTIA Tech+","credentialCategory":"Professional Certification","dateCreated":"2025","recognizedBy":{"@type":"Organization","name":"CompTIA"}},{"@type":"EducationalOccupationalCredential","name":"CompTIA Security+ (in progress, target 2026)","credentialCategory":"Professional Certification","recognizedBy":{"@type":"Organization","name":"CompTIA"}},{"@type":"EducationalOccupationalCredential","name":"U.S. Government Top Secret / SCI Security Clearance (prior; eligible for reinvestigation)","credentialCategory":"Security Clearance","recognizedBy":{"@type":"Organization","name":"United States Army"}}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Western Governors University","description":"B.S. Cybersecurity & Information Assurance (in progress, 2026–)"},{"@type":"CollegeOrUniversity","name":"The Culinary Institute of America","description":"AOS, Culinary Arts (2018)"}],"knowsAbout":["Site Reliability Engineering","Service Level Objectives","Error Budgets","Burn-Rate Alerting","Incident Response","Postmortems","Disaster Recovery","Chaos Engineering","Zero Trust Architecture","Network Segmentation","VLANs","OPNsense","Tailscale","Infrastructure as Code","Ansible","GitHub Actions","CI/CD Security Gates","Secret Scanning","GitOps","Proxmox VE","KVM","ZFS","TrueNAS","NFS","Linux Administration","Windows Server","PowerShell","Python","Bash","Distributed Systems","Self-Hosted LLM Inference","Ollama","Signals Intelligence","Cybersecurity"]}</script>
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/ai-cluster.html#article","url":"https://www.michealbreedlove.com/ai-cluster.html","headline":"AI Cluster Orchestration Platform: Self-Healing Control Plane for a Four-Node Private Cloud (STAR Case Study)","description":"Architecture and STAR case study of a self-healing orchestration control plane: five-plane design, adaptive health-aware scheduling, database-free durable work queue, distributed immutable state on ZFS, watchdog-driven recovery, approval-gated automation for blast-radius reduction, portable recovery bundle, and monthly sandboxed disaster-recovery drills.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-10-06","about":["Distributed Systems","Self-Healing Infrastructure","Disaster Recovery","Zero Trust Architecture","Proxmox VE","ZFS","Infrastructure Automation","Self-Hosted LLM Inference"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/ai-cluster.html#article","url":"https://www.michealbreedlove.com/ai-cluster.html","headline":"Four-node lab architecture","description":"How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-12-18","about":["Distributed Systems","Service Monitoring","Disaster Recovery","Network Segmentation","Proxmox VE","ZFS","Infrastructure Automation","Self-Hosted LLM Inference"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <style>
+            .project-reading { color: #334155; line-height: 1.7; overflow-wrap: anywhere; }
+            .project-reading h1, .project-reading h2, .project-reading h3 { text-wrap: balance; color: #102344; }
+            .project-reading h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+            .project-reading .lead { max-width: 70ch; font-size: 1.125rem; font-weight: 400; }
+            .project-reading a:not(.btn) { color: #1d4ed8; font-weight: 600; text-underline-offset: .18em; }
+            .project-reading .text-muted { color: #475569 !important; }
+            .project-reading .btn-copy-link { color: #334155; border-color: #cbd5e1; min-height: 2.35rem; }
+            .project-reading .btn-primary { background: #1d4ed8; color: #fff; }
+            .project-reading .btn-primary:hover { background: #1e40af; }
+            .project-reading .stretched-link:focus-visible::after { outline: 3px solid #1d4ed8; border-radius: 1rem; }
+            .project-reading .table > :not(caption) > * > * { padding-block: .8rem; }
+            .project-reading .card:has(.stretched-link:hover) { box-shadow: 0 0 0 2px #96b9f6 !important; }
+            @media (max-width: 36rem) {
+                .project-reading .table { font-size: .89rem; }
+                .project-reading .btn { width: 100%; }
+                .project-reading .card-body { padding: 1.2rem !important; }
+            }
+        </style>
+    <link rel="stylesheet" href="/css/portfolio.css">
     </head>
     <body class="d-flex flex-column h-100">
         <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
         <main class="flex-shrink-0" id="page-main">
             <!-- Navigation -->
-            <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
-                <div class="container px-5">
-                    <a class="navbar-brand" href="index.html"><span class="fw-bolder text-primary">Micheal Breedlove</span></a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
-                            <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/resume.html">Resume</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/projects.html">Projects</a></li>
-                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/ai-cluster.html">Architecture</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/proof.html">Proof</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/now.html">Now</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/status.html">Status</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
-                        </ul>
-                    </div>
+            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+
+            <div class="project-reading container px-4 px-md-5 py-5">
+            <div class="row justify-content-center"><div class="col-lg-10">
+            <p class="text-primary small fw-semibold mb-2">Personal lab · Architecture</p>
+            <h1 class="display-5 fw-bolder mb-3"><span class="text-primary d-inline">How my four-node lab works</span></h1>
+            <p class="lead mb-4">I built a scheduler to distribute jobs across Windows and Linux machines. The lab runs local AI workloads and gives me a place to test monitoring, backup and recovery procedures.</p>
+            <div class="d-flex flex-wrap gap-2"><a href="#node-diagram" class="btn btn-primary">Explore the nodes</a>
+            <a href="#star" class="btn btn-outline-primary">Read the design decisions</a>
+            <a href="/status.html" class="btn btn-outline-primary">Status snapshot</a></div>
+            <section class="mt-5">
+                <h2 class="h3 fw-bolder mb-3">Four machines, different responsibilities</h2>
+                <div class="row g-4">
+                <div class="col-md-6"><h3 class="h6 fw-bolder">Jasper · Coordination and inference</h3><p class="mb-0 text-muted">A Windows workstation with an RTX 4090 runs Ollama and coordinates OpenClaw jobs. This GPU is a shared resource for inference.</p></div>
+                <div class="col-md-6"><h3 class="h6 fw-bolder">Nova · Automation and storage</h3><p class="mb-0 text-muted">Nova runs automation and monitoring tasks. TrueNAS provides ZFS storage and network shares for the lab.</p></div>
+                <div class="col-md-6"><h3 class="h6 fw-bolder">Mira · Network checks</h3><p class="mb-0 text-muted">Mira handles network and auditing tasks. It shares the Proxmox virtualization workload with Nova and Orin.</p></div>
+                <div class="col-md-6"><h3 class="h6 fw-bolder">Orin · Analysis and validation</h3><p class="mb-0 text-muted">Orin handles heavier compute tasks. The scheduler can route work here based on role, availability and past performance.</p></div>
                 </div>
-            </nav>
-            <!-- Open to roles -->
-            <div class="subnav-strip">
-                <div class="container">
-                    Seeking entry-level SOC Analyst · Security Analyst · IT Operations roles &nbsp;·&nbsp; Prior TS/SCI (eligible for reinvestigation) &nbsp;·&nbsp; Fairfield, CA / Remote &nbsp;·&nbsp; <a href="/contact.html">Get in touch →</a>
-                </div>
+            </section>
+            </div></div>
             </div>
-
-            <!-- Section 1 — Overview -->
-            <section class="py-5">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <p class="text-uppercase small fw-semibold text-muted mb-2" style="letter-spacing:0.08em;">Platform Architecture</p>
-                            <h1 class="display-5 fw-bolder mb-3"><span class="text-gradient d-inline">AI Cluster Orchestration Platform</span></h1>
-                            <p class="lead fw-light text-muted mb-4" style="max-width:52rem;">A self-healing orchestration control plane for a four-node high-availability private cloud. It schedules infrastructure work by node health and role, maintains distributed operational state on snapshot-protected storage, and automates recovery — with human approval gates on anything destructive.</p>
-                            <p class="text-muted" style="max-width:52rem;">The platform is designed around five architectural planes — control, compute, knowledge, reliability, and observability — each with clear responsibilities and well-defined interfaces. Every subsystem is built for independent operation: nodes can function when the coordinator is unavailable, shared knowledge survives individual node failures, and the entire orchestrator can be rebuilt from a portable recovery bundle.</p>
-                            <div class="d-flex flex-wrap gap-2 mt-4">
-                                <a href="/status.html" class="btn btn-primary btn-sm px-4"><i class="bi bi-activity me-1"></i>Status Snapshot</a>
-                                <a href="/proof.html" class="btn btn-outline-primary btn-sm px-4">Proof Pack</a>
-                                <a href="https://github.com/MichealBreedlove/Lab" target="_blank" class="btn btn-outline-dark btn-sm px-4"><i class="bi bi-github me-1"></i>GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 2 — Platform Architecture Diagram -->
-            <section class="py-4 bg-light">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <h2 class="h3 fw-bolder mb-3"><span class="text-gradient d-inline">Platform Architecture</span></h2>
-                            <p class="text-muted mb-4">The system is organized into five planes, each responsible for a distinct operational concern. This layered model keeps responsibilities clear and allows each plane to evolve independently.</p>
-                            <div class="card shadow border-0 rounded-4 overflow-hidden mb-4">
-                                <div class="card-body p-3 p-lg-4" style="background: linear-gradient(135deg, #0a0e27, #141833);">
-                                    <img src="assets/diagrams/cluster-architecture-layered.svg" alt="Five-plane platform architecture diagram showing Control, Compute, Knowledge, Reliability, and Observability planes" class="img-fluid" style="width:100%;" />
-                                </div>
-                            </div>
-                            <!-- Platform Overview -->
-                            <div class="d-flex flex-wrap gap-3 mb-4 justify-content-center">
-                                <span class="badge rounded-pill px-3 py-2" style="background:rgba(108,99,255,0.12);color:#6C63FF;font-size:0.8rem;">4-Node Private Cloud</span>
-                                <span class="badge rounded-pill px-3 py-2" style="background:rgba(0,201,167,0.12);color:#00C9A7;font-size:0.8rem;">Distributed Orchestration</span>
-                                <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,215,0,0.12);color:#d4a800;font-size:0.8rem;">Shared Knowledge Corpus</span>
-                                <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,107,107,0.12);color:#FF6B6B;font-size:0.8rem;">Adaptive Routing</span>
-                                <span class="badge rounded-pill px-3 py-2" style="background:rgba(0,168,255,0.12);color:#00A8FF;font-size:0.8rem;">Recovery Validation</span>
-                            </div>
-                            <div class="row gx-4 gy-3">
-                                <div class="col-md-4">
-                                    <h6 class="fw-bolder" style="color:#6C63FF;"><i class="bi bi-cpu me-1"></i>Control Plane</h6>
-                                    <p class="text-muted small mb-0">Coordinates routing decisions, job dispatch, autonomous task generation, and scheduled maintenance across the cluster.</p>
-                                </div>
-                                <div class="col-md-4">
-                                    <h6 class="fw-bolder" style="color:#00C9A7;"><i class="bi bi-hdd-stack me-1"></i>Compute Plane</h6>
-                                    <p class="text-muted small mb-0">Distributed worker nodes poll for assigned tasks, execute them within their role specialization, and report results back to shared storage.</p>
-                                </div>
-                                <div class="col-md-4">
-                                    <h6 class="fw-bolder" style="color:#FFD700;"><i class="bi bi-journal-text me-1"></i>Knowledge Plane</h6>
-                                    <p class="text-muted small mb-0">Distributed operational state stored as plain-text records on snapshot-protected network storage (immutable, versioned, diffable). Each node maintains a rebuildable local semantic index.</p>
-                                </div>
-                                <div class="col-md-4">
-                                    <h6 class="fw-bolder" style="color:#FF6B6B;"><i class="bi bi-heart-pulse me-1"></i>Reliability Plane</h6>
-                                    <p class="text-muted small mb-0">Protects system integrity through automated watchdogs, recovery workflows, snapshot-backed storage, portable recovery bundles, and recurring DR validation.</p>
-                                </div>
-                                <div class="col-md-4">
-                                    <h6 class="fw-bolder" style="color:#00A8FF;"><i class="bi bi-bar-chart me-1"></i>Observability Plane</h6>
-                                    <p class="text-muted small mb-0">Surfaces cluster health, queue state, node performance metrics, and weekly operational snapshots through dashboards and structured reports.</p>
-                                </div>
-                                <div class="col-md-4">
-                                    <h6 class="fw-bolder text-muted"><i class="bi bi-layers me-1"></i>Design Principle</h6>
-                                    <p class="text-muted small mb-0">Each plane operates independently. The compute plane functions when the coordinator is offline. Knowledge survives node failures. The system can be rebuilt from the recovery bundle alone.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Interactive Node Diagram (existing) -->
             <section class="cluster-section" id="node-diagram">
                 <div class="cluster-container">
                     <div class="cluster-header">
                         <h2>Node Topology</h2>
-                        <p>Click any node to explore its role, hardware, and services.</p>
+                        <p>Select a node to see its role, hardware and services.</p>
                     </div>
                     <div class="cluster-stats" id="cluster-stats"></div>
                     <div class="cluster-diagram" id="cluster-diagram">
@@ -154,367 +99,73 @@
                     <div class="detail-panel" id="detail-panel" role="region" aria-label="Node details"></div>
                 </div>
             </section>
-
-            <!-- Section 3 — Distributed Orchestration -->
-            <section class="py-5">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <h2 class="h3 fw-bolder mb-3"><span class="text-gradient d-inline">Distributed Orchestration</span></h2>
-                            <p class="text-muted mb-4">The orchestrator runs a continuous four-phase loop: check node health, dispatch queued jobs to the best available node, ingest completed results, and update cluster status. This cycle repeats on a fixed schedule, keeping the system responsive without requiring persistent connections between nodes.</p>
-                            <div class="row gx-4 gy-3">
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-signpost-split text-primary me-2"></i>Adaptive Routing</h6>
-                                            <p class="text-muted small mb-0">Each task is scored against candidate nodes using a blend of static role fitness, historical success rate, average execution time, and recency of last assignment. The routing model improves automatically as execution data accumulates — nodes that consistently complete certain task types faster and more reliably receive higher scores.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-inbox text-primary me-2"></i>Durable Job Queue</h6>
-                                            <p class="text-muted small mb-0">Jobs are represented as individual JSON files on shared storage, moving through pending, running, done, and failed directories. This file-based approach eliminates shared database dependencies, prevents lock contention across nodes, and provides natural crash recovery — incomplete jobs are detected by stale-job timeout and returned to the queue.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="project-reading container px-4 px-md-5 py-5">
+            <div class="row justify-content-center"><div class="col-lg-10">
+            <section class="mb-5">
+                <h2 class="h3 fw-bolder mb-3">How a job moves through the lab</h2>
+                <p>I divided the system into five areas so I can trace a job from assignment through execution, logging and recovery.</p>
+                <figure class="mb-4">
+                    <div class="rounded-4 p-3 p-lg-4" style="background:#111830">
+                        <a href="/assets/diagrams/cluster-architecture-layered.svg"><img src="/assets/diagrams/cluster-architecture-layered.svg" alt="Control, compute, knowledge, reliability and observability components in the lab" class="img-fluid w-100" loading="lazy" /></a>
                     </div>
-                </div>
+                    <figcaption class="text-muted small mt-2"><a href="/assets/diagrams/cluster-architecture-layered.svg">Open the full architecture diagram</a>. The diagram shows the intended schedule. The <a href="/status.html">status snapshot</a> gives dates for the published checks.</figcaption>
+                </figure>
+                <ol class="mb-0">
+                    <li class="mb-3"><strong>Control.</strong> Jasper checks node health, chooses a worker, collects results and refreshes the job status. The scheduler considers task type, recent success, execution time and when each node last received work.</li>
+                    <li class="mb-3"><strong>Compute.</strong> Workers poll a shared folder. Each JSON job moves through pending, running and completed or failed states. If the worker stops reporting, a timeout can return a job to the queue.</li>
+                    <li class="mb-3"><strong>Knowledge.</strong> Each node writes observations to shared text files. A nightly task organizes notes and archives older records. Each machine maintains a local SQLite index it can rebuild from those files.</li>
+                    <li class="mb-3"><strong>Reliability.</strong> A watchdog checks processes, mounts and local index health. Recovery tasks can quarantine damaged state and restore a backup. Preflight checks run before a restart.</li>
+                    <li><strong>Observability.</strong> Dashboards and dated snapshots summarize node health, pending work and storage checks. I use the underlying records when I need to investigate an alert.</li>
+                </ol>
             </section>
-
-            <!-- Section 4 — Shared Knowledge Architecture -->
-            <section class="py-5 bg-light">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <h2 class="h3 fw-bolder mb-3"><span class="text-gradient d-inline">Shared Knowledge Architecture</span></h2>
-                            <p class="text-muted mb-4">The cluster maintains a shared operational knowledge system designed around two principles: durable knowledge belongs in plain text on shared storage, and fast retrieval uses local indexes that can be rebuilt from the source at any time.</p>
-                            <div class="row gx-4 gy-3">
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-journal-text text-primary me-2"></i>Immutable State Corpus</h6>
-                                            <p class="text-muted small mb-0">Plain-text operational records on snapshot-protected ZFS storage serve as the cluster's durable memory. Each node contributes daily observations; the control node curates long-term knowledge and cluster-wide context.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-database text-primary me-2"></i>Local Semantic Indexes</h6>
-                                            <p class="text-muted small mb-0">Each node maintains its own local SQLite search index for fast retrieval. Shared knowledge stays in text files on network storage — never as shared databases — eliminating corruption risk and lock contention.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-clock-history text-primary me-2"></i>Nightly Curation</h6>
-                                            <p class="text-muted small mb-0">An automated curation process reviews daily notes, classifies content by type, promotes durable facts to curated documents, and archives old notes by week. Knowledge is refined, not accumulated.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 5 — Reliability and Recovery -->
-            <section class="py-5">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <h2 class="h3 fw-bolder mb-3"><span class="text-gradient d-inline">Reliability &amp; Recovery</span></h2>
-                            <p class="text-muted mb-4">The reliability plane implements defense in depth: multiple independent systems protect against different failure modes, from transient service disruptions to complete coordinator loss.</p>
-                            <div class="row gx-4 gy-3">
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-heart-pulse text-primary me-2"></i>Self-Healing Watchdog</h6>
-                                            <p class="text-muted small mb-0">A runtime watchdog checks service health, mount integrity, and database consistency on a recurring schedule. When degradation is detected, automated recovery workflows quarantine bad state and restore from verified backups.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-box-seam text-primary me-2"></i>Recovery Bundle</h6>
-                                            <p class="text-muted small mb-0">The entire orchestration system — routing policy, worker configuration, queue structure, scheduling, and architecture documentation — is packaged into a portable recovery bundle on shared storage, ready for rapid rebuilds.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-calendar-check text-primary me-2"></i>Monthly DR Drills</h6>
-                                            <p class="text-muted small mb-0">Automated disaster recovery drills run monthly in a sandboxed environment. Each drill validates the recovery bundle, confirms components would restore correctly, verifies the live system was not modified, then cleans up.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-camera-reels text-primary me-2"></i>ZFS Snapshots</h6>
-                                            <p class="text-muted small mb-0">Storage is backed by ZFS with automated snapshot policies at three tiers: frequent snapshots retained for hours, daily snapshots retained for weeks, and weekly snapshots retained for months.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-shield-lock text-primary me-2"></i>Conservative Safety Model</h6>
-                                            <p class="text-muted small mb-0">All automated actions follow a conservative policy: prefer quarantine over deletion, require preflight checks before service restart, never auto-execute destructive changes, and gate risky operations behind human approval.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-bar-chart-steps text-primary me-2"></i>Weekly Snapshots</h6>
-                                            <p class="text-muted small mb-0">Comprehensive weekly reports capture node health, mount status, queue state, archive growth, and curation metrics — providing a historical record of cluster operational health over time.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 6 — Automation and Self-Healing -->
-            <section class="py-5 bg-light">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <h2 class="h3 fw-bolder mb-3"><span class="text-gradient d-inline">Automation &amp; Self-Healing</span></h2>
-                            <p class="text-muted mb-4">The platform generates its own maintenance work. Rather than relying on manual intervention to detect and remediate issues, the orchestrator continuously monitors cluster health signals and creates appropriate tasks when action is needed.</p>
-                            <div class="row gx-4 gy-3">
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-robot text-primary me-2"></i>Autonomous Task Generation</h6>
-                                            <p class="text-muted small mb-0">A rule engine evaluates cluster health signals — node availability, mount integrity, queue health, and performance trends — against a set of detection rules. When a rule triggers, it creates a task with appropriate classification: safe operations go directly to the queue, risky actions are placed in an approval queue for human review, and advisory-only detections are logged without creating tasks.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-check2-circle text-primary me-2"></i>Approval Gates</h6>
-                                            <p class="text-muted small mb-0">Tasks classified as potentially destructive or high-impact are routed to a separate approval queue rather than executing automatically. This creates a clear boundary between what the system can do safely on its own and what requires human judgment. Cooldown tracking prevents duplicate task creation when the same condition is detected repeatedly.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Section 7 — What This Demonstrates -->
-            <section class="py-5">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <h2 class="h3 fw-bolder mb-3"><span class="text-gradient d-inline">What This Demonstrates</span></h2>
-                            <p class="text-muted mb-4">This platform is a working demonstration of the engineering practices and design thinking I bring to infrastructure work.</p>
-                            <div class="row gx-4 gy-3">
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-lightbulb text-primary me-2"></i>Systems Thinking</h6>
-                                            <p class="text-muted small mb-0">The cluster is designed as a cohesive system — not a collection of scripts. Routing, health, memory, curation, recovery, and orchestration all interact through well-defined interfaces on shared storage.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-shield-check text-primary me-2"></i>Reliability Engineering</h6>
-                                            <p class="text-muted small mb-0">Multiple layers of defense protect against data loss and service degradation: preflight guards, runtime watchdogs, automated recovery, snapshot-backed storage, and recurring DR validation.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-gear text-primary me-2"></i>Infrastructure Automation</h6>
-                                            <p class="text-muted small mb-0">Every recurring operation is automated and scheduled. Manual intervention is reserved for approval decisions and architecture changes — not for keeping the lights on.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-diagram-3 text-primary me-2"></i>Distributed Systems Design</h6>
-                                            <p class="text-muted small mb-0">Shared-nothing memory architecture, file-based coordination, health-aware dispatch, and graceful degradation — built for the real failure modes of multi-node infrastructure.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-pencil-square text-primary me-2"></i>Operational Documentation</h6>
-                                            <p class="text-muted small mb-0">Every subsystem has architecture documentation, scheduling references, and clear rollback procedures. Operational knowledge is curated automatically, not left in chat logs or memory.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-arrows-collapse text-primary me-2"></i>Recovery-First Design</h6>
-                                            <p class="text-muted small mb-0">The system is designed to be rebuilt, not just maintained. Portable recovery bundles, validated DR drills, and conservative safety policies ensure resilience isn't just a feature — it's the foundation.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Additional Technical Details -->
-            <section class="py-4 bg-light">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <h2 class="h3 fw-bolder mb-3"><span class="text-gradient d-inline">Infrastructure Details</span></h2>
-                            <div class="row gx-4 gy-3">
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-gpu-card text-primary me-2"></i>Local AI Inference</h6>
-                                            <p class="text-muted small mb-0">RTX 4090 running multiple large language models via Ollama — no cloud API dependencies for core inference workloads.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-hdd-rack text-primary me-2"></i>Proxmox Cluster</h6>
-                                            <p class="text-muted small mb-0">Three-node Proxmox VE hypervisor cluster (three of the four nodes) with centralized TrueNAS/ZFS software-defined storage and OPNsense network segmentation.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-shield-check text-primary me-2"></i>Security Posture</h6>
-                                            <p class="text-muted small mb-0">Zero-trust posture: OPNsense perimeter firewall, VLAN micro-segmentation, identity-based mesh access (Tailscale), SSH key-only authentication, CI-enforced secret scanning, and a written credential hygiene policy.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Engineering Outcomes (STAR) -->
-            <section class="py-5" id="star">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <h2 class="h3 fw-bolder mb-3"><span class="text-gradient d-inline">Case Study: Situation, Task, Action, Result</span></h2>
-                            <p class="text-muted mb-4">The platform in STAR form — what existed, what had to change, what was built, and what it delivers.</p>
-                            <div class="row gx-4 gy-3">
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-exclamation-triangle text-primary me-2"></i>Situation</h6>
-                                            <p class="text-muted small mb-0">Four heterogeneous nodes — a GPU inference gateway, a hypervisor and storage controller, and two compute workers — ran independent scripts with no shared scheduler, no shared state, and no automated recovery. Every failure required manual diagnosis over SSH, and losing the coordinator meant rebuilding it from memory with an unbounded recovery time.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-bullseye text-primary me-2"></i>Task</h6>
-                                            <p class="text-muted small mb-0">Design a control plane that schedules work across the fleet by health and role, keeps operational state durable and shared without a database single point of failure, detects and repairs its own degradation, bounds the blast radius of any automated action, and can be rebuilt from scratch on demand — then prove that recovery on a schedule instead of assuming it.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-diagram-3 text-primary me-2"></i>Action</h6>
-                                            <ul class="text-muted small mb-0 star-list">
-                                                <li><strong>Separated concerns into five planes</strong> (control, compute, knowledge, reliability, observability) with well-defined interfaces on shared storage, so each plane degrades and evolves independently.</li>
-                                                <li><strong>Built an adaptive scheduler</strong> that scores each job against node role fitness, historical success rate, execution time, and recency, so routing policy self-tunes from execution data.</li>
-                                                <li><strong>Implemented a database-free durable work queue</strong> — jobs as individual records moving through pending, running, done, and failed states on shared storage, with stale-lease detection returning crashed work to the queue.</li>
-                                                <li><strong>Designed shared-nothing state management</strong>: plain-text operational records on ZFS with three-tier snapshot retention, rebuildable per-node semantic indexes, and nightly curation that promotes durable facts and archives noise.</li>
-                                                <li><strong>Added self-healing</strong>: a runtime watchdog checks service health, mount integrity, and index consistency, quarantines corrupt state, and restores from verified backups; preflight guards refuse to start on inconsistent state.</li>
-                                                <li><strong>Bounded the blast radius</strong>: a rule engine turns health signals into tasks, safe actions run automatically, destructive or high-impact actions wait in an approval queue, and cooldowns prevent task storms.</li>
-                                                <li><strong>Made recovery a tested property</strong>: packaged the entire control plane into a portable recovery bundle and run monthly sandboxed DR drills that validate the rebuild without touching production state.</li>
-                                                <li><strong>Instrumented everything</strong>: weekly operational snapshots of node health, mount status, queue state, archive growth, and curation metrics feed the status dashboard and the SRE pipeline.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="card shadow border-0 rounded-4 h-100">
-                                        <div class="card-body p-4">
-                                            <h6 class="fw-bolder"><i class="bi bi-graph-up text-primary me-2"></i>Result</h6>
-                                            <ul class="text-muted small mb-0 star-list">
-                                                <li><strong>Graceful degradation:</strong> workers keep executing when the coordinator is offline, and shared state survives any single node failure.</li>
-                                                <li><strong>Rehearsed recovery:</strong> the full control plane is rebuilt from the recovery bundle in a sandbox every month, so recovery is measured rather than assumed.</li>
-                                                <li><strong>Contained automation:</strong> no destructive action has ever executed without human approval; safe remediation runs without an operator in the loop.</li>
-                                                <li><strong>Self-tuning operations:</strong> routing quality improves as execution history grows, with no manual rebalancing.</li>
-                                                <li><strong>Operator time reclaimed:</strong> manual effort is reserved for approval decisions and architecture changes, not for keeping services alive.</li>
-                                                <li><strong>No external inference dependency:</strong> self-hosted LLM inference on the RTX 4090 gateway removes per-token cost and third-party availability risk from core workloads.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- GitHub Callout -->
-            <section class="py-4">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10">
-                            <div class="card shadow border-0 rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #0a0e27, #1a1f3a); border: 1px solid rgba(108,99,255,0.2) !important;">
-                                <div class="card-body p-4 text-center">
-                                    <p style="color: #a8b2d1; margin-bottom: 0.75rem;"><i class="bi bi-github" style="font-size: 1.5rem;"></i></p>
-                                    <p style="color: #a8b2d1; margin-bottom: 1rem;">All infrastructure code, automation, and documentation are open source.</p>
-                                    <div class="d-flex flex-wrap justify-content-center gap-2">
-                                        <a href="https://github.com/MichealBreedlove/Lab" target="_blank" class="btn px-4 py-2" style="background: #6C63FF; color: #fff; border: none;">View on GitHub →</a>
-                                        <a href="/status.html" class="btn px-4 py-2" style="background: rgba(255,255,255,0.1); color: #a8b2d1; border: 1px solid rgba(255,255,255,0.15);">Live Status →</a>
-                                        <a href="/contact.html" class="btn px-4 py-2" style="background: rgba(255,255,255,0.1); color: #a8b2d1; border: 1px solid rgba(255,255,255,0.15);">Get in Touch →</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
+            <h2 class="h4 fw-bolder text-primary mb-3">Which actions need approval?</h2>
+            <p>A rule engine turns observations such as an unreachable node or a missing mount into maintenance tasks. The response depends on the possible impact.</p>
+            <ul>
+                <li class="mb-2"><strong>Advisory.</strong> Record a condition for review without creating a job.</li>
+                <li class="mb-2"><strong>Routine.</strong> Send an approved low-risk task to a worker. A cooldown reduces repeat jobs when an alert persists.</li>
+                <li><strong>High impact.</strong> Hold potentially destructive work in an approval queue for human review.</li>
+            </ul>
+            <p class="mb-0">A separate reliability check can pause higher-risk actions when a monitored service is degraded. <a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py">See the VM restart test</a>.</p>
+            </div></section>
+            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
+            <h2 class="h4 fw-bolder text-primary mb-3">What can still fail?</h2>
+            <p>The design separates several responsibilities, but some services still depend on a specific machine. I use these dependencies to plan recovery.</p>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead><tr><th scope="col">Dependency</th><th scope="col">Impact and recovery</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Coordinator</th><td>New job assignments depend on Jasper. A recovery bundle stores routing rules, worker settings, queue layout and scheduling notes for a rebuild.</td></tr>
+                        <tr><th scope="row">Shared storage</th><td>Workers need access to shared job records. Local indexes help with search, but they cannot replace the queue or its source files. I use frequent, daily and weekly ZFS snapshots for rollback.</td></tr>
+                        <tr><th scope="row">GPU memory</th><td>Other workloads can slow the model server. In one incident, I freed memory and confirmed that responses returned to under 500 ms. <a href="/case-study-sre-pipeline.html">Read the incident review</a>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            </div></section>
+            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
+            <h2 class="h4 fw-bolder text-primary mb-3">Network and recovery controls</h2>
+            <div class="row g-4">
+            <div class="col-md-6"><h3 class="h6 fw-bolder">Network boundaries</h3><p class="mb-0 text-muted">I use OPNsense and VLANs to separate management, storage, inference and connected devices. Tailscale provides remote access, and SSH keys authenticate administrative sessions.</p></div>
+            <div class="col-md-6"><h3 class="h6 fw-bolder">Configuration history</h3><p class="mb-0 text-muted">Linux and Windows collectors capture settings. Local redaction runs before Git commits. GitHub Actions scans for 11 known patterns. <a href="/case-study-gitops-backups.html">Read the backup case study</a>.</p></div>
+            <div class="col-md-6"><h3 class="h6 fw-bolder">Recovery drills</h3><p class="mb-0 text-muted">A monthly task is configured to check the recovery bundle in a sandbox. The procedure checks the restored components, verifies that the live files were left alone and removes the test environment.</p></div>
+            <div class="col-md-6"><h3 class="h6 fw-bolder">Security monitoring</h3><p class="mb-0 text-muted">My Wazuh integration retrieves agent status and recent alerts. A separate Bash script helps review authentication records. <a href="/auth-log-review.html">Walk through the sign-in exercise</a>.</p></div>
+            </div>
+            </div></section>
+            <section id="star" class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
+            <h2 class="h4 fw-bolder text-primary mb-3">Why I chose a file-based queue</h2>
+            <p>The four machines originally ran separate scripts. I wanted one place to see which jobs had started, which had failed and whether a retry might repeat an action.</p>
+            <p>At this scale, a file for each job makes the state easy to inspect. Keeping search databases local lets me rebuild one index without asking every worker to write to the same SQLite file.</p>
+            <p class="mb-0"><strong>The tradeoff.</strong> A timed-out worker may already have performed the action. Before retrying work that changes state, I need to check what happened on the target machine. The queue record alone cannot resolve that question.</p>
+            </div></section>
+            <div class="d-flex flex-wrap gap-2"><a href="https://github.com/MichealBreedlove/Lab" class="btn btn-primary">Lab repository</a>
+            <a href="/proof.html" class="btn btn-outline-primary">Project evidence</a>
+            <a href="/projects.html" class="btn btn-outline-primary">All projects</a></div>
+            </div></div>
+            </div>
         </main>
 
         <!-- Footer -->
-        <footer class="bg-white py-4 mt-auto">
-            <div class="container px-5">
-                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0">Copyright &copy; Micheal Breedlove <span data-year>2026</span></div></div>
-                    <div class="col-auto">
-                        <a class="small" href="mailto:mikejohnbreedlove@gmail.com">Email</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="https://www.linkedin.com/in/micheal-breedlove" target="_blank">LinkedIn</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="https://github.com/MichealBreedlove" target="_blank">GitHub</a>
-                        <span class="mx-1">&middot;</span>
-                        <span class="small text-muted">Fairfield, CA</span>
-                    </div>
-                </div>
-            </div>
-        </footer>
+        <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>

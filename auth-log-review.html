@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content="Micheal Breedlove" />
+        <title>Reviewing failed SSH sign-ins | Micheal Breedlove</title>
+        <meta name="description" content="How I would investigate five failed SSH sign-ins and a later success from a different address. A synthetic case with my Bash log analyzer and Wazuh integration." />
+        <link rel="canonical" href="https://www.michealbreedlove.com/auth-log-review.html" />
+        <meta property="og:title" content="Reviewing failed SSH sign-ins | Micheal Breedlove" />
+        <meta property="og:description" content="How I would investigate five failed SSH sign-ins and a later success from a different address. A synthetic case with my Bash log analyzer and Wazuh integration." />
+        <meta property="og:url" content="https://www.michealbreedlove.com/auth-log-review.html" />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://www.michealbreedlove.com/assets/profile-800.png" />
+        <meta property="og:image:alt" content="Micheal Breedlove" />
+        <meta name="twitter:card" content="summary" />
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/auth-log-review.html#article","url":"https://www.michealbreedlove.com/auth-log-review.html","headline":"Reviewing failed SSH sign-ins","description":"How I would investigate five failed SSH sign-ins and a later success from a different address. A synthetic case with my Bash log analyzer and Wazuh integration.","image":"https://www.michealbreedlove.com/assets/profile-800.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Security operations","Authentication log analysis","Wazuh","Linux","SSH"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <style>
+            .work-story {
+                width: min(100% - 2.5rem, 49rem);
+                margin: 0 auto;
+                padding: clamp(1.5rem, 5vw, 3rem) 0 3.5rem;
+                color: #334155;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+            }
+            .work-story .work-tools, .work-story .work-links {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: .7rem 1rem;
+            }
+            .work-story .work-tools { margin-bottom: 2rem; font-size: .9rem; }
+            .work-story .btn-copy-link { min-height: 2.35rem; color: #334155; border-color: #cbd5e1; }
+            .work-story .work-label {
+                color: #1e40af;
+                margin: 0 0 .55rem;
+                font-weight: 700;
+                font-size: .8rem;
+                text-transform: uppercase;
+                letter-spacing: .07em;
+            }
+            .work-story h1, .work-story h2 { text-wrap: balance; font-weight: 800; }
+            .work-story h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+            .work-story h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 .9rem; }
+            .work-story p { max-width: 71ch; }
+            .work-story .work-intro { margin: 1.1rem 0 0; font-size: 1.125rem; max-width: 65ch; }
+            .work-story section { margin-top: 2rem; padding: 1.8rem 0 0; border-top: 1px solid #d7e0ea; }
+            .work-story section > :last-child { margin-bottom: 0; }
+            .work-story a { font-weight: 600; text-underline-offset: .18em; color: #1d4ed8; }
+            .work-story a:hover { color: #1e3a8a; }
+            .work-story .work-panel {
+                padding: clamp(1rem, 3vw, 1.6rem);
+                border: 1px solid #d7e0ea;
+                border-radius: .8rem;
+                background: #fff;
+                margin: 1.25rem 0;
+            }
+            .work-story .work-panel > :last-child { margin-bottom: 0; }
+            .work-story .work-panel figcaption { font-size: .9rem; font-weight: 700; margin-bottom: .85rem; }
+            .work-story .work-links { padding-top: 1.5rem; border-top: 1px solid #d7e0ea; margin-top: 2rem; font-size: .94rem; }
+            .work-story .work-note { font-size: .92rem; color: #475569; }
+            .work-story code { color: #1342a3; }
+            .work-story strong { color: #0f172a; }
+            @media print {
+                .work-story .work-tools, .work-story .work-links, .navbar { display: none; }
+                .work-story { width: 100%; padding: 0; line-height: 1.4; font-size: 10.5pt; }
+                .work-story h1 { font-size: 22pt; }
+                .work-story h2 { font-size: 14pt; }
+                .work-story .work-intro { font-size: 11pt; }
+                .work-story section { margin-top: .9rem; padding-top: .8rem; }
+                .work-story .work-panel { break-inside: avoid; }
+            }
+            .work-story .log-list { padding: 0; margin: 0; list-style: none; }
+            .work-story .log-list li {
+                display: grid;
+                grid-template-columns: minmax(9rem, 25%) 1fr;
+                align-items: baseline;
+                gap: .15rem 1rem;
+                padding: .85rem 0;
+                border-top: 1px solid #e2e8f0;
+            }
+            .work-story .log-list time { font-variant-numeric: tabular-nums; color: #1e40af; font-weight: 700; }
+            .work-story details { border-top: 1px solid #e2e8f0; }
+            .work-story summary { padding-top: .85rem; color: #1d4ed8; font-weight: 600; }
+            .work-story pre {
+                font-size: .83rem;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                padding: 1rem;
+                margin: .75rem 0 0;
+                background: #eef4ff;
+                border-radius: .4rem;
+            }
+            .work-story pre code { color: #102344; }
+            .work-story .work-verdict { border-left: .2rem solid #2563eb; padding-left: 1rem; margin: 1.3rem 0 0; }
+            @media (max-width: 36rem) {
+                .work-story .log-list li { grid-template-columns: 1fr; }
+            }
+        </style>
+    <link rel="stylesheet" href="/css/portfolio.css">
+    </head>
+    <body class="d-flex flex-column h-100 bg-light">
+        <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
+        <main class="flex-shrink-0" id="page-main">
+            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+            <article class="work-story">
+                <div class="work-tools">
+                    <a href="/projects.html"><span aria-hidden="true">← </span>All projects</a>
+                    <button type="button" class="btn-copy-link" onclick="copyPageLink(this)" aria-label="Copy a link to this case study"><i class="bi bi-link-45deg me-1" aria-hidden="true"></i>Copy link</button>
+                </div>
+                <header>
+                    <p class="work-label">Security operations &nbsp; / &nbsp; Synthetic exercise</p>
+                    <h1>Five failed SSH sign-ins. Then a successful login.</h1>
+                    <p class="work-intro">Would I escalate? I’d keep the case open and verify the successful session first. The same account appears in all six records, but the source address and sign-in method both change.</p>
+                </header>
+
+                <section aria-labelledby="records">
+                    <h2 id="records">What the records show</h2>
+                    <p>I created this example to show how I’d review a Linux sign-in alert. The account, addresses and events are fictional. All six events concern the same host and fall within a five-minute review window.</p>
+                    <figure class="work-panel">
+                        <figcaption>Synthetic SSH events &nbsp; / &nbsp; 09:01–09:06 UTC</figcaption>
+                        <ol class="log-list">
+                            <li>
+                                <div><time datetime="09:02">09:02</time>–<time datetime="09:04">09:04</time></div>
+                                <div>Five password attempts for <code>labuser</code> fail from <code>192.0.2.18</code>.</div>
+                            </li>
+                            <li>
+                                <time datetime="09:05">09:05</time>
+                                <div>A public key is accepted for <code>labuser</code> from a different address, <code>198.51.100.23</code>.</div>
+                            </li>
+                        </ol>
+                        <details>
+                            <summary>View the six synthetic log excerpts</summary>
+                            <pre><code>09:02:03 sshd: Failed password for labuser from 192.0.2.18
+09:02:35 sshd: Failed password for labuser from 192.0.2.18
+09:03:13 sshd: Failed password for labuser from 192.0.2.18
+09:03:46 sshd: Failed password for labuser from 192.0.2.18
+09:04:37 sshd: Failed password for labuser from 192.0.2.18
+09:05:12 sshd: Accepted publickey for labuser from 198.51.100.23</code></pre>
+                        </details>
+                    </figure>
+                    <p>One explanation is that the owner signed in with a valid key while someone else tried a password. Another is that a single person changed networks and sign-in methods. The timestamps alone can’t tell me who was behind either address.</p>
+                </section>
+
+                <section aria-labelledby="tooling">
+                    <h2 id="tooling">What my tools can tell me</h2>
+                    <p>My <a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/scripts/log_analysis.sh">Bash log analyzer</a> counts failed SSH attempts by source IPv4 address. For this sample, the first address meets the default threshold of five failures. The successful login falls outside that count. I’d miss it if I only reviewed the summary.</p>
+                    <p>I’d use my <a href="https://github.com/MichealBreedlove/aegis-cluster-mcp">Wazuh integration</a> to check agent status and recent alerts for this host, then compare them with the source logs. A gap in reporting would limit what I could conclude from a quiet dashboard.</p>
+                </section>
+
+                <section aria-labelledby="call">
+                    <h2 id="call">What would change my decision</h2>
+                    <p>I’d compare the accepted key’s fingerprint in the full log with the account’s authorized keys and confirm the session with the owner through a trusted channel. I’d also review subsequent privileged commands and any changes to authorized keys.</p>
+                    <p><strong>If the owner recognizes the session</strong> and the key and subsequent activity match expectations, I’d document the evidence and close the question of unauthorized access. I’d review the failed attempts separately for a pattern across accounts or hosts.</p>
+                    <p><strong>If the session is unexpected</strong> or I find an unexplained key change, I’d escalate promptly with the relevant records and follow the team’s response procedure.</p>
+                    <div class="work-verdict">
+                        <p class="work-label">Example handoff</p>
+                        <p>Open pending verification. Five password failures from one address preceded a successful key-based login from another. No evidence yet links the two sources. Verify the accepted key and check activity after 09:05 UTC.</p>
+                    </div>
+                </section>
+                <div class="work-links">
+                    <a href="/press-farm.html">Next project &nbsp; / &nbsp; PRESS Farm <span aria-hidden="true">→</span></a>
+                    <a href="/contact.html">Contact Micheal</a>
+                </div>
+            </article>
+        </main>
+        <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/scripts.js"></script>
+    </body>
+</html>
