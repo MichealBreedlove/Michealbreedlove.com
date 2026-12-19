@@ -2,8 +2,10 @@
 
 **Title:** Ollama inference latency spike on Jasper
 **Severity:** SEV2 — Minor
-**Trigger:** SLO burn rate 3.2x in rolling_1h (threshold: 6x)
+**Recorded alert data:** SLO burn rate 3.2x in rolling_1h (threshold: 6x)
 **Status:** ✅ Resolved
+
+**Review note** — The exported timeline lists a 3.2× burn rate and a 6× threshold. The rate is below that threshold. The export does not establish which rule fired. The elapsed times below come from the event timestamps.
 
 | Time (UTC) | Event | Detail | Actor |
 |---|---|---|---|

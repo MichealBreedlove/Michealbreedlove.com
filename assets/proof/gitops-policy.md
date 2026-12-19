@@ -17,17 +17,14 @@ Every node in the cluster auto-commits its sanitized state to GitHub daily. This
 - Enabled services list
 - Configuration files (sanitized)
 
-## What Never Gets Committed
+## Data excluded by policy
 - API keys, tokens, passwords (stripped by sanitize pipeline)
 - SSH private keys (regenerate on restore)
 - OpenClaw auth profiles (re-pair on restore)
 - Session data, cookies, credentials
 
 ## CI Gate
-`verify-no-secrets.yml` runs on every push:
-- Scans for 11 secret patterns
-- Checks for known sensitive filenames (.env, auth-profiles.json, etc.)
-- **Blocks the merge** on any detection
+The [public scan workflow](https://github.com/MichealBreedlove/gitops-backup-system/blob/main/.github/workflows/secret-scan.yml) checks pushes and pull requests for 11 credential patterns. A match fails the check. Merge enforcement depends on branch rules. Local sanitization runs before upload.
 
 ## Restore Procedure
 1. `git clone https://github.com/MichealBreedlove/Lab.git`

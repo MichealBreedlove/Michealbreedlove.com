@@ -13,6 +13,8 @@
 | **Resolved** | 2026-02-28T14:45:00Z |
 | **SLO** | ollama_availability (99.5% target) |
 
+**Review note** — The exported timeline lists a 3.2× burn rate and a 6× threshold. The rate is below that threshold. The export does not establish which rule fired. The elapsed times below come from the event timestamps.
+
 ## Impact
 
 Inference latency for Qwen 2.5 32B exceeded 2 seconds (normal: <500ms). All OpenClaw agents routing through Jasper experienced degraded response times. No data loss. No downstream incidents triggered.
@@ -34,8 +36,8 @@ VS Code Remote Tunnel was consuming ~3GB of VRAM on the RTX 4090, leaving insuff
 ## Lessons Learned
 
 ### What went well
-- SLO burn rate alert fired within 2 minutes of degradation onset
-- Incident auto-created with correct severity and SLO linkage
+- The system recorded an incident before manual investigation began
+- The record includes timestamps, severity and the affected service
 - Resolution was straightforward once root cause identified
 
 ### What didn't go well

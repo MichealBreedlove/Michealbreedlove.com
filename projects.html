@@ -4,18 +4,18 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-        <meta name="description" content="Engineering case studies by Micheal Breedlove (cybersecurity student and homelab builder): self-healing AI cluster control plane, SLO-driven SRE pipeline, CI-enforced secrets control, hypervisor cluster, zero-trust segmentation, chaos engineering." />
+        <meta name="description" content="Review an SSH sign-in exercise, an ordering app for two restaurant kitchens and a service recovery case from my four-node lab." />
         <meta name="author" content="Micheal Breedlove" />
-        <title>Projects | Micheal Breedlove — Cybersecurity &amp; Infrastructure Portfolio</title>
+        <title>Security and IT projects | Micheal Breedlove</title>
                 <link rel="canonical" href="https://www.michealbreedlove.com/projects.html" />
-        <meta property="og:title" content="Projects — Micheal Breedlove" />
-        <meta property="og:description" content="AI cluster, SRE pipeline, GitOps backups, Proxmox, network security, chaos testing. Real infrastructure, real results." />
+        <meta property="og:title" content="Security and IT projects | Micheal Breedlove" />
+        <meta property="og:description" content="Review an SSH sign-in exercise, an ordering app for two restaurant kitchens and a service recovery case from my four-node lab." />
         <meta property="og:url" content="https://www.michealbreedlove.com/projects.html" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/og-projects.png" />
         <meta name="twitter:card" content="summary_large_image" />        
-        <meta name="twitter:title" content="Projects — Micheal Breedlove" />
-        <meta name="twitter:description" content="AI cluster, SRE pipeline, GitOps backups, Proxmox, network security, chaos testing. Real infrastructure, real results." />
+        <meta name="twitter:title" content="Security and IT projects | Micheal Breedlove" />
+        <meta name="twitter:description" content="Review an SSH sign-in exercise, an ordering app for two restaurant kitchens and a service recovery case from my four-node lab." />
         <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/og-projects.png" />
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,313 +23,130 @@
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
-            <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/","image":"https://www.michealbreedlove.com/assets/profile-800.png","email":"mailto:mikejohnbreedlove@gmail.com","jobTitle":"Cybersecurity Student (B.S. Cybersecurity & Information Assurance, WGU)","description":"Cybersecurity student and career changer who builds and documents a self-hosted security and infrastructure lab. U.S. Army veteran (Unit Supply Specialist, 92Y; Signals Intelligence Analyst (35N) training) with a prior TS/SCI clearance (eligible for reinvestigation). CompTIA Tech+ certified; CompTIA Security+ in progress; B.S. Cybersecurity & Information Assurance at Western Governors University in progress. Designs and operates a self-healing, zero-trust private cloud with SLO-driven reliability, automated incident response, CI-enforced secrets controls, and monthly validated disaster recovery. Seeking entry-level SOC Analyst, Security Analyst, and IT Operations roles (remote or Northern California).","address":{"@type":"PostalAddress","addressLocality":"Fairfield","addressRegion":"CA","addressCountry":"US"},"sameAs":["https://github.com/MichealBreedlove","https://www.linkedin.com/in/micheal-breedlove"],"hasOccupation":{"@type":"Occupation","name":"Cybersecurity Student","occupationalCategory":["15-1212.00 Information Security Analysts","15-1244.00 Network and Computer Systems Administrators"],"skills":"Site Reliability Engineering (SLOs, error budgets, burn-rate alerting); Zero-Trust Network Segmentation; Infrastructure as Code (Ansible, GitHub Actions, GitOps); Disaster Recovery & Chaos Engineering; Incident Response; Proxmox VE; ZFS/TrueNAS; OPNsense; Tailscale; Linux; Windows; Python; PowerShell; Bash"},"seeks":{"@type":"Demand","name":"Entry-level SOC Analyst / Security Analyst / IT Operations role","description":"Actively seeking and available for interviews. Remote or on-site in Northern California. Prior TS/SCI clearance, eligible for reinvestigation."},"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"CompTIA Tech+","credentialCategory":"Professional Certification","dateCreated":"2025","recognizedBy":{"@type":"Organization","name":"CompTIA"}},{"@type":"EducationalOccupationalCredential","name":"CompTIA Security+ (in progress, target 2026)","credentialCategory":"Professional Certification","recognizedBy":{"@type":"Organization","name":"CompTIA"}},{"@type":"EducationalOccupationalCredential","name":"U.S. Government Top Secret / SCI Security Clearance (prior; eligible for reinvestigation)","credentialCategory":"Security Clearance","recognizedBy":{"@type":"Organization","name":"United States Army"}}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Western Governors University","description":"B.S. Cybersecurity & Information Assurance (in progress, 2026–)"},{"@type":"CollegeOrUniversity","name":"The Culinary Institute of America","description":"AOS, Culinary Arts (2018)"}],"knowsAbout":["Site Reliability Engineering","Service Level Objectives","Error Budgets","Burn-Rate Alerting","Incident Response","Postmortems","Disaster Recovery","Chaos Engineering","Zero Trust Architecture","Network Segmentation","VLANs","OPNsense","Tailscale","Infrastructure as Code","Ansible","GitHub Actions","CI/CD Security Gates","Secret Scanning","GitOps","Proxmox VE","KVM","ZFS","TrueNAS","NFS","Linux Administration","Windows Server","PowerShell","Python","Bash","Distributed Systems","Self-Hosted LLM Inference","Ollama","Signals Intelligence","Cybersecurity"]}</script>            <!-- Analytics: uncomment and set domain for Plausible (privacy-friendly, no cookies) -->
+                        <!-- Analytics: uncomment and set domain for Plausible (privacy-friendly, no cookies) -->
         <!-- <script defer data-domain="michealbreedlove.com" src="https://plausible.io/js/script.js"></script> -->
+        <style>
+            .project-reading { color: #334155; line-height: 1.7; overflow-wrap: anywhere; }
+            .project-reading h1, .project-reading h2, .project-reading h3 { text-wrap: balance; color: #102344; }
+            .project-reading h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+            .project-reading .lead { max-width: 70ch; font-size: 1.125rem; font-weight: 400; }
+            .project-reading a:not(.btn) { color: #1d4ed8; font-weight: 600; text-underline-offset: .18em; }
+            .project-reading .text-muted { color: #475569 !important; }
+            .project-reading .btn-copy-link { color: #334155; border-color: #cbd5e1; min-height: 2.35rem; }
+            .project-reading .btn-primary { background: #1d4ed8; color: #fff; }
+            .project-reading .btn-primary:hover { background: #1e40af; }
+            .project-reading .stretched-link:focus-visible::after { outline: 3px solid #1d4ed8; border-radius: 1rem; }
+            .project-reading .table > :not(caption) > * > * { padding-block: .8rem; }
+            .project-reading .card:has(.stretched-link:hover) { box-shadow: 0 0 0 2px #96b9f6 !important; }
+            @media (max-width: 36rem) {
+                .project-reading .table { font-size: .89rem; }
+                .project-reading .btn { width: 100%; }
+                .project-reading .card-body { padding: 1.2rem !important; }
+            }
+        </style>
+    <link rel="stylesheet" href="/css/portfolio.css">
     </head>
     <body class="d-flex flex-column h-100 bg-light">
         <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
         <main class="flex-shrink-0" id="page-main">
             <!-- Navigation -->
-            <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
-                <div class="container px-5">
-                    <a class="navbar-brand" href="index.html"><span class="fw-bolder text-primary">Micheal Breedlove</span></a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
-                            <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/resume.html">Resume</a></li>
-                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/projects.html">Projects</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/ai-cluster.html">Architecture</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/proof.html">Proof</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/now.html">Now</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/status.html">Status</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </nav>
-            <!-- Open to roles -->
-            <div class="subnav-strip">
-                <div class="container">
-                    Seeking entry-level SOC Analyst · Security Analyst · IT Operations roles &nbsp;·&nbsp; Prior TS/SCI (eligible for reinvestigation) &nbsp;·&nbsp; Fairfield, CA / Remote &nbsp;·&nbsp; <a href="/contact.html">Get in touch →</a>
-                </div>
+            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html" aria-current="page">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+
+            <div class="project-reading container px-4 px-md-5 py-5" id="flagship">
+            <div class="row justify-content-center"><div class="col-lg-11 col-xl-10">
+            <h1 class="display-5 fw-bolder mb-3"><span class="text-primary d-inline">Selected projects</span></h1>
+            <p class="lead mb-4">I built a workplace app that two kitchens use to order produce. My personal lab gives me a separate place to practice security monitoring, incident review and recovery.</p>
+            <div class="row g-4 mb-4">
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-shield-lock me-2"></i>Security analysis · Synthetic exercise</p>
+            <h2 class="h5 fw-bolder">Reviewing failed SSH sign-ins</h2>
+            <p class="text-muted">Five failed attempts, one successful login and two IP addresses. I compare the events and explain when I would escalate.</p>
+            <a href="/auth-log-review.html" class="stretched-link mt-auto fw-semibold">Review the sign-in evidence <span aria-hidden="true">→</span></a>
+            </div></article>
             </div>
-            <!-- Projects Section -->
-            <section class="py-5" id="flagship">
-                <div class="container px-5 mb-5">
-                    <div class="text-center mb-5">
-                        <h1 class="display-5 fw-bolder mb-0"><span class="text-gradient d-inline">Projects</span></h1>
-                        <p class="lead fw-normal text-muted mt-3">Real infrastructure, real automation, real results. Each project solves a specific problem with measurable outcomes.</p>
-                    </div>
-                    <div class="row gx-5 justify-content-center">
-                        <div class="col-lg-11 col-xl-9 col-xxl-8">
-
-                            <!-- Flagship Case Studies -->
-                            <h2 class="fw-bolder mb-3">Flagship Case Studies</h2>
-                            <p class="text-muted mb-4">STAR-format deep dives into the engineering behind the platform.</p>
-                            <div class="row g-4 mb-5">
-                                <div class="col-md-4">
-                                    <a href="/ai-cluster.html" class="text-decoration-none">
-                                        <div class="card shadow border-0 rounded-4 h-100">
-                                            <div class="card-body p-4">
-                                                <h6 class="fw-bolder mb-2"><i class="bi bi-diagram-3 text-primary me-1"></i> AI Cluster</h6>
-                                                <p class="small text-muted mb-2">Four-node private cloud: GPU inference gateway, self-healing control plane, adaptive scheduling, rehearsed disaster recovery.</p>
-                                                <span class="small fw-semibold text-primary">View Architecture →</span>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="col-md-4">
-                                    <a href="/case-study-sre-pipeline.html" class="text-decoration-none">
-                                        <div class="card shadow border-0 rounded-4 h-100">
-                                            <div class="card-body p-4">
-                                                <h6 class="fw-bolder mb-2"><i class="bi bi-bar-chart text-primary me-1"></i> SRE Pipeline</h6>
-                                                <p class="small text-muted mb-2">SLOs, error budgets, burn-rate alerting, incident management, and auto-generated postmortems.</p>
-                                                <span class="small fw-semibold text-primary">Read Case Study →</span>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div class="col-md-4">
-                                    <a href="/case-study-gitops-backups.html" class="text-decoration-none">
-                                        <div class="card shadow border-0 rounded-4 h-100">
-                                            <div class="card-body p-4">
-                                                <h6 class="fw-bolder mb-2"><i class="bi bi-git text-primary me-1"></i> GitOps Backups</h6>
-                                                <p class="small text-muted mb-2">Configuration state as code with two-layer secrets control — 11 patterns enforced in CI, zero credential exposure.</p>
-                                                <span class="small fw-semibold text-primary">Read Case Study →</span>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- ====== PROJECT 1: AI Cluster (Flagship) ====== -->
-                            <div class="card shadow rounded-4 border-0 mb-5">
-                                <div class="card-body p-5">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <span class="badge bg-primary me-2">Flagship</span>
-                                        <span class="badge bg-dark">Live Infrastructure</span>
-                                    </div>
-                                    <h2 class="fw-bolder">AI Cluster Orchestration Platform (Four-Node Private Cloud)</h2>
-                                    <p class="text-muted mb-1"><strong>Situation:</strong> Metered cloud inference APIs created cost, rate-limit, and vendor-lock-in risk, and a fleet of heterogeneous nodes had no shared scheduler, state, or recovery path.</p>
-                                    <p class="text-muted mb-1"><strong>Task:</strong> Stand up self-hosted GPU inference behind a control plane that schedules, heals, and rebuilds itself.</p>
-                                    <p class="text-muted mb-1"><strong>Action:</strong> Built a four-node private cloud — RTX 4090 inference gateway, Proxmox/TrueNAS controller, two compute workers — and an orchestration layer with adaptive routing, shared-nothing state, approval-gated automation, and a monthly sandboxed DR drill.</p>
-                                    <p class="text-muted mb-3"><strong>Result:</strong> Three LLMs (16B/32B/70B) served locally at zero per-token cost with sub-second responses, a 99.9% gateway availability SLO, and disaster recovery that is validated every month.</p>
-                                    <h6 class="fw-bolder text-primary mb-2">What I Built</h6>
-                                    <ul class="small text-muted mb-3">
-                                        <li>Jasper (i9-13900K, 64GB, RTX 4090) — GPU inference gateway running Ollama</li>
-                                        <li>Nova (N305, 32GB) — Proxmox + TrueNAS + Ansible controller</li>
-                                        <li>Mira (i7-2600K, 16GB) + Orin (Dual Xeon E5-2667v4, 16GB) — compute fleet</li>
-                                        <li>OpenClaw AI agent orchestration with multi-model routing</li>
-                                        <li>52 cores / 80 threads / 128 GB RAM / 24 GB VRAM total cluster resources</li>
-                                    </ul>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <span class="badge bg-primary">Python</span>
-                                        <span class="badge bg-danger">Proxmox</span>
-                                        <span class="badge bg-success">Ansible</span>
-                                        <span class="badge bg-info">Ollama</span>
-                                        <span class="badge bg-warning text-dark">CUDA</span>
-                                        <span class="badge bg-secondary">OpenClaw</span>
-                                    </div>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <a href="https://github.com/MichealBreedlove/Lab" target="_blank" class="btn btn-outline-primary btn-sm"><i class="bi bi-github me-1"></i>GitHub</a>
-                                        <a href="/ai-cluster.html" class="btn btn-primary btn-sm"><i class="bi bi-diagram-3 me-1"></i>Interactive Diagram</a>
-                                        <a href="https://michealbreedlove.github.io/Lab/" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="bi bi-book me-1"></i>Documentation</a>
-                                    </div>
-                                    <div class="bg-light rounded-3 p-3">
-                                        <small class="fw-bolder text-primary">Recruiter TL;DR:</small>
-                                        <small class="text-muted"> Designed, secured, and operate a production-grade private cloud from bare metal — GPU inference, infrastructure as code, SLO monitoring, rehearsed DR, and documentation at the standard of an enterprise platform team.</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- ====== PROJECT 2: SRE Pipeline ====== -->
-                            <div class="card shadow rounded-4 border-0 mb-5">
-                                <div class="card-body p-5">
-                                    <h2 class="fw-bolder">SRE Automation Pipeline</h2>
-                                    <p class="text-muted mb-1"><strong>Situation:</strong> No reliability instrumentation: failures were found by hand hours later, and there was no objective signal for when automation was safe to run.</p>
-                                    <p class="text-muted mb-1"><strong>Task:</strong> Implement SLO-driven reliability with automated incident response and no SaaS tooling.</p>
-                                    <p class="text-muted mb-1"><strong>Action:</strong> Built the pipeline from first principles — SLI collection, error budgets, multi-window burn-rate alerting, an Incident Commander, generated postmortems, and a gatekeeper that blocks risky automation during budget burn.</p>
-                                    <p class="text-muted mb-3"><strong>Result:</strong> 6 SLOs across 5 rolling windows, incidents opened within 2 minutes of degradation, 13-minute average time to resolve, zero false-positive alerts, 100+ tests.</p>
-                                    <h6 class="fw-bolder text-primary mb-2">What I Built</h6>
-                                    <ul class="small text-muted mb-3">
-                                        <li>SLO engine: 6 objectives (gateway 99.9%, inference 99.5%, dashboard 99%)</li>
-                                        <li>Error budget tracking with 5 rolling windows (1h, 6h, 24h, 7d, 28d)</li>
-                                        <li>Multi-window burn rate alerting (fast/medium/slow thresholds)</li>
-                                        <li>Incident Commander: auto-trigger, timeline, evidence packs, postmortem markdown</li>
-                                        <li>Gatekeeper safety gates: deny risky actions when burn rate is high</li>
-                                        <li>100+ tests across the full pipeline</li>
-                                    </ul>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <span class="badge bg-primary">Python</span>
-                                        <span class="badge bg-danger">SRE</span>
-                                        <span class="badge bg-success">Bash</span>
-                                        <span class="badge bg-warning text-dark">Jinja2</span>
-                                    </div>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <a href="https://github.com/MichealBreedlove/Lab" target="_blank" class="btn btn-outline-primary btn-sm"><i class="bi bi-github me-1"></i>View Code</a>
-                                    </div>
-                                    <div class="bg-light rounded-3 p-3">
-                                        <small class="fw-bolder text-primary">Recruiter TL;DR:</small>
-                                        <small class="text-muted"> Implemented SLOs, error budgets, and automated incident management the way enterprise SRE teams run them — measured, gated, and documented.</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- ====== PROJECT 3: GitOps Backup System ====== -->
-                            <div class="card shadow rounded-4 border-0 mb-5">
-                                <div class="card-body p-5">
-                                    <h2 class="fw-bolder">GitOps Backup &amp; Secret Scanning</h2>
-                                    <p class="text-muted mb-1"><strong>Situation:</strong> Configuration state lived only on the nodes — no central capture, no change history, no control against a credential reaching version control.</p>
-                                    <p class="text-muted mb-1"><strong>Task:</strong> Capture every node's state as code daily, sanitize before commit, enforce in CI, and deliver a tested rebuild path across Windows and Linux.</p>
-                                    <p class="text-muted mb-1"><strong>Action:</strong> Platform-native collectors (systemd timers, Task Scheduler), regex sanitization pre-commit, a GitHub Actions gate scanning 11 secret patterns plus a filename blocklist, segregated per-node repo layout, and rebuild runbooks.</p>
-                                    <p class="text-muted mb-3"><strong>Result:</strong> 4 nodes committing daily, 11 patterns enforced in CI, zero credential exposure since deployment, 30-minute node rebuild, full Git audit trail.</p>
-                                    <h6 class="fw-bolder text-primary mb-2">What I Built</h6>
-                                    <ul class="small text-muted mb-3">
-                                        <li>Per-node backup scripts: systemd timers (Linux) + scheduled tasks (Windows)</li>
-                                        <li>Sanitize pipeline stripping API keys, tokens, emails, phone numbers before commit</li>
-                                        <li>GitHub Actions workflow scanning every push for 11 secret patterns</li>
-                                        <li>Credential policy documentation and incident response runbook</li>
-                                        <li>Segregated repo structure: each node owns its folder</li>
-                                    </ul>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <span class="badge bg-success">Bash</span>
-                                        <span class="badge bg-info">PowerShell</span>
-                                        <span class="badge bg-warning text-dark">GitHub Actions</span>
-                                        <span class="badge bg-secondary">systemd</span>
-                                    </div>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <a href="https://github.com/MichealBreedlove/Lab" target="_blank" class="btn btn-outline-primary btn-sm"><i class="bi bi-github me-1"></i>View Code</a>
-                                    </div>
-                                    <div class="bg-light rounded-3 p-3">
-                                        <small class="fw-bolder text-primary">Recruiter TL;DR:</small>
-                                        <small class="text-muted"> Compliance-grade configuration capture with two-layer secrets control — the hygiene a security-conscious platform team expects, enforced in CI rather than by convention.</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- ====== PROJECT 4: Proxmox Cluster ====== -->
-                            <div class="card shadow rounded-4 border-0 mb-5">
-                                <div class="card-body p-5">
-                                    <h2 class="fw-bolder">Hypervisor Cluster &amp; Software-Defined Storage</h2>
-                                    <p class="text-muted mb-1"><strong>Situation:</strong> Services, testing, and development needed isolated environments across heterogeneous hardware with no new capital spend.</p>
-                                    <p class="text-muted mb-1"><strong>Task:</strong> Deliver virtualization and centralized storage managed entirely as code.</p>
-                                    <p class="text-muted mb-1"><strong>Action:</strong> Three-node Proxmox VE cluster (three of the lab's four nodes), TrueNAS ZFS with NFS/SMB exports for shared VM storage, Ansible-provisioned VMs, and automated health checks every 6 hours.</p>
-                                    <p class="text-muted mb-3"><strong>Result:</strong> 10+ VMs and containers on mixed consumer-to-enterprise hardware (N305, i7-2600K, dual Xeon on a Dell PowerEdge R630), all declared in infrastructure as code.</p>
-                                    <h6 class="fw-bolder text-primary mb-2">What I Built</h6>
-                                    <ul class="small text-muted mb-3">
-                                        <li>3-node Proxmox VE cluster (Nova + Mira + Orin)</li>
-                                        <li>TrueNAS on Nova: NFS/SMB shares for centralized VM storage</li>
-                                        <li>Ansible playbooks for VM provisioning and configuration</li>
-                                        <li>Automated health checks every 6 hours</li>
-                                        <li>Mixed hardware fleet: consumer to enterprise (Dell PowerEdge R630)</li>
-                                    </ul>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <span class="badge bg-danger">Proxmox</span>
-                                        <span class="badge bg-success">Ansible</span>
-                                        <span class="badge bg-info">TrueNAS</span>
-                                        <span class="badge bg-secondary">NFS</span>
-                                    </div>
-                                    <div class="bg-light rounded-3 p-3">
-                                        <small class="fw-bolder text-primary">Recruiter TL;DR:</small>
-                                        <small class="text-muted"> Enterprise virtualization and ZFS software-defined storage on heterogeneous hardware — mini-PCs to rackmount servers — managed as code.</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- ====== PROJECT 5: Network Security ====== -->
-                            <div class="card shadow rounded-4 border-0 mb-5">
-                                <div class="card-body p-5">
-                                    <h2 class="fw-bolder">Zero-Trust Network Segmentation</h2>
-                                    <p class="text-muted mb-1"><strong>Situation:</strong> A flat network mixing inference, storage, and management traffic gave any compromise an unnecessarily wide blast radius.</p>
-                                    <p class="text-muted mb-1"><strong>Task:</strong> Reduce blast radius through segmentation and eliminate password-based access entirely.</p>
-                                    <p class="text-muted mb-1"><strong>Action:</strong> Deployed OPNsense on a dedicated appliance, segmented management, storage, inference, and IoT onto separate VLANs with explicit firewall policy, layered an identity-based mesh overlay (Tailscale) for remote access, enforced SSH key-only authentication, and separated 2.5GbE and 10GbE segments for performance-sensitive traffic.</p>
-                                    <p class="text-muted mb-3"><strong>Result:</strong> Traffic isolated between planes; no password-based access to any system; remote access requires device identity rather than open ports.</p>
-                                    <h6 class="fw-bolder text-primary mb-2">What I Built</h6>
-                                    <ul class="small text-muted mb-3">
-                                        <li>OPNsense firewall on Qotom Q20342G9 dedicated appliance</li>
-                                        <li>VLAN segmentation: management, storage, inference, IoT</li>
-                                        <li>UniFi U7 Pro XG access point (WiFi 7)</li>
-                                        <li>Tailscale mesh VPN for zero-trust remote access</li>
-                                        <li>2.5GbE + 10GbE network segments for performance-sensitive traffic</li>
-                                        <li>SSH key-only authentication across all nodes</li>
-                                    </ul>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <span class="badge bg-danger">OPNsense</span>
-                                        <span class="badge bg-info">VLANs</span>
-                                        <span class="badge bg-success">Tailscale</span>
-                                        <span class="badge bg-secondary">UniFi</span>
-                                    </div>
-                                    <div class="bg-light rounded-3 p-3">
-                                        <small class="fw-bolder text-primary">Recruiter TL;DR:</small>
-                                        <small class="text-muted"> Zero-trust mesh networking with dedicated perimeter hardware and micro-segmentation — enterprise network security design, not a consumer router with port forwarding.</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- ====== PROJECT 6: Chaos Testing + Resilience ====== -->
-                            <div class="card shadow rounded-4 border-0 mb-5">
-                                <div class="card-body p-5">
-                                    <h2 class="fw-bolder">Chaos Testing &amp; Resilience Engineering</h2>
-                                    <p class="text-muted mb-1"><strong>Situation:</strong> Self-healing and recovery claims were untested; resilience was assumed rather than demonstrated.</p>
-                                    <p class="text-muted mb-1"><strong>Task:</strong> Prove recovery under failure continuously, and stop changes that regress reliability.</p>
-                                    <p class="text-muted mb-1"><strong>Action:</strong> Built a chaos injection framework (service kills, resource saturation, network partitions) with automatic recovery validation, a resilience score with regression gates, SLO-pipeline integration so chaos failures open incidents, and evidence-pack collection for analysis.</p>
-                                    <p class="text-muted mb-3"><strong>Result:</strong> 95% chaos success-rate target, resilience score tracked over time, and deploys blocked automatically when reliability regresses.</p>
-                                    <h6 class="fw-bolder text-primary mb-2">What I Built</h6>
-                                    <ul class="small text-muted mb-3">
-                                        <li>Chaos injection framework: service kills, resource saturation, network partitions</li>
-                                        <li>Resilience score engine: quantified reliability with regression gates</li>
-                                        <li>Automatic recovery validation after each chaos experiment</li>
-                                        <li>Integration with SLO pipeline — chaos failures trigger incident management</li>
-                                        <li>Evidence pack collection for post-chaos analysis</li>
-                                    </ul>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <span class="badge bg-primary">Python</span>
-                                        <span class="badge bg-danger">Chaos Engineering</span>
-                                        <span class="badge bg-success">Bash</span>
-                                        <span class="badge bg-secondary">Ansible</span>
-                                    </div>
-                                    <div class="d-flex gap-2 flex-wrap mb-3">
-                                        <a href="https://github.com/MichealBreedlove/Lab" target="_blank" class="btn btn-outline-primary btn-sm"><i class="bi bi-github me-1"></i>View Code</a>
-                                    </div>
-                                    <div class="bg-light rounded-3 p-3">
-                                        <small class="fw-bolder text-primary">Recruiter TL;DR:</small>
-                                        <small class="text-muted"> Chaos engineering with regression gates — failure scenarios are rehearsed and measured before they can reach production.</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- CTA -->
-            <section class="py-5 bg-gradient-primary-to-secondary text-white">
-                <div class="container px-5 my-5">
-                    <div class="text-center">
-                        <h2 class="display-5 fw-bolder mb-4">Interested in working together?</h2>
-                        <a class="btn btn-invert btn-lg px-5 py-3 fs-6 fw-bolder" href="/contact.html">Get in Touch</a>
-                    </div>
-                </div>
-            </section>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-basket me-2"></i>Workplace app · PRESS Napa Valley</p>
+            <h2 class="h5 fw-bolder">PRESS Farm</h2>
+            <p class="text-muted">I built and run an app where chefs check what the farm has available and place orders across four service areas.</p>
+            <a href="/press-farm.html" class="stretched-link mt-auto fw-semibold">See how the kitchens order <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-activity me-2"></i>Service incident · Personal lab</p>
+            <h2 class="h5 fw-bolder">A 13-minute incident</h2>
+            <p class="text-muted">A development tool competed with the inference service for GPU memory. I traced the slowdown and verified recovery.</p>
+            <a href="/case-study-sre-pipeline.html" class="stretched-link mt-auto fw-semibold">Follow the incident timeline <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            <div class="col-md-6">
+            <article class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body d-flex flex-column p-4">
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-file-earmark-lock me-2"></i>Security controls · Personal lab</p>
+            <h2 class="h5 fw-bolder">Protecting configuration backups</h2>
+            <p class="text-muted">Windows and Linux collectors remove sensitive values locally. A GitHub Actions workflow checks the repository for 11 credential patterns.</p>
+            <a href="/case-study-gitops-backups.html" class="stretched-link mt-auto fw-semibold">Inspect the backup process <span aria-hidden="true">→</span></a>
+            </div></article>
+            </div>
+            </div>
+            <p class="mb-5"><a href="/proof.html">Browse code, reports and test evidence</a> <span class="mx-2" aria-hidden="true">·</span> <a href="/ai-cluster.html">Explore the lab architecture</a></p>
+            <h2 class="h3 fw-bolder mb-4">Inside my four-node lab</h2>
+            <article class="py-4 border-top" id="cluster">
+                <h3 class="h5 fw-bolder">AI cluster and job scheduling</h3>
+                <p>I built a scheduler that chooses a worker based on its role, health and recent performance. Each job has a record on shared storage. If a worker stops responding, the system can flag stalled jobs for retry. Higher-risk changes wait for review.</p>
+                <p class="small text-muted">Jasper runs Ollama on a Windows machine with an RTX 4090. Nova hosts storage and Ansible. Mira and Orin handle additional compute workloads. The four machines have 128 GB of system memory in total and rely on a single inference GPU.</p>
+                <div class="d-flex flex-wrap gap-3 small"><a href="/ai-cluster.html">Architecture overview</a>
+            <a href="/ai-cluster.html#node-diagram">Interactive diagram</a>
+            <a href="https://github.com/MichealBreedlove/Lab">Lab repository</a></div>
+            </article>
+            <article class="py-4 border-top" id="reliability">
+                <h3 class="h5 fw-bolder">Reliability monitoring and response</h3>
+                <p>I replaced manual service checks with a Python pipeline that compares measurements to service targets. It records incident timelines, prepares postmortems and checks whether automated actions should proceed.</p>
+                <p class="small text-muted">The public test configuration covers six objectives across five rolling windows. The integration tests use simulated readings to check when to open an incident, suppress duplicates and hold a risky VM restart.</p>
+                <div class="d-flex flex-wrap gap-3 small"><a href="/article-sre-pipeline.html">How I test alerts</a>
+            <a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py">Integration tests</a>
+            <a href="/case-study-sre-pipeline.html">Service recovery case study</a></div>
+            </article>
+            <article class="py-4 border-top" id="backups">
+                <h3 class="h5 fw-bolder">GitOps backups and secret scanning</h3>
+                <p>Linux timers and Windows scheduled tasks collect system settings into folders for each node. Local scripts redact sensitive fields before commit. Git provides a history of the captured changes.</p>
+                <p class="small text-muted">I use Bash on Linux and PowerShell on Windows. The restore procedure covers configuration files and service checks. Restoring data volumes and replacing secrets are separate tasks.</p>
+                <div class="d-flex flex-wrap gap-3 small"><a href="https://github.com/MichealBreedlove/gitops-backup-system/blob/main/.github/workflows/secret-scan.yml">GitHub Actions workflow</a>
+            <a href="/case-study-gitops-backups.html">Backup case study</a></div>
+            </article>
+            <article class="py-4 border-top" id="virtualization">
+                <h3 class="h5 fw-bolder">Virtualization and storage</h3>
+                <p>I use Proxmox VE on Nova, Mira and Orin to separate development and service workloads. TrueNAS on Nova provides shared storage through NFS and SMB.</p>
+                <p class="small text-muted">Ansible playbooks provision virtual machines. I scheduled health checks every six hours and configured three tiers of ZFS snapshots. Shared storage still needs its own recovery plan.</p>
+                <div class="d-flex flex-wrap gap-3 small"><a href="/ai-cluster.html">Storage and recovery design</a>
+            <a href="/status.html">Dated lab snapshot</a></div>
+            </article>
+            <article class="py-4 border-top" id="network">
+                <h3 class="h5 fw-bolder">Network segmentation and access control</h3>
+                <p>I separated management, storage, inference and connected devices with VLANs and OPNsense firewall rules. I use Tailscale for remote access and SSH keys for administration.</p>
+                <p class="small text-muted">A dedicated Qotom appliance runs OPNsense. The lab includes a UniFi U7 Pro XG access point and separate 2.5 and 10 GbE network segments.</p>
+                <div class="d-flex flex-wrap gap-3 small"><a href="/assets/proof/security-segmentation.md">Segmentation notes</a>
+            <a href="/auth-log-review.html">Authentication log exercise</a></div>
+            </article>
+            <article class="py-4 border-top" id="resilience">
+                <h3 class="h5 fw-bolder">Testing failure and recovery</h3>
+                <p>In my lab, I use controlled service interruptions, resource pressure and network isolation to check whether monitoring detects a problem and whether a service recovers.</p>
+                <p class="small text-muted">The test framework records recovery outcomes, compares a resilience score between runs and sends failed checks into the incident workflow. I set a 95% success target for these exercises.</p>
+                <div class="d-flex flex-wrap gap-3 small"><a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py">Related reliability tests</a>
+            <a href="https://github.com/MichealBreedlove/Lab">Browse the lab repository</a></div>
+            </article>
+            <div class="pt-4 border-top"><div class="d-flex flex-wrap gap-2"><a href="/resume.html" class="btn btn-primary">View résumé</a>
+            <a href="/contact.html" class="btn btn-outline-primary">Contact me</a></div></div>
+            </div></div>
+            </div>
         </main>
         <!-- Footer -->
-        <footer class="bg-white py-4 mt-auto">
-            <div class="container px-5">
-                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0">Copyright &copy; Micheal Breedlove <span data-year>2026</span></div></div>
-                    <div class="col-auto">
-                        <a class="small" href="mailto:mikejohnbreedlove@gmail.com">Email</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="https://www.linkedin.com/in/micheal-breedlove" target="_blank">LinkedIn</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="https://github.com/MichealBreedlove" target="_blank">GitHub</a>
-                        <span class="mx-1">&middot;</span>
-                        <span class="small text-muted">Fairfield, CA</span>
-                    </div>
-                </div>
-            </div>
-        </footer>
+        <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>
     </body>

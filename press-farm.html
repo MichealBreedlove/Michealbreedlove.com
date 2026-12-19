@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content="Micheal Breedlove" />
+        <title>PRESS Farm, ordering for two restaurant kitchens | Micheal Breedlove</title>
+        <meta name="description" content="I manage the culinary farm at PRESS Napa Valley and built the app chefs use to check produce quantities and place orders for four service areas." />
+        <link rel="canonical" href="https://www.michealbreedlove.com/press-farm.html" />
+        <meta property="og:title" content="PRESS Farm, ordering for two restaurant kitchens | Micheal Breedlove" />
+        <meta property="og:description" content="I manage the culinary farm at PRESS Napa Valley and built the app chefs use to check produce quantities and place orders for four service areas." />
+        <meta property="og:url" content="https://www.michealbreedlove.com/press-farm.html" />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://www.michealbreedlove.com/assets/profile-800.png" />
+        <meta property="og:image:alt" content="Micheal Breedlove" />
+        <meta name="twitter:card" content="summary" />
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/press-farm.html#article","url":"https://www.michealbreedlove.com/press-farm.html","headline":"PRESS Farm, ordering for two restaurant kitchens","description":"I manage the culinary farm at PRESS Napa Valley and built the app chefs use to check produce quantities and place orders for four service areas.","image":"https://www.michealbreedlove.com/assets/profile-800.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Restaurant operations","Software development","Next.js","TypeScript","Supabase"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <style>
+            .work-story {
+                width: min(100% - 2.5rem, 49rem);
+                margin: 0 auto;
+                padding: clamp(1.5rem, 5vw, 3rem) 0 3.5rem;
+                color: #334155;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+            }
+            .work-story .work-tools, .work-story .work-links {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: .7rem 1rem;
+            }
+            .work-story .work-tools { margin-bottom: 2rem; font-size: .9rem; }
+            .work-story .btn-copy-link { min-height: 2.35rem; color: #334155; border-color: #cbd5e1; }
+            .work-story .work-label {
+                color: #1e40af;
+                margin: 0 0 .55rem;
+                font-weight: 700;
+                font-size: .8rem;
+                text-transform: uppercase;
+                letter-spacing: .07em;
+            }
+            .work-story h1, .work-story h2 { text-wrap: balance; font-weight: 800; }
+            .work-story h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+            .work-story h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 .9rem; }
+            .work-story p { max-width: 71ch; }
+            .work-story .work-intro { margin: 1.1rem 0 0; font-size: 1.125rem; max-width: 65ch; }
+            .work-story section { margin-top: 2rem; padding: 1.8rem 0 0; border-top: 1px solid #d7e0ea; }
+            .work-story section > :last-child { margin-bottom: 0; }
+            .work-story a { font-weight: 600; text-underline-offset: .18em; color: #1d4ed8; }
+            .work-story a:hover { color: #1e3a8a; }
+            .work-story .work-panel {
+                padding: clamp(1rem, 3vw, 1.6rem);
+                border: 1px solid #d7e0ea;
+                border-radius: .8rem;
+                background: #fff;
+                margin: 1.25rem 0;
+            }
+            .work-story .work-panel > :last-child { margin-bottom: 0; }
+            .work-story .work-panel figcaption { font-size: .9rem; font-weight: 700; margin-bottom: .85rem; }
+            .work-story .work-links { padding-top: 1.5rem; border-top: 1px solid #d7e0ea; margin-top: 2rem; font-size: .94rem; }
+            .work-story .work-note { font-size: .92rem; color: #475569; }
+            .work-story code { color: #1342a3; }
+            .work-story strong { color: #0f172a; }
+            @media print {
+                .work-story .work-tools, .work-story .work-links, .navbar { display: none; }
+                .work-story { width: 100%; padding: 0; line-height: 1.4; font-size: 10.5pt; }
+                .work-story h1 { font-size: 22pt; }
+                .work-story h2 { font-size: 14pt; }
+                .work-story .work-intro { font-size: 11pt; }
+                .work-story section { margin-top: .9rem; padding-top: .8rem; }
+                .work-story .work-panel { break-inside: avoid; }
+            }
+            .work-story .farm-flow {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1.2rem 2rem;
+                list-style: none;
+                padding: 1.25rem 0;
+                border-top: 1px solid #e2e8f0;
+                border-bottom: 1px solid #e2e8f0;
+                margin: 0;
+            }
+            .work-story .farm-flow strong { display: block; margin-bottom: .3rem; }
+            .work-story .farm-flow .bi { color: #1e40af; margin-right: .5rem; }
+            .work-story .farm-areas { display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; list-style: none; }
+            .work-story .farm-areas li {
+                background: #edf4ff;
+                color: #1e40af;
+                font-weight: 600;
+                padding: .35rem .8rem;
+                border-radius: .35rem;
+                font-size: .95rem;
+            }
+            .work-story .farm-stack { margin-bottom: 0; }
+            .work-story .farm-stack div {
+                display: grid;
+                grid-template-columns: 32% 1fr;
+                gap: .15rem 1rem;
+                padding: .7rem 0;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .work-story .farm-stack div:last-child { border-bottom: 0; }
+            .work-story .farm-stack dt { color: #0f172a; }
+            .work-story .farm-stack dd { margin: 0; }
+            @media (max-width: 36rem) {
+                .work-story .farm-flow, .work-story .farm-stack div { grid-template-columns: 1fr; }
+            }
+        </style>
+    <link rel="stylesheet" href="/css/portfolio.css">
+    </head>
+    <body class="d-flex flex-column h-100 bg-light">
+        <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
+        <main class="flex-shrink-0" id="page-main">
+            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+            <article class="work-story">
+                <div class="work-tools">
+                    <a href="/projects.html"><span aria-hidden="true">← </span>All projects</a>
+                    <button type="button" class="btn-copy-link" onclick="copyPageLink(this)" aria-label="Copy a link to this case study"><i class="bi bi-link-45deg me-1" aria-hidden="true"></i>Copy link</button>
+                </div>
+                <header>
+                    <p class="work-label">Workplace project &nbsp; / &nbsp; PRESS Napa Valley</p>
+                    <h1>PRESS Farm</h1>
+                    <p class="work-intro">I manage the farm that supplies PRESS and Understudy. I also built and run the web app their chefs use to see what’s available, check quantities and order produce for four service areas.</p>
+                </header>
+
+                <section aria-labelledby="problem">
+                    <h2 id="problem">What can the kitchen order today?</h2>
+                    <p>Before I managed the farm, I worked as a chef de partie at PRESS. In the kitchen, knowing a crop was in season was only part of the answer. I needed to know whether there was enough for service. Now I’m the person on the farm who has to answer that question.</p>
+                    <p>I built PRESS Farm around that decision. A chef can check quantities in the same app they use to place an order.</p>
+                    <figure class="work-panel">
+                        <figcaption>How a chef uses PRESS Farm</figcaption>
+                        <ol class="farm-flow">
+                            <li><strong><i class="bi bi-list-check" aria-hidden="true"></i>Check availability</strong>See which products the farm has available and how much of each one is on hand.</li>
+                            <li><strong><i class="bi bi-basket" aria-hidden="true"></i>Place an order</strong>Request produce for the service area that needs it.</li>
+                        </ol>
+                        <p class="work-note mt-3 mb-2">The four ordering channels</p>
+                        <ul class="farm-areas">
+                            <li>PRESS</li>
+                            <li>Understudy</li>
+                            <li>PRESS Bar</li>
+                            <li>Events</li>
+                        </ul>
+                    </figure>
+                </section>
+
+                <section aria-labelledby="build">
+                    <h2 id="build">What I built and maintain</h2>
+                    <p>I developed the ordering app alongside my farm responsibilities, using Claude Code to help write the software. I deployed the app on Vercel and continue to run it for the kitchens.</p>
+                    <dl class="farm-stack">
+                        <div><dt>Web application</dt><dd>Next.js and TypeScript</dd></div>
+                        <div><dt>Interface</dt><dd>Tailwind CSS</dd></div>
+                        <div><dt>Data</dt><dd>Supabase with PostgreSQL</dd></div>
+                        <div><dt>Deployment</dt><dd>Vercel</dd></div>
+                    </dl>
+                </section>
+
+                <section aria-labelledby="work">
+                    <h2 id="work">Why two kitchens need four ordering channels</h2>
+                    <p>Running the farm gives me a different view of the same order. A chef needs a quantity. I also need to know where the produce is going. PRESS, its bar and events each have a distinct place in the ordering process, alongside Understudy.</p>
+                    <p>That distinction is one of the most useful things I brought to the project from working in both jobs. The software reflects how the team orders food, right down to the difference between a request for the dining room and one for the bar.</p>
+                </section>
+                <div class="work-links">
+                    <a href="/auth-log-review.html">Security project &nbsp; / &nbsp; Reviewing SSH sign-ins <span aria-hidden="true">→</span></a>
+                    <a href="/resume.html">See my experience</a>
+                </div>
+            </article>
+        </main>
+        <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/scripts.js"></script>
+    </body>
+</html>

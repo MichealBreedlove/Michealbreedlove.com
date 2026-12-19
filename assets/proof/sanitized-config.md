@@ -1,6 +1,6 @@
 # Sanitized Configuration Example
 
-This snippet shows how secrets are automatically stripped before commit. The sanitize pipeline runs on every backup, catching 11 pattern types.
+This synthetic example shows how secrets are automatically stripped before commit. The sanitize pipeline runs on every backup, catching 11 pattern types.
 
 ## Before Sanitization
 ```json
@@ -52,4 +52,4 @@ This snippet shows how secrets are automatically stripped before commit. The san
 11. Phone numbers
 
 ## CI Gate
-GitHub Actions `verify-no-secrets.yml` runs on every push and **blocks the merge** if any pattern is detected in the diff.
+The [public workflow](https://github.com/MichealBreedlove/gitops-backup-system/blob/main/.github/workflows/secret-scan.yml) runs on pushes and pull requests. Its patterns differ from the local sanitizer. Matches fail the check. Required checks depend on the branch rules.

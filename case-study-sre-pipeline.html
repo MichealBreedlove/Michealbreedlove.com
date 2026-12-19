@@ -3,19 +3,19 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="STAR case study: SLO-driven reliability engineering for a four-node private cloud — error budgets, multi-window burn-rate alerting, automated incident lifecycle, generated postmortems, and safety gates that limit blast radius. 13-minute average TTR, zero false positives." />
+        <meta name="description" content="A 13-minute lab incident from first alert to closure, with a timeline, recovery checks and links to the reliability tests." />
         <meta name="author" content="Micheal Breedlove" />
-        <title>Case Study: SRE Reliability Pipeline (STAR) | Micheal Breedlove</title>
+        <title>Investigating slow responses in my lab | Micheal Breedlove</title>
         <link rel="canonical" href="https://www.michealbreedlove.com/case-study-sre-pipeline.html" />
-        <meta property="og:title" content="Case Study: SRE Pipeline — Micheal Breedlove" />
-        <meta property="og:description" content="SLO-driven SRE for a four-node private cloud: error budgets, burn-rate alerting, automated incidents, postmortems, safety gates." />
+        <meta property="og:title" content="Investigating slow responses in my lab | Micheal Breedlove" />
+        <meta property="og:description" content="A 13-minute lab incident from first alert to closure, with a timeline, recovery checks and links to the reliability tests." />
         <meta property="og:url" content="https://www.michealbreedlove.com/case-study-sre-pipeline.html" />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/og-case-sre.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        
-        <meta name="twitter:title" content="Case Study: SRE Pipeline — Micheal Breedlove" />
-        <meta name="twitter:description" content="SLO-driven SRE for a four-node private cloud: error budgets, burn-rate alerting, automated incidents, postmortems, safety gates." />
+
+        <meta name="twitter:title" content="Investigating slow responses in my lab | Micheal Breedlove" />
+        <meta name="twitter:description" content="A 13-minute lab incident from first alert to closure, with a timeline, recovery checks and links to the reliability tests." />
         <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/og-case-sre.png" />
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,236 +23,107 @@
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/case-study-sre-pipeline.html#article","url":"https://www.michealbreedlove.com/case-study-sre-pipeline.html","headline":"SRE Reliability Pipeline: SLOs, Error Budgets & Automated Incident Response (STAR Case Study)","description":"SLO-driven reliability engineering for a four-node private cloud: 6 SLOs across 5 rolling windows, multi-window burn-rate alerting, automated incident lifecycle with generated postmortems, and a safety gatekeeper that blocks risky automation during error-budget burn. 13-minute average time to resolve, zero false-positive alerts.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-10-06","about":["Site Reliability Engineering","Service Level Objectives","Error Budgets","Burn-Rate Alerting","Incident Management","Postmortems","Blast Radius Reduction"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/case-study-sre-pipeline.html#article","url":"https://www.michealbreedlove.com/case-study-sre-pipeline.html","headline":"Investigating slow responses in my lab","description":"A 13-minute lab incident from first alert to closure, with a timeline, recovery checks and links to the reliability tests.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-12-18","about":["Site Reliability Engineering","Service Level Objectives","Error Budgets","Burn-Rate Alerting","Incident Management","Postmortems","Blast Radius Reduction"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
             <!-- Analytics: uncomment and set domain for Plausible (privacy-friendly, no cookies) -->
         <!-- <script defer data-domain="michealbreedlove.com" src="https://plausible.io/js/script.js"></script> -->
+        <style>
+            .project-reading { color: #334155; line-height: 1.7; overflow-wrap: anywhere; }
+            .project-reading h1, .project-reading h2, .project-reading h3 { text-wrap: balance; color: #102344; }
+            .project-reading h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
+            .project-reading .lead { max-width: 70ch; font-size: 1.125rem; font-weight: 400; }
+            .project-reading a:not(.btn) { color: #1d4ed8; font-weight: 600; text-underline-offset: .18em; }
+            .project-reading .text-muted { color: #475569 !important; }
+            .project-reading .btn-copy-link { color: #334155; border-color: #cbd5e1; min-height: 2.35rem; }
+            .project-reading .btn-primary { background: #1d4ed8; color: #fff; }
+            .project-reading .btn-primary:hover { background: #1e40af; }
+            .project-reading .stretched-link:focus-visible::after { outline: 3px solid #1d4ed8; border-radius: 1rem; }
+            .project-reading .table > :not(caption) > * > * { padding-block: .8rem; }
+            .project-reading .card:has(.stretched-link:hover) { box-shadow: 0 0 0 2px #96b9f6 !important; }
+            @media (max-width: 36rem) {
+                .project-reading .table { font-size: .89rem; }
+                .project-reading .btn { width: 100%; }
+                .project-reading .card-body { padding: 1.2rem !important; }
+            }
+        </style>
+    <link rel="stylesheet" href="/css/portfolio.css">
     </head>
     <body class="d-flex flex-column h-100 bg-light">
         <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
         <main class="flex-shrink-0" id="page-main">
-            <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
-                <div class="container px-5">
-                    <a class="navbar-brand" href="index.html"><span class="fw-bolder text-primary">Micheal Breedlove</span></a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
-                            <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/resume.html">Resume</a></li>
-                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/projects.html">Projects</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/ai-cluster.html">Architecture</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/proof.html">Proof</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/now.html">Now</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/status.html">Status</a></li>
-                            <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </nav>
-            <!-- Open to roles -->
-            <div class="subnav-strip">
-                <div class="container">
-                    Seeking entry-level SOC Analyst · Security Analyst · IT Operations roles &nbsp;·&nbsp; Prior TS/SCI (eligible for reinvestigation) &nbsp;·&nbsp; Fairfield, CA / Remote &nbsp;·&nbsp; <a href="/contact.html">Get in touch →</a>
-                </div>
+            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+
+            <div class="project-reading container px-4 px-md-5 py-5">
+            <div class="row justify-content-center"><div class="col-lg-10 col-xl-9">
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
+            <a href="/projects.html" class="small">← Projects</a>
+            <button class="btn-copy-link" type="button" onclick="copyPageLink(this)" aria-label="Copy link to this case study"><i class="bi bi-link-45deg me-1" aria-hidden="true"></i>Copy link</button>
             </div>
+            <p class="text-primary small fw-semibold mb-2">Personal lab · Service reliability · February 28, 2026</p>
+            <h1 class="display-5 fw-bolder mb-3"><span class="text-primary d-inline">Why did my inference service slow down?</span></h1>
+            <p class="lead mb-4">Requests that normally took less than half a second started taking more than two seconds. I found another process using GPU memory, stopped it and confirmed that response times returned to normal.</p>
 
-            <section class="py-5">
-                <div class="container px-5">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-10 col-xl-8">
-                            <div class="mb-4">
-                                <a href="/projects.html" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Back to Projects</a>
-                            </div>
-                            <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
-                                <div>
-                                    <span class="badge bg-danger mb-3">Flagship Case Study</span>
-                                    <h1 class="display-5 fw-bolder mb-3">SRE Reliability Pipeline: SLOs, Error Budgets &amp; Automated Incident Response</h1>
-                                </div>
-                                <button class="btn-copy-link mt-2" onclick="copyPageLink(this)" aria-label="Copy link to this case study"><i class="bi bi-link-45deg me-1"></i>Copy link</button>
-                            </div>
-                            <p class="lead text-muted">SLO-driven reliability engineering for a four-node private cloud: error budgets, multi-window burn-rate alerting, an automated incident lifecycle, and safety gates that shrink the blast radius of automation while reliability is degraded.</p>
-
-                            <!-- STAR: Situation -->
-                            <div class="card shadow border-0 rounded-4 mb-4">
-                                <div class="card-body p-5">
-                                    <h2 class="h4 fw-bolder text-primary mb-3"><i class="bi bi-exclamation-triangle me-2"></i>Situation</h2>
-                                    <p>A four-node private cloud running GPU inference, storage, and automation services had no reliability instrumentation. Service health was verified by hand over SSH, failures were discovered hours after they began, and there was no incident history, no error budget, and no objective signal for when automation was safe to run.</p>
-                                    <p class="mb-0 text-muted"><strong>Constraints:</strong> fully self-hosted at zero recurring cost — no SaaS observability or paging (no Datadog, no PagerDuty). Reliability had to be engineered from first principles and hold up to review by an SRE hiring panel.</p>
-                                </div>
-                            </div>
-
-                            <!-- STAR: Task -->
-                            <div class="card shadow border-0 rounded-4 mb-4">
-                                <div class="card-body p-5">
-                                    <h2 class="h4 fw-bolder text-primary mb-3"><i class="bi bi-bullseye me-2"></i>Task</h2>
-                                    <p>Design and ship a production-grade reliability control loop:</p>
-                                    <ul class="mb-0 star-list">
-                                        <li>Define SLIs and SLOs per service and track error budgets across multiple rolling windows.</li>
-                                        <li>Alert on burn rate instead of static thresholds, so fast outages and slow degradation both surface without paging noise.</li>
-                                        <li>Open, track, and close incidents automatically with a timeline and evidence attached, and generate the postmortem.</li>
-                                        <li>Feed reliability state into a safety gatekeeper so automation that could widen an outage is blocked while the budget is burning — blast-radius reduction by design.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- STAR: Action -->
-                            <div class="card shadow border-0 rounded-4 mb-4">
-                                <div class="card-body p-5">
-                                    <h2 class="h4 fw-bolder text-primary mb-3"><i class="bi bi-diagram-3 me-2"></i>Action</h2>
-                                    <div class="bg-light rounded-4 p-4 mb-3" style="font-family: monospace; font-size: 0.85rem; line-height: 1.8;">
-                                        Snapshots → SLI Sources → SLI Compute → Error Budget<br>
-                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Burn Rate → Alerts → Incidents → Gatekeeper<br>
-                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Timeline → Evidence → Postmortem → Dashboard
-                                    </div>
-                                    <p class="small text-muted">Each stage is an independent Python module. The pipeline runs on every SLO evaluation tick and publishes state to both the dashboard and the safety gatekeeper.</p>
-                                    <ul class="text-muted star-list">
-                                        <li><strong>Modeled the SLOs.</strong> Availability objectives for the inference gateway (99.9%), model serving (99.5%), dashboard (99%), and node connectivity (99.5%), with error budgets computed over 1h, 6h, 24h, 7d, and 30d rolling windows.</li>
-                                        <li><strong>Implemented multi-window burn-rate alerting.</strong> Fast (14x over 1h), medium (6x over 6h), and slow (2x over 24h) thresholds catch sharp outages and slow bleeds alike; a single static threshold did neither.</li>
-                                        <li><strong>Built the Incident Commander.</strong> Auto-opens an incident when burn crosses threshold, records a timestamped timeline, links the evidence pack, enforces a cooldown against alert storms, auto-closes after a configurable TTL, and renders the postmortem.</li>
-                                        <li><strong>Wired reliability into the safety gatekeeper.</strong> Automation classified as risky is denied while any SLO is in fast or medium burn, so the control plane cannot compound an active incident.</li>
-                                        <li><strong>Verified it.</strong> 38 automated tests cover SLI computation, budget math, burn-rate windows, and the incident lifecycle. Reports publish to the dashboard and Telegram.</li>
-                                    </ul>
-                                    <h6 class="fw-bolder mt-4 mb-3">Implementation</h6>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <h6 class="fw-bolder small text-uppercase text-muted">SLO Engine</h6>
-                                            <ul class="small text-muted">
-                                                <li><code>sli_sources.py</code> — Load raw signals from snapshots</li>
-                                                <li><code>sli_compute.py</code> — Compute SLIs per rolling window</li>
-                                                <li><code>budget.py</code> — Track error budgets (allowed/consumed)</li>
-                                                <li><code>burn_rate.py</code> — Multi-window burn rate alerting</li>
-                                                <li><code>slo_eval.py</code> — Unified evaluation orchestrator</li>
-                                                <li><code>slo_render.py</code> — Markdown + text report rendering</li>
-                                                <li><code>slo_publish.py</code> — Dashboard + Telegram publishing</li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <h6 class="fw-bolder small text-uppercase text-muted">Incident Commander</h6>
-                                            <ul class="small text-muted">
-                                                <li><code>incident_state.py</code> — Lifecycle (create/update/close)</li>
-                                                <li><code>incident_manager.py</code> — CLI + auto-trigger engine</li>
-                                                <li><code>incident_render.py</code> — Postmortem generation</li>
-                                                <li>Timeline with timestamped events</li>
-                                                <li>Evidence pack linking</li>
-                                                <li>Cooldown to prevent alert storms</li>
-                                                <li>Auto-close after configurable TTL</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- STAR: Result -->
-                            <div class="card shadow border-0 rounded-4 mb-4">
-                                <div class="card-body p-5">
-                                    <h2 class="h4 fw-bolder text-primary mb-3"><i class="bi bi-graph-up me-2"></i>Result</h2>
-                                    <div class="row row-cols-2 row-cols-md-4 g-3 mb-3">
-                                        <div class="col text-center">
-                                            <div class="display-6 fw-bolder text-primary">6</div>
-                                            <small class="text-muted">SLOs tracked</small>
-                                        </div>
-                                        <div class="col text-center">
-                                            <div class="display-6 fw-bolder text-primary">5</div>
-                                            <small class="text-muted">Rolling windows</small>
-                                        </div>
-                                        <div class="col text-center">
-                                            <div class="display-6 fw-bolder text-primary">13m</div>
-                                            <small class="text-muted">Avg time to resolve</small>
-                                        </div>
-                                        <div class="col text-center">
-                                            <div class="display-6 fw-bolder text-primary">0</div>
-                                            <small class="text-muted">False-positive alerts</small>
-                                        </div>
-                                    </div>
-                                    <ul class="text-muted star-list mb-0">
-                                        <li><strong>Detection:</strong> incidents open automatically within 2 minutes of SLO degradation, replacing hours of undetected downtime.</li>
-                                        <li><strong>Resolution:</strong> 13-minute average time to resolve, with every incident carrying a timeline and linked evidence.</li>
-                                        <li><strong>Signal quality:</strong> zero false-positive alerts since multi-window burn rates replaced static thresholds.</li>
-                                        <li><strong>Audit trail:</strong> every incident produces a postmortem with root cause, timeline, lessons, and action items.</li>
-                                        <li><strong>Blast radius:</strong> risky automation is blocked during budget burn, so self-healing actions can never widen an outage.</li>
-                                        <li><strong>Confidence:</strong> 38 passing tests across the pipeline; SLO targets of 99.9% (gateway), 99.5% (inference, connectivity), and 99% (dashboard).</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- Lessons Learned -->
-                            <div class="card shadow border-0 rounded-4 mb-4">
-                                <div class="card-body p-5">
-                                    <h2 class="h4 fw-bolder text-primary mb-3"><i class="bi bi-lightbulb me-2"></i>Lessons &amp; Next Steps</h2>
-                                    <ul class="text-muted">
-                                        <li><strong>SLOs without error budgets are dashboards.</strong> Budget math is what makes reliability actionable — it says when to stop shipping and start fixing.</li>
-                                        <li><strong>Burn rate beats thresholds.</strong> A single threshold fires too late or too often. Multi-window burn rates catch fast spikes and slow degradation.</li>
-                                        <li><strong>Generated postmortems are organizational memory.</strong> Because they are produced automatically, they get written every time and read later.</li>
-                                        <li><strong>Safety gates reduce blast radius.</strong> Blocking risky automation during high burn kept the platform from compounding its own incidents.</li>
-                                    </ul>
-                                    <h6 class="fw-bolder mt-4">Next Steps</h6>
-                                    <ul class="small text-muted">
-                                        <li>Add latency SLIs (not just availability)</li>
-                                        <li>Integrate with Telegram for alert delivery</li>
-                                        <li>Build a weekly SLO review report for trend analysis</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- Screenshot -->
-                            <div class="mb-4">
-                                <img src="/assets/proof/sre-dashboard.svg" alt="SRE dashboard showing SLO status bars, burn-rate gauges, and incident count for a four-node private cloud" class="img-fluid rounded-4 border" style="border-color: #e2e8f0 !important;" loading="lazy" />
-                                <p class="small text-muted mt-2 mb-1">Redacted sample (structure accurate; sensitive values removed).</p>
-                                <p class="small text-muted mb-0"><strong>What to look at:</strong> SLO budget bars per service, burn-rate gauges across alert windows, and active incident count with average TTR.</p>
-                            </div>
-
-                            <!-- Evidence -->
-                            <div class="evidence-block mb-4">
-                                <h2 class="h5 fw-bolder mb-3">Evidence: SLO Configuration (sanitized)</h2>
-                                <pre><code># slo_targets.yaml (excerpt)
-gateway_availability:
-  target: 0.999
-  windows: [1h, 6h, 24h, 7d, 30d]
-  burn_thresholds:
-    fast:   { rate: 14, window: 1h }
-    medium: { rate: 6,  window: 6h }
-    slow:   { rate: 2,  window: 24h }
-
-ollama_availability:
-  target: 0.995
-  windows: [1h, 6h, 24h, 7d, 30d]</code></pre>
-                                <div class="results-grid mt-3">
-                                    <div class="result-item"><div class="number">6</div><div class="label">SLOs tracked</div></div>
-                                    <div class="result-item"><div class="number">5</div><div class="label">Rolling windows</div></div>
-                                    <div class="result-item"><div class="number">38</div><div class="label">Tests passing</div></div>
-                                    <div class="result-item"><div class="number">13m</div><div class="label">Avg time to resolve</div></div>
-                                    <div class="result-item"><div class="number">0</div><div class="label">False positives</div></div>
-                                </div>
-                                <p class="small text-muted mt-3 mb-0">Related artifacts: <a href="/proof.html" class="text-decoration-none">Proof Pack →</a></p>
-                            </div>
-
-                            <div class="d-flex gap-3 flex-wrap">
-                                <a href="https://github.com/MichealBreedlove/Lab" target="_blank" class="btn btn-primary"><i class="bi bi-github me-2"></i>View Code on GitHub</a>
-                                <a href="/proof.html" class="btn btn-outline-primary"><i class="bi bi-folder me-2"></i>View Proof Pack</a>
-                                <a href="/ai-cluster.html" class="btn btn-outline-dark"><i class="bi bi-diagram-3 me-2"></i>Explore Architecture</a>
-                            </div>
-                        </div>
-                    </div>
+            <div class="d-flex flex-wrap gap-2"><a href="/assets/proof/postmortem-example.md" class="btn btn-primary">Read the incident report</a>
+            <a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py" class="btn btn-outline-primary">Review the tests</a></div>
+            <section class="my-5" id="timeline">
+                <h2 class="h4 fw-bolder">From alert to closure in 13 minutes</h2>
+                <p>Jasper handles local inference for the lab. The slowdown affected every agent using the Qwen 32B model on that machine. The service still answered requests, so I checked response time as well as availability.</p>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <caption>One lab incident on February 28, 2026. Times in UTC. <a href="/assets/proof/incident-timeline.md">Original event log</a></caption>
+                        <thead><tr><th scope="col">Time</th><th scope="col">Observation or action</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">14:32</th><td>The monitoring system opened an incident.</td></tr>
+                            <tr><th scope="row">14:33</th><td>I observed responses taking over two seconds and checked GPU utilization.</td></tr>
+                            <tr><th scope="row">14:35</th><td>GPU utilization reached 98%. The process list in <code>nvidia-smi</code> showed a VS Code Remote Tunnel process using about 3 GB of video memory.</td></tr>
+                            <tr><th scope="row">14:37</th><td>I stopped the nonessential development process to free memory for Ollama.</td></tr>
+                            <tr><th scope="row">14:39</th><td>Response times returned to under 500 ms.</td></tr>
+                            <tr><th scope="row">14:45</th><td>I closed the incident and recorded the cause.</td></tr>
+                        </tbody>
+                    </table>
                 </div>
+                <p class="small text-muted mb-0"><strong>Evidence limit.</strong> The original trigger note lists a burn rate of 3.2× and a threshold of 6×. Those figures alone do not explain why the alert fired. I can verify the recorded event sequence, but the exact alert condition remains unconfirmed.</p>
             </section>
-        </main>
-        <footer class="bg-white py-4 mt-auto">
-            <div class="container px-5">
-                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0">Copyright &copy; Micheal Breedlove <span data-year>2026</span></div></div>
-                    <div class="col-auto">
-                        <a class="small" href="mailto:mikejohnbreedlove@gmail.com">Email</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="https://www.linkedin.com/in/micheal-breedlove" target="_blank">LinkedIn</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="https://github.com/MichealBreedlove" target="_blank">GitHub</a>
-                        <span class="mx-1">&middot;</span>
-                        <span class="small text-muted">Fairfield, CA</span>
-                    </div>
-                </div>
+            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
+            <h2 class="h4 fw-bolder text-primary mb-3">Why I changed the memory policy</h2>
+            <p>I had one GPU serving the model and no memory reservation for it. Freeing video memory restored response times within two minutes. I added a policy to reserve at least 20 GB for Ollama.</p>
+            <p class="mb-0">That leaves a dependency on a single GPU. The report also identifies two follow-ups, tracking GPU usage on the dashboard and separating development workloads from inference.</p>
+            </div></section>
+            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
+            <h2 class="h4 fw-bolder text-primary mb-3">How I built the reliability pipeline</h2>
+            <p>I used to log in to individual machines to check their health. I built a Python pipeline that turns service measurements into a record I can use during an investigation.</p>
+            <ol class="mb-3">
+                <li class="mb-2"><strong>Measure.</strong> The evaluator compares readings with service level objectives across one hour, six hours, one day, seven days and 30 days.</li>
+                <li class="mb-2"><strong>Detect.</strong> Burn rate measures how quickly a service uses its allowed errors. A short window highlights a sudden change. A longer one helps put it in context.</li>
+                <li class="mb-2"><strong>Respond.</strong> The incident manager records the affected service and timestamps. A separate check can hold a risky automated action during degradation.</li>
+                <li><strong>Review.</strong> The report generator assembles the timeline. I review the evidence, add the cause and record follow-up work.</li>
+            </ol>
+            <p class="mb-0"><a href="/article-sre-pipeline.html">Read the technical walkthrough</a> or <a href="/ai-cluster.html">explore the four-node lab</a>.</p>
+            </div></section>
+            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
+            <h2 class="h4 fw-bolder text-primary mb-3">What the integration tests check</h2>
+            <p>The published tests use controlled Proxmox API readings. These examples exercise the response logic separately from the Ollama incident above.</p>
+            <div class="row g-3 mb-4">
+            <div class="col-md-6"><h3 class="h6 fw-bolder">Healthy simulation</h3><p class="mb-0 text-muted">With 3,598 successful requests out of 3,600, the API meets its 99.9% target. The test expects no new incidents under healthy conditions.</p></div>
+            <div class="col-md-6"><h3 class="h6 fw-bolder">Degraded simulation</h3><p class="mb-0 text-muted">With 3,480 successful requests out of 3,600, success falls to 96.7%. The tests expect an incident, a blocked VM restart and no duplicate case for the repeated signal.</p></div>
             </div>
-        </footer>
+            <ul class="mb-0"><li><a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py">Read the Python integration tests</a></li>
+            <li><a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/config/slo_catalog.json">Inspect the six service objectives</a></li>
+            <li><a href="/assets/proof/test-report.md">Review the March 4, 2026 lab test report</a></li></ul>
+            </div></section>
+            <details class="mb-4">
+                <summary class="fw-bold text-primary">View a historical dashboard sample</summary>
+                <figure class="mt-3 mb-0">
+                    <img src="/assets/proof/sre-dashboard.svg" alt="Sample reliability dashboard with service objectives and burn rates" class="img-fluid rounded-4 border" loading="lazy" />
+                    <figcaption class="small text-muted mt-2">Redacted display example from March 2026. Its historical layout and sample figures differ from the current public test configuration.</figcaption>
+                </figure>
+            </details>
+            <div class="d-flex flex-wrap gap-2"><a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py" class="btn btn-primary">View integration tests</a>
+            <a href="/proof.html" class="btn btn-outline-primary">Project evidence</a>
+            <a href="/case-study-gitops-backups.html" class="btn btn-outline-primary">Configuration backups</a></div>
+            </div></div>
+            </div>
+        </main>
+        <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>
     </body>
