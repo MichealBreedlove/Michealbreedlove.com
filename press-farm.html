@@ -5,22 +5,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="author" content="Micheal Breedlove" />
         <title>PRESS Farm, ordering for two restaurant kitchens | Micheal Breedlove</title>
-        <meta name="description" content="I manage the culinary farm at PRESS Napa Valley and built the app chefs use to check produce quantities and place orders for four service areas." />
+        <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/mb-farm.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="PRESS Farm, from Excel to a mobile ordering app for two kitchens." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/mb-farm.png" />
+        <meta name="twitter:image:alt" content="PRESS Farm, from Excel to a mobile ordering app for two kitchens." />
+        <meta name="description" content="How I replaced Excel order sheets for two restaurant kitchens, fixed a slow harvest checklist and tested order accuracy. Try the simulated pick list." />
         <link rel="canonical" href="https://www.michealbreedlove.com/press-farm.html" />
         <meta property="og:title" content="PRESS Farm, ordering for two restaurant kitchens | Micheal Breedlove" />
-        <meta property="og:description" content="I manage the culinary farm at PRESS Napa Valley and built the app chefs use to check produce quantities and place orders for four service areas." />
+        <meta property="og:description" content="How I replaced Excel order sheets for two restaurant kitchens, fixed a slow harvest checklist and tested order accuracy. Try the simulated pick list." />
         <meta property="og:url" content="https://www.michealbreedlove.com/press-farm.html" />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://www.michealbreedlove.com/assets/profile-800.png" />
-        <meta property="og:image:alt" content="Micheal Breedlove" />
-        <meta name="twitter:card" content="summary" />
+
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/press-farm.html#article","url":"https://www.michealbreedlove.com/press-farm.html","headline":"PRESS Farm, ordering for two restaurant kitchens","description":"I manage the culinary farm at PRESS Napa Valley and built the app chefs use to check produce quantities and place orders for four service areas.","image":"https://www.michealbreedlove.com/assets/profile-800.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Restaurant operations","Software development","Next.js","TypeScript","Supabase"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/press-farm.html#article","url":"https://www.michealbreedlove.com/press-farm.html","headline":"PRESS Farm, ordering for two restaurant kitchens","description":"How I replaced Excel order sheets for two restaurant kitchens, fixed a slow harvest checklist and tested order accuracy. Try the simulated pick list.","image":"https://www.michealbreedlove.com/assets/og/mb-farm.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Restaurant operations","Software development","Next.js","TypeScript","Supabase"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
         <style>
             .work-story {
                 width: min(100% - 2.5rem, 49rem);
@@ -78,40 +83,145 @@
                 .work-story section { margin-top: .9rem; padding-top: .8rem; }
                 .work-story .work-panel { break-inside: avoid; }
             }
+            .work-story .farm-references {
+                display: flex;
+                align-items: baseline;
+                gap: .65rem 1.4rem;
+                flex-wrap: wrap;
+                margin: 1rem 0 0;
+                font-size: .94rem;
+            }
             .work-story .farm-flow {
+                --step: 2.65rem;
                 display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 1.2rem 2rem;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                padding: 0;
+                margin: 1.8rem 0 0;
                 list-style: none;
-                padding: 1.25rem 0;
-                border-top: 1px solid #e2e8f0;
-                border-bottom: 1px solid #e2e8f0;
-                margin: 0;
+                font-size: .93rem;
+                line-height: 1.5;
             }
-            .work-story .farm-flow strong { display: block; margin-bottom: .3rem; }
-            .work-story .farm-flow .bi { color: #1e40af; margin-right: .5rem; }
-            .work-story .farm-areas { display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; list-style: none; }
-            .work-story .farm-areas li {
-                background: #edf4ff;
-                color: #1e40af;
-                font-weight: 600;
-                padding: .35rem .8rem;
-                border-radius: .35rem;
-                font-size: .95rem;
+            .work-story .farm-flow li { position: relative; padding-right: 1rem; }
+            .work-story .farm-flow li:last-child { padding-right: 0; }
+            .work-story .farm-flow li:not(:last-child)::before {
+                content: "";
+                position: absolute;
+                inset: calc(var(--step) / 2) .3rem auto calc(var(--step) + .3rem);
+                border-top: 2px solid #9bbcaf;
             }
-            .work-story .farm-stack { margin-bottom: 0; }
-            .work-story .farm-stack div {
+            .work-story .farm-flow svg {
+                display: block;
+                width: var(--step);
+                height: var(--step);
+                padding: .55rem;
+                margin-bottom: .65rem;
+                color: #0a5e48;
+                background: #dff2ea;
+                border-radius: 50%;
+                fill: none;
+                stroke: currentColor;
+                stroke-linejoin: round;
+                stroke-linecap: round;
+                stroke-width: 1.7;
+            }
+            .work-story .farm-flow strong { display: block; margin-bottom: .25rem; font-size: 1rem; }
+            .work-story .farm-demo {
+                margin: 1.45rem 0;
+                padding: clamp(1rem, 4vw, 1.6rem);
+                border: 1px solid #b9d1cb;
+                border-radius: .85rem;
+                background: #fff;
+                scroll-margin-top: 1rem;
+            }
+            .work-story .farm-demo h3 { margin: .2rem 0 .4rem; font-weight: 800; font-size: 1.18rem; color: #103e33; }
+            .work-story .farm-demo .work-label { color: #176048; font-size: .75rem; margin: 0; }
+            .work-story .farm-demo-top, .work-story .farm-demo-actions {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: .4rem .9rem;
+            }
+            .work-story .farm-demo-count { font-weight: 700; font-variant-numeric: tabular-nums; color: #0a5e48; }
+            .work-story .farm-demo .work-note { margin: 0 0 .8rem; }
+            .work-story .farm-demo progress {
+                display: block;
+                appearance: none;
+                width: 100%;
+                height: .5rem;
+                margin-bottom: .6rem;
+                overflow: hidden;
+                border: 0;
+                border-radius: 1rem;
+                background: #e0ede9;
+                accent-color: #11674f;
+            }
+            .work-story .farm-demo progress::-webkit-progress-bar { background: #e0ede9; }
+            .work-story .farm-demo progress::-webkit-progress-value { background: #11674f; border-radius: 1rem; }
+            .work-story .farm-demo progress::-moz-progress-bar { background: #11674f; }
+            .work-story .farm-item {
                 display: grid;
-                grid-template-columns: 32% 1fr;
-                gap: .15rem 1rem;
-                padding: .7rem 0;
-                border-bottom: 1px solid #e2e8f0;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                gap: .4rem .75rem;
+                align-items: center;
+                min-height: 3.35rem;
+                padding: .55rem .25rem;
+                border-bottom: 1px solid #e0eae7;
+                color: #16372e;
+                font-weight: 650;
+                cursor: pointer;
             }
-            .work-story .farm-stack div:last-child { border-bottom: 0; }
-            .work-story .farm-stack dt { color: #0f172a; }
-            .work-story .farm-stack dd { margin: 0; }
-            @media (max-width: 36rem) {
-                .work-story .farm-flow, .work-story .farm-stack div { grid-template-columns: 1fr; }
+            .work-story .farm-item:hover { background: #f4faf7; }
+            .work-story .farm-item small { font-size: .9rem; color: #475569; font-weight: 500; }
+            .work-story .farm-item input { margin: 0; width: 1.25rem; height: 1.25rem; accent-color: #0a644c; cursor: pointer; }
+            .work-story .farm-item input:checked + span { text-decoration: line-through; color: #47655a; }
+            .work-story .farm-demo-actions { margin-top: .9rem; justify-content: flex-start; }
+            .work-story .farm-demo button {
+                min-height: 2.75rem;
+                border-radius: .45rem;
+                padding: .45rem .8rem;
+                border: 1px solid #b7cbc5;
+                font: inherit;
+                font-size: .9rem;
+                font-weight: 700;
+                background: white;
+                color: #245146;
+            }
+            .work-story .farm-demo button[data-fail] { background: #105b47; border-color: #105b47; color: #fff; }
+            .work-story .farm-demo button:hover { background: #e3f0eb; }
+            .work-story .farm-demo button[data-fail]:hover { background: #094333; }
+            .work-story .farm-demo [aria-disabled="true"] { opacity: .65; cursor: progress; }
+            .work-story .farm-demo :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+            .work-story .farm-feedback {
+                margin: .85rem 0 0;
+                padding: .65rem .8rem;
+                color: #204a40;
+                background: #eef7f3;
+                border-radius: .45rem;
+                font-size: .93rem;
+                line-height: 1.5;
+                min-height: 4.4em;
+                max-width: none;
+            }
+            .work-story .farm-feedback[data-error] { color: #7d3610; background: #fff2e6; }
+            @media (max-width: 42rem) {
+                .work-story .farm-flow { grid-template-columns: 1fr; }
+                .work-story .farm-flow li { padding: 0 0 1.25rem calc(var(--step) + 1rem); }
+                .work-story .farm-flow li:last-child { padding-bottom: 0; }
+                .work-story .farm-flow li:not(:last-child)::before {
+                    inset: calc(var(--step) + .25rem) auto .25rem calc(var(--step) / 2);
+                    border: 0;
+                    border-left: 2px solid #9bbcaf;
+                }
+                .work-story .farm-flow svg { position: absolute; left: 0; top: 0; }
+            }
+            @media (max-width: 24rem) {
+                .work-story .farm-item { grid-template-columns: auto minmax(0, 1fr); gap: 0 .75rem; }
+                .work-story .farm-item small { grid-column: 2; }
+            }
+            @media print {
+                .work-story .farm-demo, .work-story .farm-jump { display: none; }
+                .work-story .farm-flow { break-inside: avoid; }
             }
         </style>
     <link rel="stylesheet" href="/css/portfolio.css">
@@ -128,44 +238,77 @@
                 <header>
                     <p class="work-label">Workplace project &nbsp; / &nbsp; PRESS Napa Valley</p>
                     <h1>PRESS Farm</h1>
-                    <p class="work-intro">I manage the farm that supplies PRESS and Understudy. I also built and run the web app their chefs use to see what’s available, check quantities and order produce for four service areas.</p>
+                    <p class="work-intro">I replaced Excel order sheets with a mobile web app for the two kitchens I supply as culinary farm manager. Chefs at PRESS and Understudy can check quantities and order produce, and I use the same app to track the harvest and deliveries.</p>
+                    <div class="farm-references">
+                        <a class="farm-jump" href="#farm-demo" hidden>Try the pick list <span aria-hidden="true">↓</span></a>
+                        <a href="https://github.com/MichealBreedlove/press-farm-os#readme">View the project on GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
                 </header>
 
-                <section aria-labelledby="problem">
-                    <h2 id="problem">What can the kitchen order today?</h2>
-                    <p>Before I managed the farm, I worked as a chef de partie at PRESS. In the kitchen, knowing a crop was in season was only part of the answer. I needed to know whether there was enough for service. Now I’m the person on the farm who has to answer that question.</p>
-                    <p>I built PRESS Farm around that decision. A chef can check quantities in the same app they use to place an order.</p>
-                    <figure class="work-panel">
-                        <figcaption>How a chef uses PRESS Farm</figcaption>
-                        <ol class="farm-flow">
-                            <li><strong><i class="bi bi-list-check" aria-hidden="true"></i>Check availability</strong>See which products the farm has available and how much of each one is on hand.</li>
-                            <li><strong><i class="bi bi-basket" aria-hidden="true"></i>Place an order</strong>Request produce for the service area that needs it.</li>
-                        </ol>
-                        <p class="work-note mt-3 mb-2">The four ordering channels</p>
-                        <ul class="farm-areas">
-                            <li>PRESS</li>
-                            <li>Understudy</li>
-                            <li>PRESS Bar</li>
-                            <li>Events</li>
-                        </ul>
-                    </figure>
+                <section aria-labelledby="workflow">
+                    <h2 id="workflow">From the kitchen to the harvest list</h2>
+                    <p>When I was a chef de partie at PRESS, I needed to know how much produce I could count on for service. On the farm, I need to know how much to pick and where to send it. I built one workflow for PRESS, Understudy, PRESS Bar and Events.</p>
+                    <ol class="farm-flow" aria-label="How the ordering process works" role="list">
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-6C12 9 7 8 3 8c0 5 3 8 9 8m0-3c0-6 3-9 10-10 0 6-3 10-10 10M5 21h14"/></svg>
+                            <strong>Offer</strong>I list available crops, units and quantities by delivery date.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 12h6M9 16h4"/></svg>
+                            <strong>Order</strong>Chefs select items and review their quantities before confirming.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 10H5L3 10zm3 0 4-6m8 6-4-6M9 14v2m6-2v2"/></svg>
+                            <strong>Pick</strong>I check off each item and record any shortages.
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7.5 12 3 3 6-6"/></svg>
+                            <strong>Receive</strong>The receiving team checks in the delivery. Reports use delivered quantities.
+                        </li>
+                    </ol>
+                </section>
+
+                <section aria-labelledby="field">
+                    <h2 id="field">One tap used to reload the whole order</h2>
+                    <p>On November 30, 2026, the page took <strong>7–9 seconds</strong> to reload each time I checked off an item in the field. A slow connection could interrupt the refresh and leave me with an error screen mid-harvest.</p>
+                    <p>I changed the checkbox to update immediately. Once the server confirms the save, the progress counters update in place. If the save fails, the checkmark returns to its previous state so I can retry.</p>
+
+                    <div class="farm-demo" id="farm-demo" role="group" aria-labelledby="pick-title" aria-describedby="pick-note" hidden>
+                        <p class="work-label">Interactive example &nbsp; / &nbsp; Simulated data</p>
+                        <div class="farm-demo-top">
+                            <h3 id="pick-title">Harvest pick list</h3>
+                            <span class="farm-demo-count" data-count>0 of 3 picked</span>
+                        </div>
+                        <p class="work-note" id="pick-note">Try checking off an item or simulating a failed save. This example stays in your browser and never changes a real order.</p>
+                        <progress value="0" max="3" aria-label="Saved picks"></progress>
+                        <label class="farm-item"><input type="checkbox" autocomplete="off" /><span>Lemon basil</span><small>3 bunches</small></label>
+                        <label class="farm-item"><input type="checkbox" autocomplete="off" /><span>Radishes</span><small>2 bunches</small></label>
+                        <label class="farm-item"><input type="checkbox" autocomplete="off" /><span>Yellow squash</span><small>6 each</small></label>
+                        <div class="farm-demo-actions">
+                            <button type="button" data-fail>Simulate a failed save</button>
+                            <button type="button" data-reset>Reset</button>
+                        </div>
+                        <p class="farm-feedback" role="status" aria-atomic="true">The count changes only after a simulated save succeeds.</p>
+                    </div>
+                    <div class="farm-references">
+                        <a href="https://github.com/MichealBreedlove/press-farm-os/blob/main/src/app/admin/orders/%5Bdate%5D/InlineShortageRow.tsx#L113-L134">Inspect the checkbox code</a>
+                        <a href="https://github.com/MichealBreedlove/press-farm-os/blob/main/src/app/admin/orders/%5Bdate%5D/pick-events.ts">See how the counters update</a>
+                    </div>
+                </section>
+
+                <section aria-labelledby="verification">
+                    <h2 id="verification">Two details I test before delivery</h2>
+                    <p><strong>Order confirmations.</strong> A chef could select a large unit and receive an email showing small. The email used the first unit in the catalog. I changed it to read the chef’s selection first and added a test for both sizes.</p>
+                    <p><strong>Delivery reports.</strong> If the kitchen requests five units and I can deliver only three, the report should count three. A test checks that a recorded shortage changes the delivered quantity while a full order keeps its original count.</p>
+                    <div class="farm-references">
+                        <a href="https://github.com/MichealBreedlove/press-farm-os/blob/main/tests/lib/order-email-lines.test.ts#L10-L23">Email tests</a>
+                        <a href="https://github.com/MichealBreedlove/press-farm-os/blob/main/tests/lib/materialize-deliveries.test.ts#L121-L129">Shortage test</a>
+                    </div>
                 </section>
 
                 <section aria-labelledby="build">
-                    <h2 id="build">What I built and maintain</h2>
-                    <p>I developed the ordering app alongside my farm responsibilities, using Claude Code to help write the software. I deployed the app on Vercel and continue to run it for the kitchens.</p>
-                    <dl class="farm-stack">
-                        <div><dt>Web application</dt><dd>Next.js and TypeScript</dd></div>
-                        <div><dt>Interface</dt><dd>Tailwind CSS</dd></div>
-                        <div><dt>Data</dt><dd>Supabase with PostgreSQL</dd></div>
-                        <div><dt>Deployment</dt><dd>Vercel</dd></div>
-                    </dl>
-                </section>
-
-                <section aria-labelledby="work">
-                    <h2 id="work">Why two kitchens need four ordering channels</h2>
-                    <p>Running the farm gives me a different view of the same order. A chef needs a quantity. I also need to know where the produce is going. PRESS, its bar and events each have a distinct place in the ordering process, alongside Understudy.</p>
-                    <p>That distinction is one of the most useful things I brought to the project from working in both jobs. The software reflects how the team orders food, right down to the difference between a request for the dining room and one for the bar.</p>
+                    <h2 id="build">What I maintain</h2>
+                    <p>I built and run the web app alongside my farm responsibilities. I used Claude Code for coding assistance. I deploy the Next.js app on Vercel, use TypeScript and Tailwind CSS for the interface and store orders in PostgreSQL on Supabase. I use Vitest to check the ordering rules.</p>
                 </section>
                 <div class="work-links">
                     <a href="/auth-log-review.html">Security project &nbsp; / &nbsp; Reviewing SSH sign-ins <span aria-hidden="true">→</span></a>
@@ -176,5 +319,81 @@
         <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>
+        <script>
+        (() => {
+            // A self-contained example. No requests, account access or browser storage.
+            const demo = document.getElementById('farm-demo');
+            const items = Array.from(demo.querySelectorAll('input[type="checkbox"]'));
+            const bar = demo.querySelector('progress');
+            const count = demo.querySelector('[data-count]');
+            const fail = demo.querySelector('[data-fail]');
+            const status = demo.querySelector('[role="status"]');
+            const instructions = status.textContent;
+            let timer = null;
+
+            function report(message, error = false) {
+                status.toggleAttribute('data-error', error);
+                status.textContent = message;
+            }
+
+            function showCount() {
+                const picked = items.filter(item => item.checked).length;
+                bar.value = picked;
+                count.textContent = picked + ' of ' + items.length + ' picked';
+            }
+
+            function lock(pending) {
+                for (const control of [...items, fail]) {
+                    if (pending) control.setAttribute('aria-disabled', 'true');
+                    else control.removeAttribute('aria-disabled');
+                }
+            }
+
+            function save(item, simulateFailure) {
+                const name = item.nextElementSibling.textContent;
+                const next = item.checked;
+                lock(true);
+                report('Saving the change to ' + name + '…');
+                timer = window.setTimeout(() => {
+                    timer = null;
+                    lock(false);
+                    if (simulateFailure) {
+                        item.checked = !next;
+                        report('Simulated save failed. ' + name + ' returned to its previous state. Try the checkbox again.', true);
+                        return;
+                    }
+                    showCount();
+                    const message = next ? ' marked as picked.' : ' returned to the pick list.';
+                    report(name + message + (bar.value === items.length ? ' All items picked.' : ''));
+                }, simulateFailure ? 1050 : 350);
+            }
+
+            function reset() {
+                window.clearTimeout(timer);
+                timer = null;
+                lock(false);
+                for (const item of items) item.checked = false;
+                showCount();
+                report(instructions);
+            }
+
+            for (const item of items) {
+                item.addEventListener('click', event => {
+                    if (timer !== null) event.preventDefault();
+                });
+                item.addEventListener('change', () => save(item, false));
+            }
+            fail.addEventListener('click', () => {
+                if (timer !== null) return;
+                const item = items.find(row => !row.checked) || items[0];
+                item.checked = !item.checked;
+                save(item, true);
+            });
+            demo.querySelector('[data-reset]').addEventListener('click', reset);
+            reset();
+            demo.hidden = false;
+            document.querySelector('.farm-jump').hidden = false;
+        })();
+        </script>
     </body>
 </html>

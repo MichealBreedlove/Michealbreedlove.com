@@ -1,0 +1,5 @@
+TimeCreatedUTC,Computer,Channel,EventID,TargetUserName,TargetLogonId,LogonType
+2026-12-10T15:02:11Z,WIN-LAB,Security,4624,demo-operator,0x71A,10
+2026-12-10T15:03:20Z,WIN-LAB,Security,4624,demo-operator,0x842,3
+2026-12-10T15:04:02Z,WIN-LAB,Security,4634,demo-operator,0x842,3
+2026-12-10T15:11:11Z,WIN-LAB,Security,4634,demo-operator,0x71A,10
