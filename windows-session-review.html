@@ -12,10 +12,10 @@
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/mb-windows.png" />
         <meta name="twitter:image:alt" content="Two sign-ins. Which session ended? A simulated Windows event review." />
-        <meta name="description" content="A simulated Wazuh review comparing Windows Security events 4624 and 4634. Match logon IDs to see which session actually ended." />
+        <meta name="description" content="Trace a simulated Wazuh investigation using four fictional Windows sign-in events. Compare logon IDs, inspect the evidence and print the analyst handoff." />
         <link rel="canonical" href="https://www.michealbreedlove.com/windows-session-review.html" />
         <meta property="og:title" content="Matching Windows logon sessions | Micheal Breedlove" />
-        <meta property="og:description" content="A simulated Wazuh review comparing Windows Security events 4624 and 4634. Match logon IDs to see which session actually ended." />
+        <meta property="og:description" content="Trace a simulated Wazuh investigation using four fictional Windows sign-in events. Compare logon IDs, inspect the evidence and print the analyst handoff." />
         <meta property="og:url" content="https://www.michealbreedlove.com/windows-session-review.html" />
         <meta property="og:type" content="article" />
 
@@ -25,7 +25,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
         <link href="css/styles.css" rel="stylesheet" />
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/windows-session-review.html#article","url":"https://www.michealbreedlove.com/windows-session-review.html","headline":"Matching Windows logon sessions","description":"A simulated Wazuh review comparing Windows Security events 4624 and 4634. Match logon IDs to see which session actually ended.","image":"https://www.michealbreedlove.com/assets/og/mb-windows.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Windows Security","Event correlation","Wazuh"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/windows-session-review.html#article","url":"https://www.michealbreedlove.com/windows-session-review.html","headline":"Matching Windows logon sessions","description":"Trace a simulated Wazuh investigation using four fictional Windows sign-in events. Compare logon IDs, inspect the evidence and print the analyst handoff.","image":"https://www.michealbreedlove.com/assets/og/mb-windows.png","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"inLanguage":"en-US","about":["Windows Security","Event correlation","Wazuh"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
         <style>
             .work-story {
                 width: min(100% - 2.5rem, 49rem);
@@ -74,31 +74,116 @@
             .work-story .work-note { font-size: .92rem; color: #475569; }
             .work-story code { color: #1342a3; }
             .work-story strong { color: #0f172a; }
-            @media print {
-                .work-story .work-tools, .work-story .work-links, .navbar { display: none; }
-                .work-story { width: 100%; padding: 0; line-height: 1.4; font-size: 10.5pt; }
-                .work-story h1 { font-size: 22pt; }
-                .work-story h2 { font-size: 14pt; }
-                .work-story .work-intro { font-size: 11pt; }
-                .work-story section { margin-top: .9rem; padding-top: .8rem; }
-                .work-story .work-panel { break-inside: avoid; }
+            .work-story { width:min(100% - 2rem, 56rem); }
+            .work-story .work-tools {margin-bottom:1.45rem}
+            .work-story :is(h1,h2,h3) {color:#102640}
+            .work-story .work-intro {margin:.65rem 0}
+            .work-story h3 {font-size:1.05rem; font-weight:800}
+            .work-story [hidden] {display:none!important}
+            .work-story [id] {scroll-margin-top:1.4rem}
+            .work-story :is(summary,a,button):focus-visible {outline:.18rem solid #a64708;outline-offset:.22rem}
+            .work-story .work-panel {padding:clamp(.9rem,3vw,1.5rem);margin-top:1.3rem}
+            .work-story .work-panel figcaption {display:flex;gap:.5rem 1rem;justify-content:space-between;flex-wrap:wrap;color:#102640;font-size:.98rem}
+            .work-story .work-panel figcaption span {font-weight:600;color:#45596f;font-size:.84rem}
+            .case-actions,.window-options {display:flex;gap:.45rem .65rem;align-items:center;flex-wrap:wrap}
+            .case-actions a,.case-actions button,.window-options button {min-height:2.75rem;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;font-size:.88rem;background:#fff;color:#124495;padding:.45rem .8rem;border:1px solid #b1c3dc;border-radius:.45rem;text-decoration:none;font-weight:700}
+            .case-actions a:hover,.case-actions button:hover,.window-options button:hover,.event-choice:enabled:hover {background:#f0f6ff;border-color:#416da2}
+            .case-actions .primary,.window-options button[aria-pressed=true] {background:#144db4;color:#fff;border-color:#144db4}
+            .case-actions .primary:hover,.window-options button[aria-pressed=true]:hover {background:#0d3c91}
+            .case-actions a.download {padding-inline:0;border:0;text-decoration:underline;background:transparent}
+            .case-actions a.download:hover {color:#163970}
+            .case-actions .download+.download {margin-left:.65rem}
+            .timeplot {--remote:#1b55c1;--network:#0a7465;padding:.8rem 0 .65rem;display:grid;grid-template-columns:9.9rem minmax(0,1fr) 5.3rem;column-gap:1rem;row-gap:.55rem;align-items:center;border-block:1px solid #e1e9f2;font-size:.87rem}
+            .timeplot b {line-height:1.25}
+            .timeplot b small {display:block;font-weight:500;margin-top:.15rem}
+            .timeplot .elapsed {font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+            .remote {color:var(--remote)}
+            .network {color:var(--network)}
+            .scale {grid-column:2;grid-row:1 / span 2;position:relative;align-self:stretch;background:repeating-linear-gradient(to right,#dce5f0 0 1px,transparent 1px calc(100% / 9));border-right:1px solid #dce5f0}
+            .scale .track {position:absolute;left:0;right:0;height:.66rem;border-radius:1rem;background:#e2eaf4;transform:translateY(-50%)}
+            .scale .remote {top:21%}
+            .scale .network {top:79%}
+            .scale .track span {position:absolute;height:100%;border-radius:1rem;background:currentColor}
+            .scale .track span::before,.scale .track span::after {content:"";position:absolute;top:50%;transform:translate(-50%,-50%);width:.86rem;height:.86rem;border-radius:100%;background:#fff;border:.21rem solid currentColor}
+            .scale .track span::after {left:100%}
+            .scale .needle {position:absolute;top:0;bottom:0;transform:translateX(-50%);border-left:2px dashed #172e4c;box-shadow:0 0 0 1px #ffffff87}
+            .axis {grid-column:2;display:flex;justify-content:space-between;gap:.45rem;font:600 .75rem/1.2 Consolas,monospace;color:#445972}
+            .window-options {margin-top:1rem;gap:.4rem}
+            .investigation {display:grid;grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr);gap:1rem;align-items:start;margin-top:1rem}
+            .sessions {margin:0;display:grid;gap:.35rem;padding:0;list-style:none}
+            .event-choice {display:grid;width:100%;grid-template-columns:auto 1fr;align-items:baseline;gap:0 .8rem;text-align:left;border:.08rem solid #d6e1ef;border-radius:.5rem;line-height:1.45;padding:.7rem .8rem;background:#fff;color:#162e4b;font-size:.91rem;font-weight:700}
+            .event-choice:disabled {opacity:1;cursor:auto}
+            .event-choice time {font:600 .9rem Consolas,monospace}
+            .event-choice small {grid-column:2;font-size:.82rem;color:#435975;font-weight:500;line-height:1.55}
+            .event-choice[aria-pressed=true] {background:#edf4ff;border-color:#1954bb;box-shadow:inset .22rem 0 0 #1954bb}
+            .event-choice[aria-pressed=true] time {color:#144599}
+            .inspect {min-width:0;background:#f2f6fb;border:1px solid #d9e5f2;padding:1rem;border-radius:.55rem;line-height:1.5;font-size:.94rem;color:#223d5b}
+            .inspect .work-label {font-size:.72rem;margin-bottom:.3rem}
+            .inspect h3 {margin-bottom:.45rem;line-height:1.35}
+            .inspect p {margin-bottom:.6rem}
+            .inspect .pair-link {text-decoration:underline;text-underline-offset:.2em;border:0;background:none;padding:.45rem 0;color:#1549a3;font-size:.87rem;font-weight:700;text-align:left;min-height:2.75rem}
+            .work-story summary {font-size:.92rem;font-weight:700;color:#164591;padding:.55rem 0;min-height:2.75rem;cursor:pointer;line-height:1.5}
+            .inspect details {border-top:1px solid #cbd8e9}
+            .work-story pre {padding:.95rem;border-radius:.5rem;background:#102840;color:#e8f3ff;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:.83rem;margin:0}
+            .work-story pre code {color:inherit}
+            .inspect pre {font-size:.79rem;padding:.75rem}
+            .work-story .inspect details p {font-size:.82rem}
+            .work-panel .case-actions {border-top:1px solid #dce4ef;margin-top:1rem;padding-top:.7rem}
+            .work-story .procedure {padding-left:1.35rem}
+            .procedure li+li {margin-top:.6rem}
+            .handoff {border-left:.25rem solid #1b55c1;background:#f0f5fc;padding:1.2rem 1.4rem;border-radius:0 .6rem .6rem 0;margin:1rem 0}
+            .handoff .state {margin:0 0 .65rem;font-size:1.12rem;color:#113e87;font-weight:800;line-height:1.4}
+            .handoff p:last-child {margin-bottom:0}
+            .handoff dl {display:grid;grid-template-columns:7.25rem minmax(0,1fr);gap:.65rem .75rem;margin:1rem 0 0}
+            .handoff dt {font-weight:700;color:#112c48}
+            .handoff dd {margin:0}
+            .work-story .refs {font-size:.88rem;margin-top:1rem;line-height:1.7}
+            .print-only {display:none}
+            @media (max-width:760px) {
+                .investigation {grid-template-columns:minmax(0,1fr)}
+                .work-story {font-size:.97rem}
+                .work-story .work-intro {font-size:1.02rem}
+                .timeplot {grid-template-columns:minmax(0,1fr) auto;gap:.35rem .6rem}
+                .scale {grid-column:1/-1;grid-row:3;height:3.6rem;margin:0 .35rem}
+                .axis {grid-column:1/-1}
+                .timeplot b small {display:inline;padding-left:.4rem}
+                .work-story .work-panel figcaption {display:block}
+                .work-story .work-panel figcaption span {display:block;margin-top:.25rem}
+                .event-choice {padding:.52rem .7rem}
+                .handoff dl {display:block}
+                .handoff dt {margin-top:.65rem}
+                .handoff {padding:1rem}
             }
-            .work-verdict { border-left: .22rem solid #2563eb; padding-left:1.1rem; margin-top:1.2rem }
-            .sessions { margin-block:1.1rem; border-block:1px solid #dce4ef; }
-            .sessions li { padding:.9rem 0; display:grid; grid-template-columns:6.25rem 1fr; align-items:baseline; gap:.3rem .5rem; border-bottom:1px solid #dce4ef; }
-            .sessions li:last-child { border:0; }
-            .sessions time { font:600 .95rem Consolas,monospace; color:#1e40af; }
-            .sessions small { display:block; color:#465c76; margin-top:.15rem; }
-            .sessions span { color:#112745; font-weight:700; }
-            .sessions li[hidden] { display:none; }
-            .window-options { display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.8rem; }
-            .window-options button { color:#16459c; font-size:.91rem; font-weight:700; padding:.55rem .9rem; border-radius:.5rem; border:1px solid #a4bada; background:white; min-height:44px; }
-            .window-options button[aria-pressed="true"] { color:white; background:#174eb0; border-color:#174eb0; }
-            .window-options button:focus-visible {outline:3px solid #b6560d;outline-offset:3px}
-            .window-options button:hover { border-color:#143250; }
-            #assessment { padding:.8rem 1rem; background:#eaf3ff; border-radius:.45rem; color:#163c71; }
-            @media(max-width:520px){.sessions li {grid-template-columns:1fr}.work-story .work-panel { padding:.95rem } }
-            @media print {.window-options {display:none}.sessions li[hidden]{display:grid}}
+            @media (max-width:480px){
+                .window-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+                .window-options button {padding-inline:.22rem;font-size:.81rem}
+                .work-panel .case-actions {gap:.15rem .8rem}
+                .case-actions .download+.download {margin-left:0}
+                .work-story .work-panel {padding:.8rem}
+                .event-choice {column-gap:.48rem;font-size:.87rem}
+                .event-choice time {font-size:.83rem}
+                .event-choice small {font-size:.78rem}
+            }
+            @media (forced-colors:active){
+                .scale .track {border:1px solid CanvasText}
+                .scale .track span {background:Highlight;forced-color-adjust:none}
+                .work-story button[aria-pressed=true] {outline:3px solid Highlight;outline-offset:-4px}
+            }
+            @media print {
+                @page {margin:15mm}
+                body.bg-light {background:white!important}
+                .work-story {width:100%;padding:0;color:#000;line-height:1.4;font-size:10.5pt}
+                .work-story > :not(.ticket),.work-story .ticket .case-actions,.work-story .ticket .refs,.mbtop,.mbfoot,body > a {display:none!important}
+                .work-story .ticket {border:0;margin:0;padding:0}
+                .work-story .ticket h2 {font-size:19pt}
+                .handoff {background:transparent;border:0;margin:.5rem 0;padding:0}
+                .handoff dl {display:grid;grid-template-columns:6rem 1fr}
+                .handoff dt {margin:0}
+                .print-only {display:block;margin:1rem 0 0;break-inside:avoid}
+                .print-only table {width:100%;font-size:10pt;text-align:left}
+                .print-only th,.print-only td {padding:.35rem 0;border-bottom:1px solid #aab9cd}
+                .print-only p {font-size:9.5pt;margin-top:1rem}
+            }
         </style>
     <link rel="stylesheet" href="/css/portfolio.css">
     </head>
@@ -112,63 +197,211 @@
                     <button type="button" class="btn-copy-link" onclick="copyPageLink(this)" aria-label="Copy a link to this case study"><i class="bi bi-link-45deg me-1" aria-hidden="true"></i>Copy link</button>
                 </div>
                 <header>
-                    <p class="work-label">Windows Security &nbsp; / &nbsp; Simulated Wazuh review</p>
+                    <p class="work-label">Windows Security &nbsp; / &nbsp; Simulated Wazuh investigation</p>
                     <h1>Two sign-ins. Which session ended?</h1>
-                    <p class="work-intro">A remote sign-in is followed by a logoff less than two minutes later. The account and computer match. The session IDs tell a different story.</p>
-                    <p class="work-note">All records are fictional. This exercise models an alert review using Windows event fields. No live Wazuh alert or employee activity is shown.</p>
+                    <p id="question" class="work-intro">A remote sign-in triggers a review. The same account logs off 111 seconds later. Does that logoff end the remote session?</p>
+                    <p class="work-note">I used four fictional Windows Security events to practice Wazuh triage. The alert is hypothetical. All four records come from one computer during the same boot.</p>
+                    <div class="case-actions"><a href="#review" class="primary">Inspect the evidence <span aria-hidden="true">↓</span></a><a href="#decision">Read the handoff</a></div>
                 </header>
-                <section aria-labelledby="question">
-                    <h2 id="question">The alert I’m reviewing</h2>
-                    <p>Suppose Wazuh flags a remote interactive sign-in at 15:02 UTC for <code>demo-operator</code> on <code>WIN-LAB</code>. My first question is whether the logoff at 15:04 belongs to that session. I’d check the source computer’s Security log alongside the alert.</p>
-                    <figure class="work-panel">
-                        <figcaption>Windows Security &nbsp; / &nbsp; December 10, 2026 · UTC</figcaption>
-                        <p class="work-note">Each event is for the same account and computer, with no intervening restart. Filter by the target logon ID to pair the events.</p>
-                        <div class="window-options" role="group" aria-label="Show events for a logon ID" hidden>
-                            <button type="button" data-logon="all" aria-pressed="true">All events</button>
-                            <button type="button" data-logon="0x71A" aria-pressed="false">0x71A</button>
-                            <button type="button" data-logon="0x842" aria-pressed="false">0x842</button>
+                <figure id="review" class="work-panel" aria-labelledby="review-title">
+                    <figcaption id="review-title">December 10, 2026 · UTC <span>WIN-LAB &nbsp; / &nbsp; demo-operator</span></figcaption>
+                    <div class="timeplot" role="img" aria-label="The remote session ran for nine minutes from 15:02:11 to 15:11:11 UTC. The 42-second network session fell entirely inside it, from 15:03:20 to 15:04:02.">
+                        <b class="remote">Remote interactive <small>0x71A · Type 10</small></b>
+                        <div class="scale" aria-hidden="true">
+                            <div class="track remote"><span style="left:0%;width:100%"></span></div>
+                            <div class="track network"><span style="left:12.77778%;width:7.77778%"></span></div>
+                            <div class="needle" hidden></div>
                         </div>
-                        <ol class="sessions list-unstyled">
-                            <li data-id="0x71A"><time datetime="2026-12-10T15:02:11Z">15:02:11</time><div><span>Remote interactive sign-in</span><small>Event 4624 &nbsp; · &nbsp; Type 10 &nbsp; · &nbsp; <code>0x71A</code></small></div></li>
-                            <li data-id="0x842"><time datetime="2026-12-10T15:03:20Z">15:03:20</time><div><span>Network sign-in</span><small>Event 4624 &nbsp; · &nbsp; Type 3 &nbsp; · &nbsp; <code>0x842</code></small></div></li>
-                            <li data-id="0x842"><time datetime="2026-12-10T15:04:02Z">15:04:02</time><div><span>Network session ends</span><small>Event 4634 &nbsp; · &nbsp; Type 3 &nbsp; · &nbsp; <code>0x842</code></small></div></li>
-                            <li data-id="0x71A"><time datetime="2026-12-10T15:11:11Z">15:11:11</time><div><span>Remote interactive session ends</span><small>Event 4634 &nbsp; · &nbsp; Type 10 &nbsp; · &nbsp; <code>0x71A</code></small></div></li>
+                        <span class="elapsed remote">9 min</span>
+                        <b class="network">Network <small>0x842 · Type 3</small></b>
+                        <span class="elapsed network">42 sec</span>
+                        <div class="axis"><span>15:02:11</span><span>15:11:11</span></div>
+                    </div>
+                    <div class="window-options" role="group" aria-label="Filter by logon ID" hidden>
+                        <button type="button" data-logon="all" aria-pressed="true">All events</button>
+                        <button type="button" data-logon="0x71A" aria-pressed="false">0x71A</button>
+                        <button type="button" data-logon="0x842" aria-pressed="false">0x842</button>
+                    </div>
+                    <div class="investigation">
+                        <ol class="sessions" aria-label="Windows Security records in time order">
+                            <li data-id="0x71A"><button class="event-choice" type="button" disabled data-id="0x71A" data-event="4624" data-type="10" aria-controls="inspector"><time datetime="2026-12-10T15:02:11Z">15:02:11</time><span>Remote sign-in</span><small>4624 · Type 10 · 0x71A</small></button></li>
+                            <li data-id="0x842"><button class="event-choice" type="button" disabled data-id="0x842" data-event="4624" data-type="3" aria-controls="inspector"><time datetime="2026-12-10T15:03:20Z">15:03:20</time><span>Network sign-in</span><small>4624 · Type 3 · 0x842</small></button></li>
+                            <li data-id="0x842"><button class="event-choice" type="button" disabled data-id="0x842" data-event="4634" data-type="3" aria-controls="inspector"><time datetime="2026-12-10T15:04:02Z">15:04:02</time><span>Network session ends</span><small>4634 · Type 3 · 0x842</small></button></li>
+                            <li data-id="0x71A"><button class="event-choice" type="button" disabled data-id="0x71A" data-event="4634" data-type="10" aria-controls="inspector"><time datetime="2026-12-10T15:11:11Z">15:11:11</time><span>Remote session ends</span><small>4634 · Type 10 · 0x71A</small></button></li>
                         </ol>
-                        <p id="assessment" role="status" aria-atomic="true">Four events cover two sessions. The first logoff ends the second session.</p>
-                        <a href="/assets/proof/windows-sessions.csv" download>Download the four sample records (CSV)</a>
-                    </figure>
+                        <div class="inspect" id="inspector">
+                            <div id="assessment" role="status" aria-atomic="true">
+                                <p class="work-label" id="event-time">First logoff · 15:04:02 UTC</p>
+                                <h3 id="event-title">The network session ends</h3>
+                                <p id="event-note">The logoff belongs to 0x842. The remote session continues for another 7 minutes and 9 seconds.</p>
+                            </div>
+                            <button id="pair" class="pair-link" type="button" hidden>Find the matching event</button>
+                            <details id="field-inspector" hidden>
+                                <summary>Inspect Wazuh fields</summary>
+                                <p>Illustrative field mapping for this event. The labels below use the <code>data.win</code> prefix. The timestamps come from the sample CSV.</p>
+                                <pre><code id="event-fields"></code></pre>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="case-actions">
+                        <a class="download" href="/assets/proof/windows-sessions.csv" download>Windows events (CSV)</a>
+                        <a class="download" href="/assets/proof/windows-session-case.json" download>Simulated case (JSON)</a>
+                    </div>
+                </figure>
+                <section aria-labelledby="method">
+                    <h2 id="method">How I matched the records</h2>
+                    <ol class="procedure">
+                        <li><strong>Start with the alert.</strong> In this scenario Wazuh flags the successful remote logon at 15:02:11 UTC. I check the source computer, account and logon type against the original Security log.</li>
+                        <li><strong>Follow the target logon ID.</strong> I pair each Windows logon (4624) with a session end (4634) on the same computer using <code>TargetLogonId</code>. I’d verify the last restart first because Windows can reuse IDs after a reboot.</li>
+                        <li><strong>Check coverage.</strong> Before treating a gap as evidence, I’d check the agent’s last connection, the Windows audit policy and the Security channel filters. I’d compare the source events with what Wazuh received. The four records here represent source events, with one hypothetical alert.</li>
+                    </ol>
+                    <details>
+                        <summary>Reproduce the two durations in PowerShell</summary>
+                        <p class="work-note">Download the CSV above and open PowerShell in its folder. This example reads only that sample. It assumes one boot and one logon and logoff per ID.</p>
+                        <pre><code>Import-Csv -LiteralPath .\windows-sessions.csv |
+  Group-Object -Property Computer, TargetLogonId |
+  ForEach-Object {
+    $rows = $_.Group | Sort-Object TimeCreatedUTC
+    if ($rows.Count -ne 2 -or
+        $rows[0].EventID -ne '4624' -or
+        $rows[1].EventID -ne '4634') {
+      throw "Check session $($_.Name)"
+    }
+    $start = [DateTimeOffset]::Parse($rows[0].TimeCreatedUTC)
+    $end = [DateTimeOffset]::Parse($rows[1].TimeCreatedUTC)
+    [PSCustomObject]@{
+      Session = $_.Name
+      Seconds = ($end - $start).TotalSeconds
+    }
+  }</code></pre>
+                        <p class="work-note mt-2">Expected results are 540 seconds for <code>0x71A</code> and 42 seconds for <code>0x842</code>.</p>
+                    </details>
+                    <p class="refs">I used Microsoft’s definitions of <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624">4624</a> and <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4634">4634</a>, the <a href="https://documentation.wazuh.com/current/user-manual/indexer-api/reference.html">Wazuh field reference</a> and the <a href="https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/configuring-log-collection/configuration.html">event collection guide</a>.</p>
                 </section>
-                <section aria-labelledby="review">
-                    <h2 id="review">Why the first logoff is the wrong match</h2>
-                    <p>Windows records a successful logon as event <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624">4624</a> and the end of a session as <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4634">4634</a>. I paired each event on the same computer using <code>TargetLogonId</code>. I’d check the boot time first because Windows can reuse an ID after a restart.</p>
-                    <p><strong>The network session lasted 42 seconds.</strong> Both records use type 3 and ID <code>0x842</code>. That accounts for the logoff at 15:04:02.</p>
-                    <p><strong>The remote interactive session lasted nine minutes.</strong> The matching type 10 logoff for <code>0x71A</code> arrived at 15:11:11. These records show the session’s lifetime. They don’t say what the person did or whether access was authorized.</p>
+                <section class="ticket" aria-labelledby="decision">
+                    <h2 id="decision">Windows access review</h2>
+                    <div id="ticket-text" class="handoff">
+                        <p class="work-label">Simulated Wazuh case &nbsp; / &nbsp; WIN-01 &nbsp; / &nbsp; Micheal Breedlove</p>
+                        <p class="state">Open pending access verification</p>
+                        <p>On December 10, 2026, <strong>demo-operator</strong> signed in remotely to <strong>WIN-LAB</strong>. The session ended at 15:11:11 UTC. These records establish the session’s lifetime. Who used the account, what they did and whether they had permission remain unknown.</p>
+                        <dl>
+                            <dt>Evidence</dt>
+                            <dd>Remote session 0x71A ran from 15:02:11 to 15:11:11 UTC (9 minutes). The 15:04:02 logoff ended the 42-second network session 0x842.</dd>
+                            <dt>Next analyst</dt>
+                            <dd>Review 15:02–15:12 UTC. Verify the source device and approved support window against the change ticket and confirm with the account owner through a trusted channel. Check available session and process records for unexpected activity.</dd>
+                            <dt>Escalate</dt>
+                            <dd>If the owner denies the sign-in, the source is unexpected or activity falls outside the approved scope, preserve the evidence and escalate to incident response.</dd>
+                            <dt>Close</dt>
+                            <dd>Document the approval, matching source and activity review before closing. Keep the case open if evidence is missing.</dd>
+                        </dl>
+                    </div>
+                    <div class="case-actions" id="ticket-actions" hidden>
+                        <button class="primary" id="print-ticket" type="button">Print ticket</button>
+                        <button id="copy-ticket" type="button">Copy handoff</button>
+                        <span role="status" id="copy-result" class="work-note"></span>
+                    </div>
+                    <div class="print-only">
+                        <table>
+                            <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Event</th><th scope="col">Logon type</th><th scope="col">Logon ID</th></tr></thead>
+                            <tbody>
+                                <tr><td>15:02:11</td><td>4624</td><td>Remote interactive (10)</td><td>0x71A</td></tr>
+                                <tr><td>15:03:20</td><td>4624</td><td>Network (3)</td><td>0x842</td></tr>
+                                <tr><td>15:04:02</td><td>4634</td><td>Network (3)</td><td>0x842</td></tr>
+                                <tr><td>15:11:11</td><td>4634</td><td>Remote interactive (10)</td><td>0x71A</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Fictional Windows Security records on one computer during a single boot.<br>www.michealbreedlove.com/windows-session-review.html</p>
+                    </div>
                 </section>
-                <section aria-labelledby="decision">
-                    <h2 id="decision">What I’d hand to the next analyst</h2>
-                    <div class="work-verdict"><p class="work-label">Open pending access verification</p>
-                    <p>Review the full 15:02–15:12 UTC window for <code>WIN-LAB</code>. Confirm the source device and approved support window with the account owner. Escalate immediately if the owner denies the session or related activity is unexpected.</p></div>
-                    <p>Before relying on missing events, I’d check whether the <a href="https://github.com/MichealBreedlove/aegis-cluster-mcp">Wazuh agent was reporting</a> and whether its <a href="https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/configuring-log-collection/configuration.html">event collection settings</a> included the Security channel. A quiet alert list alone can’t establish that no other activity occurred.</p>
-                </section>
-                <div class="work-links"><a href="/auth-log-review.html">Review the Linux sign-ins →</a><a href="/contact.html">Contact Micheal</a></div>
+                <div class="work-links"><a href="/ai-cluster.html#lab-paths">Explore my lab</a><a href="/auth-log-review.html">Review the Linux sign-ins →</a><a href="/contact.html">Contact Micheal</a></div>
                 <script>
                 (() => {
+                    const byId = id => document.getElementById(id);
+                    const rows = Array.from(document.querySelectorAll('.event-choice'));
                     const group = document.querySelector('.window-options');
-                    const records = Array.from(document.querySelectorAll('.sessions li'));
-                    const choices = Array.from(group.querySelectorAll('button'));
-                    const note = document.querySelector('#assessment');
-                    const overview = note.textContent;
-                    for (const button of choices) button.addEventListener('click', () => {
-                        const id = button.dataset.logon;
-                        for (const option of choices) option.setAttribute('aria-pressed', String(option === button));
-                        const selected = records.filter(row => id === 'all' || row.dataset.id === id);
-                        for (const row of records) row.hidden = !selected.includes(row);
-                        if (id === 'all') { note.textContent = overview; return; }
-                        const times = selected.map(row => Date.parse(row.querySelector('time').dateTime));
-                        const sec = (times[1] - times[0]) / 1000;
-                        note.textContent = id + ' · ' + (id === '0x71A' ? 'Remote interactive' : 'Network') + ' session · ' + (sec % 60 === 0 ? String(sec/60) + ' minutes' : String(sec) + ' seconds') + ' from logon to logoff.';
+                    const options = Array.from(group.querySelectorAll('button'));
+                    const needle = document.querySelector('.needle');
+                    const pair = byId('pair');
+                    const stories = [
+                        ['Alert under review','A remote session begins','Event 4624 with type 10 starts session 0x71A. I follow this logon ID on WIN-LAB to find the end of the session.'],
+                        ['Second sign-in','One account has two sessions','Event 4624 with type 3 starts a network session. The same account is in use, but the new ID 0x842 separates this activity from the remote logon.'],
+                        ['First logoff','The network session ends','The logoff belongs to 0x842. The remote session continues for another 7 minutes and 9 seconds.'],
+                        ['Matching logoff','The remote session ends','Event 4634 carries the original ID 0x71A. The remote session lasted nine minutes. Authorization still needs verification.']
+                    ];
+                    // The sample is confined to one boot on a single host.
+                    const records = rows.map(row => {
+                        const stamp = row.querySelector('time').dateTime;
+                        const {id, event, type} = row.dataset;
+                        return {
+                            stamp, ms: Date.parse(stamp), id, event, type,
+                            win: {
+                                system: {computer:'WIN-LAB',channel:'Security',eventID:event},
+                                eventdata: {targetUserName:'demo-operator',targetLogonId:id,logonType:type}
+                            }
+                        };
                     });
+                    const first = records[0].ms;
+                    const span = records[records.length - 1].ms - first;
+                    let selected;
+                    let partner;
+                    function inspect(n) {
+                        const event = records[n];
+                        const [stamp, title, note] = stories[n];
+                        selected = n;
+                        partner = records.findIndex(other =>
+                            other.win.system.computer === event.win.system.computer &&
+                            other.id === event.id && other.event !== event.event);
+                        rows.forEach((row, i) => row.setAttribute('aria-pressed', String(i === n)));
+                        byId('event-time').textContent = stamp + ' · ' + event.stamp.slice(11,19) + ' UTC';
+                        byId('event-title').textContent = title;
+                        byId('event-note').textContent = note;
+                        byId('event-fields').textContent = JSON.stringify(event.win, null, 2);
+                        needle.style.left = ((event.ms - first) * 100 / span) + '%';
+                        needle.hidden = false;
+                        pair.hidden = partner < 0;
+                        if (partner >= 0) {
+                            const match = records[partner];
+                            pair.textContent = 'Show matching ' + (match.event === '4624' ? 'sign-in' : 'logoff') + ' · ' + match.stamp.slice(11,19);
+                        }
+                    }
+                    rows.forEach((row, i) => {
+                        row.disabled = false;
+                        row.addEventListener('click', () => inspect(i));
+                    });
+                    pair.addEventListener('click', () => { if (partner >= 0) inspect(partner); });
+                    options.forEach(button => button.addEventListener('click', () => {
+                        const filter = button.dataset.logon;
+                        options.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+                        rows.forEach((row, i) => {
+                            row.parentElement.hidden = filter !== 'all' && records[i].id !== filter;
+                        });
+                        if (rows[selected].parentElement.hidden) inspect(records.findIndex(record => record.id === filter));
+                    }));
+                    inspect(2);
                     group.hidden = false;
+                    byId('field-inspector').hidden = false;
+                    const print = byId('print-ticket');
+                    print.addEventListener('click', () => window.print());
+                    const copy = byId('copy-ticket');
+                    copy.addEventListener('click', async () => {
+                        const ticket = byId('ticket-text');
+                        const result = byId('copy-result');
+                        try {
+                            const lines = Array.from(ticket.querySelectorAll('p, dt, dd'), item => item.textContent.trim());
+                            await navigator.clipboard.writeText('Windows access review\n' + lines.join('\n') + '\nhttps://www.michealbreedlove.com/windows-session-review.html');
+                            result.textContent = 'Handoff copied.';
+                        } catch {
+                            const select = window.getSelection();
+                            if (select && document.createRange) {
+                                const range = document.createRange();
+                                range.selectNodeContents(ticket);
+                                select.removeAllRanges();
+                                select.addRange(range);
+                            }
+                            result.textContent = 'Use your device’s Copy command to copy the handoff.';
+                        }
+                    });
+                    byId('ticket-actions').hidden = false;
                 })();
                 </script>
             </article>

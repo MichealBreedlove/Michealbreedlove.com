@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+I use a Windows workstation and three Linux hosts to run jobs, trace slowdowns and test recovery.
+
+00:00:07.000 --> 00:00:15.000
+My scheduler checks each worker’s role, health and past results. A shared file tracks the job as it runs.
+
+00:00:15.000 --> 00:00:23.000
+A request that usually took under half a second took over two. Several jobs depended on the same GPU.
+
+00:00:23.000 --> 00:00:31.000
+I checked nvidia-smi. A VS Code remote tunnel was using about 3 GB of video memory alongside the model.
+
+00:00:31.000 --> 00:00:40.000
+I stopped the tunnel. Two minutes later, response time was back under 500 milliseconds. I closed the incident after 13 minutes.
+
+00:00:40.000 --> 00:00:48.000
+In a separate Windows test, I gave my restore script two copies of a fictional collector configuration.
+
+00:00:48.000 --> 00:00:56.000
+One copy passed its checksum but kept data for 15 days. The collector required 14, so the script rejected that copy.
+
+00:00:56.000 --> 00:01:04.000
+I tested four ways the newest copy could fail. All 20 fallback trials restored the older, valid file.
+
+00:01:04.000 --> 00:01:12.000
+When neither copy passed, the current file stayed intact in all five trials. I checked its contents after each test.

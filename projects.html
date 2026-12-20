@@ -102,10 +102,10 @@
             <div class="col-md-6">
             <article class="card shadow-sm border-0 rounded-4 h-100">
             <div class="card-body d-flex flex-column p-4">
-            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-windows me-2"></i>Windows Security · Synthetic exercise</p>
+            <p class="small text-primary fw-bold mb-2"><i aria-hidden="true" class="bi bi-windows me-2"></i>Wazuh · Simulated alert</p>
             <h2 class="h5 fw-bolder">Which session ended?</h2>
-            <p class="text-muted">Two logons share an account and a computer. Filter by logon ID to see why the first logoff is easy to misread.</p>
-            <a href="/windows-session-review.html" class="stretched-link mt-auto fw-semibold">Match the events <span aria-hidden="true">→</span></a>
+            <p class="text-muted">Two Windows sessions overlap. Match four events by logon ID, check the timing in PowerShell and review my analyst handoff.</p>
+            <a href="/windows-session-review.html" class="stretched-link mt-auto fw-semibold">Investigate the sign-ins <span aria-hidden="true">→</span></a>
             </div></article>
             </div>
             <div class="col-md-6">
@@ -152,13 +152,13 @@
             </div></article>
             </div>
             </div>
-            <p class="mb-5"><a href="/proof.html">Browse code, reports and test evidence</a> <span class="mx-2" aria-hidden="true">·</span> <a href="/ai-cluster.html">Explore the lab architecture</a></p>
+            <p class="mb-5"><a href="/proof.html">Browse code, reports and test evidence</a> <span class="mx-2" aria-hidden="true">·</span> <a href="/press-farm.html#receiver-check">How I traced a delivery count discrepancy</a></p>
             <h2 class="h3 fw-bolder mb-4">Inside my four-node lab</h2>
             <article class="py-4 border-top" id="cluster">
                 <h3 class="h5 fw-bolder">AI cluster and job scheduling</h3>
                 <p>I built a scheduler that chooses a worker based on its role, health and recent performance. Each job has a record on shared storage. If a worker stops responding, the system can flag stalled jobs for retry. Higher-risk changes wait for review.</p>
-                <p class="small text-muted">Jasper runs Ollama on a Windows machine with an RTX 4090. Nova hosts storage and Ansible. Mira and Orin handle additional compute workloads. The four machines have 128 GB of system memory in total and rely on a single inference GPU.</p>
-                <div class="d-flex flex-wrap gap-3 small"><a href="/ai-cluster.html">Architecture overview</a>
+                <p class="small text-muted">I use a Windows workstation with an RTX 4090 and three Linux hosts. All four machines share one GPU for inference. The tour shows how I tracked down a competing process when a model started responding slowly.</p>
+                <div class="d-flex flex-wrap gap-3 small"><a href="/ai-cluster.html#lab-tour">Watch the lab tour (1:12)</a>
             <a href="/ai-cluster.html#node-diagram">Interactive diagram</a>
             <a href="https://github.com/MichealBreedlove/Lab">Lab repository</a></div>
             </article>
