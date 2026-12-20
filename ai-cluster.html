@@ -4,204 +4,551 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-        <meta name="description" content="How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab." />
+        <meta name="description" content="Explore my Windows and Linux lab, trace a GPU slowdown, investigate simulated sign-ins and see how I tested recovery when a backup failed." />
         <meta name="author" content="Micheal Breedlove" />
-        <title>Four-node lab architecture | Micheal Breedlove</title>
-        <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/mb-lab.png" />
+        <title>Inside my four-node lab | Micheal Breedlove</title>
+        <meta property="og:image" content="https://www.michealbreedlove.com/assets/demo/lab-card.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Micheal Breedlove, monitoring and recovery across four Windows and Linux nodes." />
+        <meta property="og:image:alt" content="A Windows workstation connected to three Linux hosts, with a shared GPU for local model requests." />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/og/mb-lab.png" />
-        <meta name="twitter:image:alt" content="Micheal Breedlove, monitoring and recovery across four Windows and Linux nodes." />
+        <meta name="twitter:image" content="https://www.michealbreedlove.com/assets/demo/lab-card.jpg" />
+        <meta name="twitter:image:alt" content="A Windows workstation connected to three Linux hosts, with a shared GPU for local model requests." />
         <link rel="canonical" href="https://www.michealbreedlove.com/ai-cluster.html" />
-        <meta property="og:title" content="Four-node lab architecture | Micheal Breedlove" />
-        <meta property="og:description" content="How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab." />
+        <meta property="og:title" content="Inside my four-node lab | Micheal Breedlove" />
+        <meta property="og:description" content="Explore my Windows and Linux lab, trace a GPU slowdown, investigate simulated sign-ins and see how I tested recovery when a backup failed." />
         <meta property="og:url" content="https://www.michealbreedlove.com/ai-cluster.html" />
         <meta property="og:type" content="website" />
 
-        <meta name="twitter:title" content="Four-node lab architecture | Micheal Breedlove" />
-        <meta name="twitter:description" content="How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab." />
+        <meta name="twitter:title" content="Inside my four-node lab | Micheal Breedlove" />
+        <meta name="twitter:description" content="Explore my Windows and Linux lab, trace a GPU slowdown, investigate simulated sign-ins and see how I tested recovery when a backup failed." />
 
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
-        <link href="css/styles.css" rel="stylesheet" />
-        <link href="assets/cluster/cluster-diagram.css" rel="stylesheet" />
-
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/ai-cluster.html#article","url":"https://www.michealbreedlove.com/ai-cluster.html","headline":"Four-node lab architecture","description":"How I schedule jobs, separate network traffic, monitor services and test recovery in a Windows and Linux lab.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-12-19","about":["Distributed Systems","Service Monitoring","Disaster Recovery","Network Segmentation","Proxmox VE","ZFS","Infrastructure Automation","Self-Hosted LLM Inference"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"}}</script>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="/css/portfolio.css">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://www.michealbreedlove.com/ai-cluster.html#article","url":"https://www.michealbreedlove.com/ai-cluster.html","headline":"Inside my four-node lab","description":"Explore my Windows and Linux lab, trace a GPU slowdown, investigate simulated sign-ins and see how I tested recovery when a backup failed.","author":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove","url":"https://www.michealbreedlove.com/"},"publisher":{"@type":"Person","@id":"https://www.michealbreedlove.com/#person","name":"Micheal Breedlove"},"inLanguage":"en-US","dateModified":"2026-12-19","about":["Distributed Systems","Service Monitoring","Disaster Recovery","Network Segmentation","Proxmox VE","ZFS","Infrastructure Automation","Self-Hosted LLM Inference"],"isPartOf":{"@type":"WebSite","@id":"https://www.michealbreedlove.com/#website"},"image":"https://www.michealbreedlove.com/assets/demo/lab-card.jpg","video":{"@type":"VideoObject","name":"Inside my four-node lab","description":"Follow a job through the lab, review a slowdown on the Windows workstation and see a recovery drill reject a faulty configuration.","thumbnailUrl":"https://www.michealbreedlove.com/assets/demo/lab-tour.webp","contentUrl":"https://www.michealbreedlove.com/assets/demo/lab-tour.mp4","duration":"PT1M12S","uploadDate":"2026-12-19","inLanguage":"en-US","hasPart":[{"@type":"Clip","name":"Inside my four-node lab","startOffset":0,"endOffset":7,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=0#lab-tour"},{"@type":"Clip","name":"How a job moves","startOffset":7,"endOffset":15,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=7#lab-tour"},{"@type":"Clip","name":"A model request slows down","startOffset":15,"endOffset":23,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=15#lab-tour"},{"@type":"Clip","name":"What was using the GPU?","startOffset":23,"endOffset":31,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=23#lab-tour"},{"@type":"Clip","name":"Verify the recovery","startOffset":31,"endOffset":40,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=31#lab-tour"},{"@type":"Clip","name":"Can I trust a backup?","startOffset":40,"endOffset":48,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=40#lab-tour"},{"@type":"Clip","name":"A checksum can still pass","startOffset":48,"endOffset":56,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=48#lab-tour"},{"@type":"Clip","name":"Try the older copy","startOffset":56,"endOffset":64,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=56#lab-tour"},{"@type":"Clip","name":"When both copies fail","startOffset":64,"endOffset":72,"url":"https://www.michealbreedlove.com/ai-cluster.html?t=64#lab-tour"}]}}</script>
         <style>
-            .project-reading { color: #334155; line-height: 1.7; overflow-wrap: anywhere; }
-            .project-reading h1, .project-reading h2, .project-reading h3 { text-wrap: balance; color: #102344; }
-            .project-reading h1 { font-size: clamp(2rem, 5.2vw, 3rem); letter-spacing: -.04em; line-height: 1.15; }
-            .project-reading .lead { max-width: 70ch; font-size: 1.125rem; font-weight: 400; }
-            .project-reading a:not(.btn) { color: #1d4ed8; font-weight: 600; text-underline-offset: .18em; }
-            .project-reading .text-muted { color: #475569 !important; }
-            .project-reading .btn-copy-link { color: #334155; border-color: #cbd5e1; min-height: 2.35rem; }
-            .project-reading .btn-primary { background: #1d4ed8; color: #fff; }
-            .project-reading .btn-primary:hover { background: #1e40af; }
-            .project-reading .stretched-link:focus-visible::after { outline: 3px solid #1d4ed8; border-radius: 1rem; }
-            .project-reading .table > :not(caption) > * > * { padding-block: .8rem; }
-            .project-reading .card:has(.stretched-link:hover) { box-shadow: 0 0 0 2px #96b9f6 !important; }
-            @media (max-width: 36rem) {
-                .project-reading .table { font-size: .89rem; }
-                .project-reading .btn { width: 100%; }
-                .project-reading .card-body { padding: 1.2rem !important; }
-            }
-            #network-map { scroll-margin-top: 5rem; }
-            .netmap { --wire:#829dbc; margin:1.4rem 0 2rem; }
-            .netmap .netgate { display:flex;align-items:center;gap:1rem;background:#102e50; color:white; padding:1.15rem 1.4rem;border-radius:.8rem; }
-            .netgate i { color:#8fe7da; font-size:1.6rem; }
-            .netgate small { display:block; color:#d3e5f7;line-height:1.5; }
-            .netmap ul { list-style:none;margin:0;padding:0 0 0 2rem; }
-            .netmap li { position:relative; padding:1rem 0 0 1.6rem; }
-            .netmap li::before { content:""; position:absolute;left:0;top:0; height:100%;border-left:2px solid var(--wire); }
-            .netmap li:last-child::before { height:calc(50% + .5rem); }
-            .netmap li::after { content:""; position:absolute; left:0; top:calc(50% + .5rem); width:1.6rem; border-top:2px solid var(--wire); }
-            .netmap .netrow {display:grid;grid-template-columns: minmax(10rem, .85fr) 1.45fr;gap:1rem;align-items:center;border:1px solid #cbdbea;background:#f6f9fd;color:#233f59;border-radius:.65rem;padding:.95rem 1.2rem;line-height:1.45;font-size:.94rem; }
-            .netmap .netrow strong { color:#154d8b;display:flex;gap:.6rem;align-items:center;font-weight:750;}
-            .netmap .segiso {background:#f3faf8;border:1px dashed #338579;}
-            .netmap .segiso strong {color:#136457;}
-            @media(max-width: 767px){.netmap ul {padding-left:.75rem}.netmap .netgate {padding:1rem;gap:.7rem}.netmap .netrow {grid-template-columns:1fr;gap:.45rem;padding:.85rem}.netmap li {padding-left:1rem}.netmap li::after {width:1rem}}
+      *{box-sizing:border-box}
+      body{margin:0;background:#fff;color:#172b46;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;line-height:1.63}
+      a{color:#104bb7;text-underline-offset:3px;font-weight:650}
+      a:hover{color:#0b367e}
+      :focus-visible{outline:3px solid #b95611;outline-offset:4px}
+      .skip{position:absolute;top:.7rem;left:1rem;z-index:2;background:#fff;padding:.8rem}
+      .skip:not(:focus),.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .lab{--ink:#102640;--text:#344e68;--blue:#124ab9;--line:#d9e3f0;color:var(--text);padding-bottom:3.5rem;overflow-wrap:anywhere}
+      .lab :is(h1,h2,h3,p,figure,ol){margin:0}
+      .lab :is(h1,h2,h3){color:var(--ink);text-wrap:balance;line-height:1.13;font-weight:800;letter-spacing:-.045em}
+      .lab h1{font-size:clamp(2.45rem,4.7vw,3.98rem);letter-spacing:-.056em}
+      .lab h2{font-size:clamp(1.8rem,3vw,2.33rem)}
+      .lab h3{font-size:clamp(1.26rem,1.85vw,1.58rem);letter-spacing:-.032em;line-height:1.3}
+      .lab [id]{scroll-margin-top:1.6rem}
+      .lab [hidden]{display:none!important}
+      .lab :is(.kicker,.tag){color:#12665b;text-transform:uppercase;font-weight:750;font-size:.78rem;letter-spacing:.06em;line-height:1.6;margin-bottom:.78rem}
+      .lab .tag{font-family:Consolas,monospace;font-size:.83rem;color:#255982}
+      .lab .small-note{color:#48617c;font-size:.88rem;line-height:1.65;margin-top:1.1rem}
+      .lab :is(.quick,.repo,.sources){display:flex;flex-wrap:wrap;align-items:center}
+      .lab .repo,.lab .sources{gap:.65rem 1.3rem;font-size:.94rem;margin-top:1.25rem}
+      .intro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start;gap:5%;padding-block:clamp(2.6rem,5vw,4.4rem) 2.45rem}
+      .intro .lede{font-size:clamp(1rem,1.45vw,1.145rem);line-height:1.62;margin-top:1.3rem}
+      .quick{gap:.75rem;margin-top:1.4rem}
+      .quick a{display:inline-flex;align-items:center;gap:.48rem;justify-content:center;padding:.74rem .9rem;min-height:46px;border-radius:7px;border:1px solid #97aec8;font-size:.925rem;text-decoration:none;line-height:1.3;text-align:center}
+      .quick a:first-child{color:#fff;background:#154dba;border-color:#154dba}
+      .quick a:hover{background:#eaf3ff}
+      .quick a:first-child:hover{background:#0d347b}
+      #lab-tour figure{background:#0e253e;color:#f0f6fc;border-radius:.78rem;overflow:hidden}
+      #lab-movie{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#0c1f35}
+      #lab-movie:focus-visible{outline-offset:-4px;outline-color:#ffe191}
+      #video-note{display:grid;padding:1rem 1.25rem 1.15rem;gap:.28rem;min-height:7.1rem;font-size:.965rem;line-height:1.48}
+      #slide-title{color:#88e6cf;font-weight:750;font-size:.87rem;letter-spacing:.015em}
+      #tour-links{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.91rem}
+      #tour-links a.download{flex-shrink:0;padding:.65rem .15rem}
+      #tour-links:has(details[open]){flex-wrap:wrap;gap:0}
+      #chapters[open]{flex-basis:100%}
+      .lab summary{color:#104bb7;cursor:pointer;font-weight:700;line-height:1.55;padding:.7rem 0;min-height:44px}
+      .lab summary:hover{text-decoration:underline;text-underline-offset:3px}
+      #chapters ol,.strip{list-style:none;padding:0}
+      #chapters li{border-top:1px solid var(--line);padding-bottom:.85rem}
+      #chapters a{display:inline-flex;min-height:44px;align-items:baseline;gap:.7rem;padding:.72rem .1rem .45rem;line-height:1.45}
+      #chapters a[aria-current=step]{color:#116451;font-weight:800}
+      #chapters p+p{margin-top:.38rem;color:#4d6278}
+      .lab time,.lab code,.lab td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+      .lab code{border-radius:.32rem;color:#204372;background:#f0f5fc;padding:.08rem .27rem}
+      .lab .block{border-top:1px solid var(--line);padding:clamp(2.3rem,4.5vw,3.35rem) 0}
+      .lab .block:last-child{padding-bottom:0}
+      .lab .explainer{max-width:74ch;margin-top:1rem}
+      .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;padding:.3rem;background:#edf3fa;border-radius:.64rem;margin:1.6rem 0 1.1rem}
+      .choices a{display:flex;align-items:center;justify-content:center;min-height:46px;font-size:.94rem;line-height:1.38;font-weight:700;border-radius:.42rem;padding:.64rem .5rem;text-align:center;text-decoration:none;color:#254461}
+      .choices a:hover{background:#dce9fc}
+      .choices a[aria-selected=true]{background:var(--blue);color:#fff}
+      .example{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5.5%;align-items:center;padding:1rem 0 .45rem}
+      .example+.example{margin-top:1rem}
+      .lab .analysis p:not(.tag){margin-top:.85rem}
+      .lab .record{background:#f2f7fb;padding:clamp(1.15rem,2.8vw,2rem);border-radius:.75rem}
+      .record .tag{color:#12665b}
+      .record .strip li{display:grid;grid-template-columns:max-content 1fr;align-items:baseline;gap:1.08rem;padding:.55rem 0;font-size:.96rem}
+      .record .strip li+li,.record tr+tr{border-top:1px solid #d4e2ef}
+      .record :is(strong,time,td){font-weight:700;color:#114d78}
+      .record table{border-collapse:collapse;text-align:left;width:100%;font-size:.94rem}
+      .record :is(th,td){padding:.7rem 0}
+      .record tbody th{font-weight:550}
+      .record thead{border-bottom:1px solid #adc3d9;color:#203b56}
+      .record td,.record thead th:last-child{text-align:right;white-space:nowrap;padding-left:.5rem}
+      .topology{--wire:#58728d;--scope:#8ce6ce;padding:1.75rem 2rem 1.4rem;background:#102640;border-radius:.8rem .8rem 0 0;color:#f2f6fd}
+      .topology svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;width:1.95rem;aspect-ratio:1;flex-shrink:0}
+      .gate{position:relative;display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto;width:max-content;max-width:100%;padding:.85rem 1.35rem;background:#1a3d61;border:1px solid #7395b6;border-radius:.55rem;line-height:1.5}
+      .gate svg{color:#9bd1ff}
+      .gate span,.nodes small{display:block;color:#cddeee;font-size:.82rem;line-height:1.45;font-weight:500}
+      .gate::after,.nodes::before,.nodes a::before{content:"";position:absolute;pointer-events:none}
+      .gate::after{width:2px;left:calc(50% - 1px);bottom:calc(-1.5rem - 2px);height:1.5rem;background:var(--wire)}
+      .nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin-top:1.5rem;padding-top:1.38rem}
+      .nodes::before{top:0;left:10%;width:80%;height:2px;background:var(--wire)}
+      .nodes a{position:relative;margin-inline:.38rem;min-width:0;border-radius:.55rem;display:flex;flex-direction:column;text-align:center;align-items:center;gap:.67rem;background:#183450;border:2px solid var(--wire);color:#f1f8ff;text-decoration:none;font-size:.99rem;line-height:1.45;padding:1rem .3rem .95rem}
+      .nodes a::before{top:calc(-1.38rem - 2px);height:1.38rem;left:calc(50% - 1px);width:2px;background:var(--wire)}
+      .nodes .scope{display:none;font-size:.81rem;color:#c4d3e2;letter-spacing:.005em;margin-top:auto}
+      .nodes a[data-included] .scope{display:block}
+      .nodes a[data-included=yes]{--wire:#64cbb3;background:#123d48}
+      .nodes a[data-included=yes] :is(svg,.scope){color:var(--scope)}
+      .nodes a[aria-selected=true]{outline:2px solid #f1f7ff;outline-offset:3px}
+      .nodes a:is(:hover,:focus-visible){outline:3px solid #ffce7b;outline-offset:3px}
+      .lab .route-text{padding-top:1.5rem;font-size:.96rem;line-height:1.65;color:#e0edfa}
+      .route-text p+p{margin-top:.7rem}
+      .route-text strong{color:var(--scope)}
+      .topology p:focus-visible{outline-color:#ffce7b}
+      .host-notes{background:#f2f7fb;border-radius:0 0 .8rem .8rem;padding:1.5rem 2rem}
+      .host-notes>div+div{margin-top:1rem}
+      .host-notes h3{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.52rem 1.2rem;line-height:1.38;font-size:1.16rem}
+      .host-notes small{font-size:.92rem;color:#335979;letter-spacing:0;font-weight:650}
+      .host-notes p{margin-top:.6rem}
+      .host-notes a{margin-left:.3rem}
+      .lab .story{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:1.15rem}
+      .notes{background:#f4f8fd;margin-top:1.5rem;padding:.4rem 1.25rem;border-radius:.62rem}
+      .notes[open]{padding-bottom:1.3rem}
+      .notes ol{padding-left:1.24rem}
+      .notes li+li{margin-top:.55rem}
+      [data-tabs] a[role=tab]{cursor:pointer}
+      [data-tabs] a[role=tab]::marker{content:none}
+      .lab [role=tabpanel]{margin-top:0!important}
+      @media(max-width:68rem){
+        .intro{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4%}
+        .quick a{padding:.66rem;font-size:.88rem}
+        .topology{padding-inline:1.1rem}
+        .nodes a{font-size:.93rem}
+        .nodes small{font-size:.77rem}
+      }
+      @media(max-width:57rem){
+        .intro,.example{grid-template-columns:minmax(0,1fr);gap:1.7rem}
+        .intro h1{font-size:clamp(2.35rem,6vw,3.45rem)}
+        .intro .lede{max-width:67ch;margin-top:1rem}
+        .choices a{font-size:.87rem}
+        .intro{padding-block:2rem 1.25rem}
+        .analysis p:not(.tag){max-width:69ch}
+        .nodes a{margin-inline:.32rem;padding:.85rem .22rem}
+        .topology{padding:1.2rem .85rem}
+        .route-text{padding-inline:.35rem}
+        .host-notes{padding:1.3rem}
+      }
+      @media(max-width:48rem){
+        .lab .story{grid-template-columns:minmax(0,1fr);gap:1rem}
+        .choices{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.2rem}
+        .gate{margin-left:0;width:100%;justify-content:flex-start}
+        .gate::after{display:none}
+        .nodes{grid-template-columns:minmax(0,1fr);gap:.88rem;margin-top:0;padding:1.14rem 0 0 1.4rem}
+        .nodes::before{left:.43rem;top:0;bottom:2.4rem;width:2px;height:auto}
+        .nodes a{margin:0;min-height:4.8rem;flex-direction:row;text-align:left;align-items:center;gap:.7rem;padding:.5rem .74rem}
+        .nodes a::before{left:calc(-.97rem - 2px);width:.97rem;top:calc(50% - 1px);height:2px}
+        .nodes a:last-child{min-height:4.8rem}
+        .nodes .scope{margin-left:auto;margin-top:0;font-size:.78rem}
+        .nodes svg{width:1.55rem}
+        .lab .route-text{padding-top:1.15rem}
+        .lab .block{padding-block:2rem}
+        #video-note{min-height:8rem;padding:.92rem 1rem 1rem}
+        .intro .repo{margin-top:1rem}
+        .lab .tag{font-size:.8rem}
+      }
+      @media(max-width:30rem){
+        .quick{gap:.48rem}
+        .quick a{flex:1;gap:.2rem;padding:.53rem .3rem}
+        .quick a span{display:none}
+        .lab .repo,.lab .sources{gap:.65rem .85rem;font-size:.88rem}
+        .record .strip li{gap:.68rem;font-size:.91rem}
+        .lab #tour-links{gap:.55rem;font-size:.85rem}
+        .choices a{font-size:.84rem;padding:.55rem .25rem}
+        .lab .record{padding:1rem}
+        .record table{font-size:.89rem}
+        .nodes small{font-size:.75rem}
+        .nodes a{gap:.48rem;padding:.48rem}
+        .nodes svg{width:1.3rem}
+      }
+      @media(max-width:22rem){
+        .nodes svg,.quick a span{display:none}
+        .nodes a{font-size:.87rem}
+        .lab .quick a{font-size:.83rem}
+        .lab #tour-links{flex-wrap:wrap;gap:0}
+      }
+      @media print{
+        .quick,.choices,.repo,#lab-movie,.download,#video-note,.skip{display:none!important}
+        .lab [role=tabpanel][hidden],details>ol,.notes>.sources{display:block!important}
+        .intro,.example{display:block}
+        .lab{width:100%;font-size:10.5pt}
+        .lab h1{font-size:25pt}
+        .example,.lab h2{break-inside:avoid}
+        .record,.example,.lab .host-notes>div{margin-top:.8rem!important}
+        .topology *{color:#13273f!important}
+        .topology,.topology a,.gate,.nodes a[data-included]{background:#fff!important}
+      }
         </style>
-    <link rel="stylesheet" href="/css/portfolio.css">
     </head>
-    <body class="d-flex flex-column h-100">
-        <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white rounded" href="#page-main">Skip to content</a>
-        <main class="flex-shrink-0" id="page-main">
-            <!-- Navigation -->
-            <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
-
-            <div class="project-reading container px-4 px-md-5 py-5">
-            <div class="row justify-content-center"><div class="col-lg-10">
-            <p class="text-primary small fw-semibold mb-2">Personal lab · Architecture</p>
-            <h1 class="display-5 fw-bolder mb-3"><span class="text-primary d-inline">How my four-node lab works</span></h1>
-            <p class="lead mb-4">I built a scheduler to distribute jobs across Windows and Linux machines. The lab runs local AI workloads and gives me a place to test monitoring, backup and recovery procedures.</p>
-            <div class="d-flex flex-wrap gap-2"><a href="#node-diagram" class="btn btn-primary">Explore the nodes</a>
-            <a href="#network-map" class="btn btn-outline-primary">View network diagram</a>
-            <a href="#star" class="btn btn-outline-primary">Read the design decisions</a>
-            <a href="/status.html" class="btn btn-outline-primary">Status snapshot</a></div>
-            <section class="mt-5">
-                <h2 class="h3 fw-bolder mb-3">Four machines, different responsibilities</h2>
-                <div class="row g-4">
-                <div class="col-md-6"><h3 class="h6 fw-bolder">Jasper · Coordination and inference</h3><p class="mb-0 text-muted">A Windows workstation with an RTX 4090 runs Ollama and coordinates OpenClaw jobs. This GPU is a shared resource for inference.</p></div>
-                <div class="col-md-6"><h3 class="h6 fw-bolder">Nova · Automation and storage</h3><p class="mb-0 text-muted">Nova runs automation and monitoring tasks. TrueNAS provides ZFS storage and network shares for the lab.</p></div>
-                <div class="col-md-6"><h3 class="h6 fw-bolder">Mira · Network checks</h3><p class="mb-0 text-muted">Mira handles network and auditing tasks. It shares the Proxmox virtualization workload with Nova and Orin.</p></div>
-                <div class="col-md-6"><h3 class="h6 fw-bolder">Orin · Analysis and validation</h3><p class="mb-0 text-muted">Orin handles heavier compute tasks. The scheduler can route work here based on role, availability and past performance.</p></div>
-                </div>
-            </section>
-            </div></div>
-            </div>
-            <section class="cluster-section" id="node-diagram">
-                <div class="cluster-container">
-                    <div class="cluster-header">
-                        <h2>Node Topology</h2>
-                        <p>Select a node to see its role, hardware and services.</p>
-                    </div>
-                    <div class="cluster-stats" id="cluster-stats"></div>
-                    <div class="cluster-diagram" id="cluster-diagram">
-                        <svg class="cluster-svg" id="cluster-svg" aria-hidden="true"></svg>
-                    </div>
-                    <div class="cluster-legend">
-                        <div class="legend-item">
-                            <div class="legend-line control" style="border-top: 3px dashed #6C63FF; background: none; height: 0;"></div>
-                            <span>AI Orchestration</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-line management"></div>
-                            <span>Config Management</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-line storage"></div>
-                            <span>Storage / NFS</span>
-                        </div>
-                    </div>
-                    <div class="detail-panel" id="detail-panel" role="region" aria-label="Node details"></div>
-                </div>
-            </section>
-            <div class="project-reading container px-4 px-md-5 py-5">
-            <div class="row justify-content-center"><div class="col-lg-10">
-            <section class="mb-5">
-                <h2 class="h3 fw-bolder mb-3">How a job moves through the lab</h2>
-                <p>I divided the system into five areas so I can trace a job from assignment through execution, logging and recovery.</p>
-                <figure class="mb-4">
-                    <div class="rounded-4 p-3 p-lg-4" style="background:#111830">
-                        <a href="/assets/diagrams/cluster-architecture-layered.svg"><img src="/assets/diagrams/cluster-architecture-layered.svg" alt="Control, compute, knowledge, reliability and observability components in the lab" class="img-fluid w-100" loading="lazy" /></a>
-                    </div>
-                    <figcaption class="text-muted small mt-2"><a href="/assets/diagrams/cluster-architecture-layered.svg">Open the full architecture diagram</a>. The diagram shows the intended schedule. The <a href="/status.html">status snapshot</a> gives dates for the published checks.</figcaption>
-                </figure>
-                <ol class="mb-0">
-                    <li class="mb-3"><strong>Control.</strong> Jasper checks node health, chooses a worker, collects results and refreshes the job status. The scheduler considers task type, recent success, execution time and when each node last received work.</li>
-                    <li class="mb-3"><strong>Compute.</strong> Workers poll a shared folder. Each JSON job moves through pending, running and completed or failed states. If the worker stops reporting, a timeout can return a job to the queue.</li>
-                    <li class="mb-3"><strong>Knowledge.</strong> Each node writes observations to shared text files. A nightly task organizes notes and archives older records. Each machine maintains a local SQLite index it can rebuild from those files.</li>
-                    <li class="mb-3"><strong>Reliability.</strong> A watchdog checks processes, mounts and local index health. Recovery tasks can quarantine damaged state and restore a backup. Preflight checks run before a restart.</li>
-                    <li><strong>Observability.</strong> Dashboards and dated snapshots summarize node health, pending work and storage checks. I use the underlying records when I need to investigate an alert.</li>
-                </ol>
-            </section>
-            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
-            <h2 class="h4 fw-bolder text-primary mb-3">Which actions need approval?</h2>
-            <p>A rule engine turns observations such as an unreachable node or a missing mount into maintenance tasks. The response depends on the possible impact.</p>
-            <ul>
-                <li class="mb-2"><strong>Advisory.</strong> Record a condition for review without creating a job.</li>
-                <li class="mb-2"><strong>Routine.</strong> Send an approved low-risk task to a worker. A cooldown reduces repeat jobs when an alert persists.</li>
-                <li><strong>High impact.</strong> Hold potentially destructive work in an approval queue for human review.</li>
-            </ul>
-            <p class="mb-0">A separate reliability check can pause higher-risk actions when a monitored service is degraded. <a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py">See the VM restart test</a>.</p>
-            </div></section>
-            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
-            <h2 class="h4 fw-bolder text-primary mb-3">What can still fail?</h2>
-            <p>The design separates several responsibilities, but some services still depend on a specific machine. I use these dependencies to plan recovery.</p>
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
-                    <thead><tr><th scope="col">Dependency</th><th scope="col">Impact and recovery</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Coordinator</th><td>New job assignments depend on Jasper. A recovery bundle stores routing rules, worker settings, queue layout and scheduling notes for a rebuild.</td></tr>
-                        <tr><th scope="row">Shared storage</th><td>Workers need access to shared job records. Local indexes help with search, but they cannot replace the queue or its source files. I use frequent, daily and weekly ZFS snapshots for rollback.</td></tr>
-                        <tr><th scope="row">GPU memory</th><td>Other workloads can slow the model server. In one incident, I freed memory and confirmed that responses returned to under 500 ms. <a href="/case-study-sre-pipeline.html">Read the incident review</a>.</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            </div></section>
-            <section class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
-            <h2 id="network-map" class="h4 fw-bolder text-primary mb-3">How I separate traffic in the lab</h2>
-            <p>One machine can use more than one network. I group traffic by purpose and allow specific services across VLANs. For example, a worker needs files from storage. A camera has no reason to reach the management network.</p>
-            <figure class="netmap" aria-labelledby="netcaption">
-              <div class="netgate"><i class="bi bi-shield-check" aria-hidden="true"></i><div><strong>OPNsense firewall</strong><small>Routing and access rules between network segments</small></div></div>
-              <ul>
-                <li><div class="netrow"><strong><i class="bi bi-terminal" aria-hidden="true"></i>Management</strong><span>All four nodes. SSH and Ansible handle administration. OpenClaw coordinates work.</span></div></li>
-                <li><div class="netrow"><strong><i class="bi bi-hdd-stack" aria-hidden="true"></i>Storage</strong><span>Nova serves TrueNAS shares to the lab over SMB and NFS.</span></div></li>
-                <li><div class="netrow"><strong><i class="bi bi-cpu" aria-hidden="true"></i>Inference</strong><span>Jasper and Nova exchange model files and Ollama requests.</span></div></li>
-                <li><div class="netrow segiso"><strong><i class="bi bi-wifi" aria-hidden="true"></i>Isolated devices</strong><span>Sensors and cameras use their own segment, separate from administration and storage.</span></div></li>
-              </ul>
-              <figcaption id="netcaption" class="mt-3 small text-muted">Logical design from my <a href="/assets/proof/security-segmentation.md">segmentation notes</a>. Addresses, VLAN numbers and individual firewall rules are omitted. The diagram describes the intended policy. Verifying enforcement requires testing each traffic path.</figcaption>
+    <body>
+        <a class="skip" href="#page-main">Skip to content</a>
+        <nav aria-label="Main navigation" class="mbtop"><div class="mbframe"><a href="/" class="mbbrand">Micheal Breedlove</a><div class="mblinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/resume.html">Résumé</a><a href="/proof.html">Evidence</a><a href="/contact.html">Contact</a></div></div></nav>
+        <main id="page-main">
+      <article class="mbframe lab">
+        <header class="intro">
+          <div>
+            <p class="kicker">Personal lab &nbsp; / &nbsp; IT operations</p>
+            <h1>Inside my four-node lab</h1>
+            <p class="lede">I run local AI jobs on a Windows workstation and three Linux hosts. When several jobs slowed down together, I traced the problem to the one GPU they shared.</p>
+            <div class="quick"><a href="#lab-paths">Review the evidence <span aria-hidden="true">↓</span></a><a href="#network-map">Explore the network <span aria-hidden="true">↓</span></a></div>
+            <p class="repo"><a href="https://github.com/MichealBreedlove/Lab">Lab repository <span aria-hidden="true">↗</span></a><a href="#star">Scheduling decisions</a></p>
+          </div>
+          <section id="lab-tour" aria-label="Lab video and transcript">
+            <figure>
+              <video controls playsinline preload="metadata" id="lab-movie" width="1280" height="720" poster="/assets/demo/lab-tour.webp" aria-label="Inside my four-node lab" aria-describedby="video-note">
+                <source src="/assets/demo/lab-tour.mp4" type="video/mp4">
+                <track kind="chapters" label="Scenes" srclang="en" src="/assets/demo/lab-chapters.vtt" default>
+                <track kind="captions" label="English" srclang="en" src="/assets/demo/lab-tour.vtt">
+                <a href="/assets/demo/lab-tour.mp4">Watch the video</a>
+              </video>
+              <figcaption id="video-note"><span id="slide-title">01:12 · Silent walkthrough</span><span id="slide-caption">Lab diagrams, an incident timeline and output from a local restore drill.</span></figcaption>
             </figure>
-            <div class="row g-4">
-            <div class="col-md-6"><h3 class="h6 fw-bolder">Network boundaries</h3><p class="mb-0 text-muted">I use OPNsense and VLANs to separate management, storage, inference and connected devices. Tailscale provides remote access, and SSH keys authenticate administrative sessions.</p></div>
-            <div class="col-md-6"><h3 class="h6 fw-bolder">Configuration history</h3><p class="mb-0 text-muted">Linux and Windows collectors capture settings. Local redaction runs before Git commits. GitHub Actions scans for 11 known patterns. <a href="/case-study-gitops-backups.html">Read the backup case study</a>.</p></div>
-            <div class="col-md-6"><h3 class="h6 fw-bolder">Recovery drills</h3><p class="mb-0 text-muted">A monthly task is configured to check the recovery bundle in a sandbox. The procedure checks the restored components, verifies that the live files were left alone and removes the test environment.</p></div>
-            <div class="col-md-6"><h3 class="h6 fw-bolder">Security monitoring</h3><p class="mb-0 text-muted">My Wazuh integration retrieves agent status and recent alerts. A separate Bash script helps review authentication records. <a href="/auth-log-review.html">Walk through the sign-in exercise</a>.</p></div>
+            <div id="tour-links">
+              <details id="chapters">
+                <summary>9 chapters and transcript</summary>
+                <ol>
+                  <li><a data-start="0" href="/assets/demo/lab-tour.mp4#t=0" aria-label="Play Inside my four-node lab at 00:00"><time datetime="PT0S">00:00</time> Inside my four-node lab</a><p>I use a Windows workstation and three Linux hosts to run jobs, trace slowdowns and test recovery.</p><p>A diagram shows the Windows coordinator connected to three workers. A shared GPU serves model requests.</p></li>
+                  <li><a data-start="7" href="/assets/demo/lab-tour.mp4#t=7" aria-label="Play How a job moves at 00:07"><time datetime="PT7S">00:07</time> How a job moves</a><p>My scheduler checks each worker’s role, health and past results. A shared file tracks the job as it runs.</p><p>The coordinator routes a job through the shared queue. The three workers handle automation, network checks and analysis. The queue records whether a job is pending, running or complete.</p></li>
+                  <li><a data-start="15" href="/assets/demo/lab-tour.mp4#t=15" aria-label="Play A model request slows down at 00:15"><time datetime="PT15S">00:15</time> A model request slows down</a><p>A request that usually took under half a second took over two. Several jobs depended on the same GPU.</p><p>The February 28 incident report compares normal response times below 500 milliseconds with times above two seconds on the local Ollama service.</p></li>
+                  <li><a data-start="23" href="/assets/demo/lab-tour.mp4#t=23" aria-label="Play What was using the GPU? at 00:23"><time datetime="PT23S">00:23</time> What was using the GPU?</a><p>I checked nvidia-smi. A VS Code remote tunnel was using about 3 GB of video memory alongside the model.</p><p>At 14:35 UTC the incident log records 98% GPU utilization and a competing process. The memory figure refers to the tunnel alone.</p></li>
+                  <li><a data-start="31" href="/assets/demo/lab-tour.mp4#t=31" aria-label="Play Verify the recovery at 00:31"><time datetime="PT31S">00:31</time> Verify the recovery</a><p>I stopped the tunnel. Two minutes later, response time was back under 500 milliseconds. I closed the incident after 13 minutes.</p><p>The incident opened at 14:32 UTC. I stopped the competing process at 14:37, saw normal response times at 14:39 and closed the incident at 14:45.</p></li>
+                  <li><a data-start="40" href="/assets/demo/lab-tour.mp4#t=40" aria-label="Play Can I trust a backup? at 00:40"><time datetime="PT40S">00:40</time> Can I trust a backup?</a><p>In a separate Windows test, I gave my restore script two copies of a fictional collector configuration.</p><p>Selected output from a local run of restore_fallback.py shows a 142-byte test file and five trials per case. The script works in temporary directories.</p></li>
+                  <li><a data-start="48" href="/assets/demo/lab-tour.mp4#t=48" aria-label="Play A checksum can still pass at 00:48"><time datetime="PT48S">00:48</time> A checksum can still pass</a><p>One copy passed its checksum but kept data for 15 days. The collector required 14, so the script rejected that copy.</p><p>The drill changes retention_days in the newest copy and calculates a matching checksum. The settings check catches the mismatch.</p></li>
+                  <li><a data-start="56" href="/assets/demo/lab-tour.mp4#t=56" aria-label="Play Try the older copy at 00:56"><time datetime="PT56S">00:56</time> Try the older copy</a><p>I tested four ways the newest copy could fail. All 20 fallback trials restored the older, valid file.</p><p>Five trials each covered a missing file, changed bytes, malformed syntax and an incorrect retention period.</p></li>
+                  <li><a data-start="64" href="/assets/demo/lab-tour.mp4#t=64" aria-label="Play When both copies fail at 01:04"><time datetime="PT64S">01:04</time> When both copies fail</a><p>When neither copy passed, the current file stayed intact in all five trials. I checked its contents after each test.</p><p>Across 30 local trials, the script used the newest file five times, restored the older file 20 times and preserved the current file five times. The drill covered one configuration file.</p></li>
+                </ol>
+              </details>
+              <a class="download" href="/assets/demo/lab-tour.mp4" download="Micheal-Breedlove-Lab.mp4">Save MP4</a>
             </div>
-            </div></section>
-            <section id="star" class="card shadow-sm border-0 rounded-4 mb-4"><div class="card-body p-4 p-lg-5">
-            <h2 class="h4 fw-bolder text-primary mb-3">Why I chose a file-based queue</h2>
-            <p>The four machines originally ran separate scripts. I wanted one place to see which jobs had started, which had failed and whether a retry might repeat an action.</p>
-            <p>At this scale, a file for each job makes the state easy to inspect. Keeping search databases local lets me rebuild one index without asking every worker to write to the same SQLite file.</p>
-            <p class="mb-0"><strong>The tradeoff.</strong> A timed-out worker may already have performed the action. Before retrying work that changes state, I need to check what happened on the target machine. The queue record alone cannot resolve that question.</p>
-            </div></section>
-            <div class="d-flex flex-wrap gap-2"><a href="https://github.com/MichealBreedlove/Lab" class="btn btn-primary">Lab repository</a><a href="/lab-code.html" class="btn btn-outline-primary">Lab code and test results</a>
-            <a href="/proof.html" class="btn btn-outline-primary">Project evidence</a>
-            <a href="/projects.html" class="btn btn-outline-primary">All projects</a></div>
-            </div></div>
+          </section>
+        </header>
+        <section class="block" id="lab-paths" aria-labelledby="paths-heading">
+          <p class="kicker">Troubleshooting</p>
+          <h2 id="paths-heading">What I check before I act</h2>
+          <nav class="choices" aria-label="Select a troubleshooting example" data-tabs="cases">
+            <a href="#service-incident">Service slowdown</a>
+            <a href="#windows-review">Windows &amp; Wazuh</a>
+            <a href="#linux-review">Linux sign-ins</a>
+            <a href="#restore">Backup recovery</a>
+          </nav>
+          <div class="examples">
+            <section class="example" id="service-incident">
+              <div class="analysis">
+                <p class="tag">Personal lab incident &nbsp; / &nbsp; February 28, 2026</p>
+                <h3>Why did several jobs slow down at once?</h3>
+                <p>Each job sent requests to Ollama on the same workstation. I ran <code>nvidia-smi</code> and found a VS Code remote tunnel using about 3 GB of video memory.</p>
+                <p>I stopped the competing process and checked response times again. They returned to under 500 milliseconds within two minutes. I closed the incident after 13 minutes.</p>
+                <div class="sources"><a href="/assets/proof/incident-timeline.md">Event timeline</a><a href="/assets/proof/postmortem-example.md">Postmortem</a></div>
+              </div>
+              <div class="record">
+                <p class="tag">Incident log &nbsp; / &nbsp; UTC</p>
+                <ol class="strip">
+                  <li><time datetime="2026-02-28T14:33:00Z">14:33</time><span>Model requests take <strong>over 2 s</strong>.</span></li>
+                  <li><time datetime="2026-02-28T14:35:00Z">14:35</time><span>GPU utilization reaches <strong>98%</strong>.</span></li>
+                  <li><time datetime="2026-02-28T14:37:00Z">14:37</time><span>I stop the remote tunnel.</span></li>
+                  <li><time datetime="2026-02-28T14:39:00Z">14:39</time><span>Requests take <strong>under 500 ms</strong>.</span></li>
+                </ol>
+                <p class="small-note">The recorded burn rate of 3.2× falls below the listed 6× threshold. The log leaves the alert trigger unresolved.</p>
+              </div>
+            </section>
+            <section class="example" id="windows-review">
+              <div class="analysis">
+                <p class="tag">Simulated investigation &nbsp; / &nbsp; Windows Security</p>
+                <h3>Which logoff ended the remote session?</h3>
+                <p>Two sessions overlap for the same account. I pair each sign-in with its logoff on the same computer using the logon ID. The remote session runs for nine minutes.</p>
+                <p>Before escalating, I’d check Wazuh agent health and confirm the remote session with the account owner. The event pair alone can’t establish authorization.</p>
+                <div class="sources"><a href="/windows-session-review.html">Investigate in the Wazuh exercise</a><a href="https://github.com/MichealBreedlove/aegis-cluster-mcp/blob/main/src/aegis_mcp/wazuh.py">Agent status code</a></div>
+              </div>
+              <div class="record">
+                <p class="tag">Sample event pairs &nbsp; / &nbsp; UTC</p>
+                <ol class="strip">
+                  <li><time>15:02:11</time><span>Remote sign-in · <strong>0x71A</strong></span></li>
+                  <li><time>15:03:20</time><span>Network sign-in · <strong>0x842</strong></span></li>
+                  <li><time>15:04:02</time><span>Network logoff · <strong>0x842</strong></span></li>
+                  <li><time>15:11:11</time><span>Remote logoff · <strong>0x71A</strong></span></li>
+                </ol>
+                <p class="small-note">The first logoff ends the 42-second network session. I match Windows events 4624 and 4634 within the same boot.</p>
+              </div>
+            </section>
+            <section class="example" id="linux-review">
+              <div class="analysis">
+                <p class="tag">Simulated investigation &nbsp; / &nbsp; Linux SSH</p>
+                <h3>Did the failed attempts lead to access?</h3>
+                <p>I grouped SSH failures by source using my Bash script. A public key worked 35 seconds after the fifth password failure. The accepted key came from a different address.</p>
+                <p>I’d check the key fingerprint and session activity, then verify the login with the owner. Timing alone doesn’t connect the two sources.</p>
+                <div class="sources"><a href="/auth-log-review.html">Read the six log entries</a><a href="https://github.com/MichealBreedlove/security-toolkit/blob/main/scripts/log_analysis.sh">Bash analyzer</a></div>
+              </div>
+              <div class="record">
+                <p class="tag">Sample SSH log &nbsp; / &nbsp; UTC</p>
+                <ol class="strip">
+                  <li><time>09:02:03</time><span>First password failure · source A</span></li>
+                  <li><time>09:04:37</time><span>Fifth password failure · source A</span></li>
+                  <li><time>09:05:12</time><span>Public key accepted · source B</span></li>
+                </ol>
+                <p class="small-note">My script counts failed passwords. I read the underlying records to identify the successful login and its authentication method.</p>
+              </div>
+            </section>
+            <section class="example" id="restore">
+              <div class="analysis">
+                <p class="tag">Local restore drill &nbsp; / &nbsp; Sample configuration</p>
+                <h3>Can I trust the newest backup?</h3>
+                <p>I tested a copy with a valid checksum and the wrong setting. The collector required 14 days of retention. The file specified 15, so the restore script tried the older copy.</p>
+                <p>Each trial ran in a temporary directory. I checked the selected version and final contents. The drill covers a single configuration file. A full machine restore needs separate testing.</p>
+                <div class="sources"><a href="/case-study-gitops-backups.html">Backup workflow</a><a href="https://github.com/MichealBreedlove/gitops-backup-system/blob/main/docs/restore-fallback.md">All six test cases</a></div>
+              </div>
+              <div class="record">
+                <p class="tag">Windows &nbsp; / &nbsp; 30 local trials</p>
+                <table>
+                  <caption class="visually-hidden">Which configuration file the restore script selected</caption>
+                  <thead><tr><th scope="col">Result</th><th scope="col">Trials</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Used the newest copy</th><td>5 / 5</td></tr>
+                    <tr><th scope="row">Recovered the older copy</th><td>20 / 20</td></tr>
+                    <tr><th scope="row">Kept the existing file</th><td>5 / 5</td></tr>
+                  </tbody>
+                </table>
+                <p class="small-note">When both candidates failed validation, the script left the existing file untouched in all five trials.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+        <section class="block" id="network-map" aria-labelledby="network-heading">
+          <p class="kicker">Network design</p>
+          <h2 id="network-heading">Which machines need access?</h2>
+          <p class="explainer">I group traffic by purpose and allow specific services across VLANs. Choose a traffic type to highlight its devices, then select a machine to inspect its job.</p>
+          <div id="node-diagram">
+            <nav class="choices" aria-label="Choose traffic to trace" data-tabs="routes">
+              <a href="#storage">File sharing</a>
+              <a href="#management">Administration</a>
+              <a href="#inference">AI requests</a>
+              <a href="#devices">Device isolation</a>
+            </nav>
+            <div class="topology">
+              <div class="gate">
+                <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 2 28 7v9q-1 8-12 14Q5 24 4 16V7Z M10 15l4 4 8-8"/></svg>
+                <div><strong>OPNsense</strong><span>Access rules between VLANs</span></div>
+              </div>
+              <nav class="nodes" aria-label="Select a device for hardware, role and service details" data-tabs="hosts">
+                <a href="#workstation" data-group="storage management inference">
+                  <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="19" rx="2"/><path d="M11 29h10m-5-6v6M7 10l4 4-4 4m8-1h5"/></svg>
+                  <span>Workstation<small>Windows 11</small></span>
+                  <span class="scope" aria-hidden="true">Included</span>
+                </a>
+                <a href="#automation" data-group="storage management inference">
+                  <svg aria-hidden="true" viewBox="0 0 32 32"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18a11 4 0 0 0 22 0V7M5 16a11 4 0 0 0 22 0"/></svg>
+                  <span>Storage<small>Automation</small></span>
+                  <span class="scope" aria-hidden="true">Included</span>
+                </a>
+                <a href="#utility" data-group="storage management">
+                  <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="11" y="3" width="10" height="8" rx="1"/><rect x="2" y="21" width="10" height="8" rx="1"/><rect x="20" y="21" width="10" height="8" rx="1"/><path d="M16 11v5m-9 5v-5h18v5"/></svg>
+                  <span>Utility<small>Network checks</small></span>
+                  <span class="scope" aria-hidden="true">Included</span>
+                </a>
+                <a href="#compute" data-group="storage management">
+                  <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="10" rx="2"/><rect x="3" y="18" width="26" height="10" rx="2"/><path d="M8 9h1m4 0h1m6 0h4M8 23h1m4 0h1m6 0h4"/></svg>
+                  <span>Compute<small>Analysis</small></span>
+                  <span class="scope" aria-hidden="true">Included</span>
+                </a>
+                <a href="#iot" data-group="devices">
+                  <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 10q14-13 28 0M6 15q10-9 20 0M10 20q6-6 12 0"/><circle cx="16" cy="26" r="2"/></svg>
+                  <span>Devices<small>Outside the cluster</small></span>
+                  <span class="scope" aria-hidden="true">Separate</span>
+                </a>
+              </nav>
+              <div class="route-text">
+                <p id="storage"><strong>File sharing.</strong> The storage host provides TrueNAS shares to the other three machines over NFS or SMB. A worker can be online and still lose access to the shared job queue.</p>
+                <p id="management"><strong>Administration.</strong> All four machines use this segment. SSH keys authenticate administrative sessions, Ansible manages Linux workers and OpenClaw coordinates jobs.</p>
+                <p id="inference"><strong>AI requests.</strong> The workstation and storage host exchange model files and requests to Ollama. Only the workstation provides GPU inference.</p>
+                <p id="devices"><strong>Device isolation.</strong> Cameras and sensors use a separate segment. They have no role in cluster administration, model requests or storage access.</p>
+              </div>
             </div>
+            <div class="host-notes">
+              <div id="workstation">
+                <h3>Windows workstation <small>Core i9 · 64 GB RAM · RTX 4090</small></h3>
+                <p>My scheduler runs here alongside Ollama. If this machine goes offline, new assignments stop and the other nodes lose access to the model service. <a href="https://github.com/MichealBreedlove/Lab/blob/main/tools/backup/windows/LabBackup.ps1">Windows state collector</a></p>
+              </div>
+              <div id="automation">
+                <h3>Storage and automation <small>Intel N305 · 32 GB RAM · Proxmox VE</small></h3>
+                <p>I use this node for Ansible and shared storage. TrueNAS provides ZFS storage for the lab. Losing a mount can interrupt multiple workers, so I check share access before restarting a job. <a href="/case-study-gitops-backups.html">Configuration backups</a></p>
+              </div>
+              <div id="utility">
+                <h3>Utility host <small>Core i7 · 16 GB RAM · Proxmox VE</small></h3>
+                <p>This node handles network checks and lightweight virtual machines. On Linux my Bash collector records service state and enabled systemd units so I can compare settings between captures. <a href="https://github.com/MichealBreedlove/Lab/blob/main/tools/backup/linux/lab-backup.sh">Linux state collector</a></p>
+              </div>
+              <div id="compute">
+                <h3>Compute host <small>Dual Xeon · 16 GB ECC RAM · Proxmox VE</small></h3>
+                <p>I route heavier CPU tasks here. This machine can work through an analysis job while the workstation handles model requests. Its CPU capacity doesn’t replace the shared GPU. <a href="https://github.com/MichealBreedlove/Lab#readme">Hardware inventory</a></p>
+              </div>
+              <div id="iot">
+                <h3>Connected devices <small>Sensors and cameras · Separate VLAN</small></h3>
+                <p>The devices sit outside the four-node cluster. I’d check isolation by confirming permitted traffic works and reviewing firewall logs for a blocked connection to an administrative service. <a href="/assets/proof/security-segmentation.md">Segmentation notes</a></p>
+              </div>
+            </div>
+          </div>
+          <p class="small-note">The diagram shows <a href="/assets/proof/security-segmentation.md">intended network membership</a>. Testing reachability and checking firewall logs are separate steps. <a href="/status.html">View dated status checks</a></p>
+        </section>
+        <section class="block decisions" id="star" aria-labelledby="queue-heading">
+          <p class="kicker">Design decisions</p>
+          <h2 id="queue-heading">What if a worker stops reporting?</h2>
+          <div class="story">
+            <p>I use one JSON file per job so I can see which worker took it and whether it finished. A timeout can return a job to the queue. I still check the target machine before retrying a change, because the first attempt may have succeeded.</p>
+            <p>Each node builds its own search index from shared files. I can rebuild one index locally. If the shared files disappear, I need a separate backup of the source data.</p>
+          </div>
+          <details class="notes"><summary>How jobs move through the four machines</summary>
+            <ol>
+              <li>The scheduler weighs each worker’s role, recent results, job duration and availability.</li>
+              <li>A worker picks up a pending job and records whether it completed or failed. The watchdog checks processes, mounted shares and local indexes.</li>
+              <li>For higher-impact actions I keep a human review step. A separate reliability exercise checks that degraded service blocks a risky VM restart.</li>
+            </ol>
+            <div class="sources"><a href="/assets/diagrams/cluster-architecture-layered.svg">Layered architecture diagram</a><a href="https://github.com/MichealBreedlove/sre-reliability-pipeline/blob/main/tests/test_integration.py">Restart and monitoring tests</a></div>
+          </details>
+          <div class="repo"><a href="/lab-code.html">Lab code and results</a><a href="/proof.html">Project evidence</a><a href="/projects.html">All projects</a></div>
+        </section>
+      </article>
         </main>
-
-        <!-- Footer -->
         <footer class="mbfoot"><div class="mbframe"><strong>© Micheal Breedlove <span data-year>2026</span></strong><div><a href="/ai-cluster.html">Lab architecture</a><a href="/status.html">Status snapshot</a><a href="/now.html">Now</a><a href="https://github.com/MichealBreedlove">GitHub</a><a href="https://www.linkedin.com/in/micheal-breedlove/">LinkedIn</a><a href="mailto:mikejohnbreedlove@gmail.com">Email</a></div></div></footer>
+        <script src="/js/scripts.js"></script>
+        <script>
+(() => {
+  'use strict';
+  const all = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const node = id => document.getElementById(id);
+  const onPage = new Map();
+  const map = node('node-diagram');
+  const narrow = matchMedia('(max-width:48rem)');
+  const hosts = all('[data-group]', map);
+  let selectMachine;
+  const applyRoute = path => {
+    for (const host of hosts) {
+      const included = host.dataset.group.split(' ').includes(path);
+      host.dataset.included = included ? 'yes' : 'no';
+      const tag = host.querySelector('.scope');
+      tag.textContent = included ? 'Included' : 'Separate';
+      host.setAttribute('aria-label', host.querySelector('span').firstChild.textContent + ', ' +
+        host.querySelector('small').textContent + ', ' + tag.textContent.toLowerCase());
+    }
+    if (selectMachine && !hosts.some(host => host.getAttribute('aria-selected') === 'true' && host.dataset.included === 'yes')) {
+      const first = hosts.findIndex(host => host.dataset.included === 'yes');
+      if (first >= 0) selectMachine(first);
+    }
+  };
+  for (const list of all('[data-tabs]')) {
+    const group = list.dataset.tabs;
+    const links = all('a',list);
+    const panels = links.map(link => node(link.hash.slice(1)));
+    if (!links.length || panels.some(p => !p)) continue;
+    list.setAttribute('role','tablist');
+    const orient = () => list.setAttribute('aria-orientation', group === 'hosts' && narrow.matches ? 'vertical' : 'horizontal');
+    orient();
+    if (narrow.addEventListener) narrow.addEventListener('change',orient);
+    const select = (index, moveFocus = false) => {
+      links.forEach((link, i) => {
+        const active = i === index;
+        link.tabIndex = active ? 0 : -1;
+        link.setAttribute('aria-selected', String(active));
+        panels[i].hidden = !active;
+      });
+      if (group === 'routes') applyRoute(panels[index].id);
+      if (moveFocus) links[index].focus({preventScroll:true});
+    };
+    links.forEach((link, i) => {
+      const panel = panels[i];
+      link.id = 'choose-' + panel.id;
+      link.setAttribute('role','tab');
+      link.setAttribute('aria-controls',panel.id);
+      panel.setAttribute('role','tabpanel');
+      panel.tabIndex = 0;
+      panel.setAttribute('aria-labelledby',link.id);
+      onPage.set(link.hash, () => {select(i); list.scrollIntoView({block:'start'});});
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+        event.preventDefault();
+        select(i);
+      });
+      link.addEventListener('keydown', event => {
+        const steps = {ArrowRight:1, ArrowLeft:-1, ArrowUp:-1, ArrowDown:1};
+        if (event.altKey || event.metaKey || event.ctrlKey) return;
+        let next = i;
+        if (event.key === 'End') next = links.length - 1;
+        else if (event.key === 'Home') next = 0;
+        else if (Object.prototype.hasOwnProperty.call(steps,event.key)) next = (i + steps[event.key] + links.length) % links.length;
+        else if (event.key !== ' ' && event.key !== 'Enter') return;
+        event.preventDefault();
+        select(next, true);
+        links[next].scrollIntoView({block:'nearest'});
+      });
+    });
+    if (group === 'hosts') selectMachine = select;
+    select(0);
+  }
+  const applyHash = () => {
+    const go = onPage.get(location.hash);
+    if (go) go();
+  };
+  window.addEventListener('hashchange',applyHash);
+  applyHash();
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="js/scripts.js"></script>
-        <script src="assets/cluster/cluster-diagram.js"></script>
+  const video = node('lab-movie');
+  const links = all('#chapters a[data-start]');
+  if (!video || !links.length || typeof video.play !== 'function') return;
+  const title = node('slide-title');
+  const caption = node('slide-caption');
+  let current = -1;
+  let started = false;
+  function showCaption() {
+    if (!started && video.currentTime === 0) return;
+    let next = links.length - 1;
+    while (next > 0 && Number(links[next].dataset.start) > video.currentTime) next--;
+    if (next === current) return;
+    if (current !== -1) links[current].removeAttribute('aria-current');
+    const active = links[next];
+    active.setAttribute('aria-current','step');
+    title.textContent = active.textContent.trim();
+    caption.textContent = active.nextElementSibling.textContent;
+    current = next;
+  }
+  function seek(link, play) {
+    started = true;
+    video.currentTime = Number(link.dataset.start);
+    showCaption();
+    if (!play) return;
+    video.focus({preventScroll:true});
+    video.scrollIntoView({block:'center'});
+    const playback = video.play();
+    if (playback) playback.catch(() => {});
+  }
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || video.error || event.defaultPrevented) return;
+    event.preventDefault();
+    seek(link,true);
+  }));
+  video.addEventListener('play', () => {started = true; showCaption();});
+  video.addEventListener('timeupdate',showCaption);
+  video.addEventListener('seeked',showCaption);
+  const t = new URLSearchParams(location.search).get('t');
+  const initial = links.find(link => link.dataset.start === t);
+  if (initial) seek(initial,false);
+})();
+        </script>
     </body>
 </html>

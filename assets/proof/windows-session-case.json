@@ -1,0 +1,103 @@
+{
+  "simulated": true,
+  "case_id": "WIN-01",
+  "evidence_source": "https://www.michealbreedlove.com/assets/proof/windows-sessions.csv",
+  "scope": "Four fictional Windows Security events from a single boot. The data.win fields illustrate how to inspect these records in Wazuh. Times are UTC source event times. This is a study aid, not an exported alert.",
+  "scenario": "An analyst receives a hypothetical alert for the remote interactive logon at 15:02:11 UTC. Determine which logoff matches it and whether to close the case.",
+  "events": [
+    {
+      "event_time_utc": "2026-12-10T15:02:11Z",
+      "data": {
+        "win": {
+          "system": {
+            "computer": "WIN-LAB",
+            "channel": "Security",
+            "eventID": "4624"
+          },
+          "eventdata": {
+            "targetUserName": "demo-operator",
+            "targetLogonId": "0x71A",
+            "logonType": "10"
+          }
+        }
+      }
+    },
+    {
+      "event_time_utc": "2026-12-10T15:03:20Z",
+      "data": {
+        "win": {
+          "system": {
+            "computer": "WIN-LAB",
+            "channel": "Security",
+            "eventID": "4624"
+          },
+          "eventdata": {
+            "targetUserName": "demo-operator",
+            "targetLogonId": "0x842",
+            "logonType": "3"
+          }
+        }
+      }
+    },
+    {
+      "event_time_utc": "2026-12-10T15:04:02Z",
+      "data": {
+        "win": {
+          "system": {
+            "computer": "WIN-LAB",
+            "channel": "Security",
+            "eventID": "4634"
+          },
+          "eventdata": {
+            "targetUserName": "demo-operator",
+            "targetLogonId": "0x842",
+            "logonType": "3"
+          }
+        }
+      }
+    },
+    {
+      "event_time_utc": "2026-12-10T15:11:11Z",
+      "data": {
+        "win": {
+          "system": {
+            "computer": "WIN-LAB",
+            "channel": "Security",
+            "eventID": "4634"
+          },
+          "eventdata": {
+            "targetUserName": "demo-operator",
+            "targetLogonId": "0x71A",
+            "logonType": "10"
+          }
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "computer": "WIN-LAB",
+      "targetLogonId": "0x71A",
+      "logon_type": "Remote interactive",
+      "start_utc": "2026-12-10T15:02:11Z",
+      "end_utc": "2026-12-10T15:11:11Z",
+      "elapsed_seconds": 540
+    },
+    {
+      "computer": "WIN-LAB",
+      "targetLogonId": "0x842",
+      "logon_type": "Network",
+      "start_utc": "2026-12-10T15:03:20Z",
+      "end_utc": "2026-12-10T15:04:02Z",
+      "elapsed_seconds": 42
+    }
+  ],
+  "disposition": "Open pending access verification",
+  "unknowns": [
+    "Source device",
+    "Identity of operator",
+    "Authorization",
+    "Actions during the session"
+  ],
+  "handoff": "Review 15:02–15:12 UTC on WIN-LAB. Verify source, change approval and identity through a trusted channel. Check the session and process evidence. Preserve and escalate unexpected activity or denial of access by the account owner."
+}

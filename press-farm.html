@@ -181,6 +181,17 @@
                 #farm-line strong {display:block;font-size:.85rem;color:#114631;margin-bottom:.2rem}
                 #farm-demo .farm-references a:first-child {width:100%}
             }
+            #receiver-check {scroll-margin-top:1rem}
+            #receiver-check .rc-tests {border:1px solid #c9dcd6;border-radius:14px;overflow:hidden;margin:1.2rem 0}
+            #receiver-check table {width:100%;border-collapse:collapse;line-height:1.4;table-layout:fixed;text-align:center;font-size:clamp(.8rem,2.3vw,1rem);font-variant-numeric:tabular-nums}
+            #receiver-check caption {caption-side:top;text-align:left;background:#113e35;color:#fff;padding:.85rem 1rem;font-size:.94rem;font-weight:700}
+            #receiver-check :is(td,th) {padding:.68rem .24rem;border-bottom:1px solid #d9e5e1}
+            #receiver-check th {color:#405650;background:#f0f6f3;text-align:center;font-size:.91em}
+            #receiver-check tr:last-child td {border-bottom:0}
+            #receiver-check tbody td:last-child {font-weight:800;color:#0a5e48;background:#f3faf7}
+            #receiver-check .work-label {color:#0a5e48;letter-spacing:.09em}
+
+            @media (max-width:420px) {#receiver-check :is(th,td) {padding:.66rem .1rem} #receiver-check th {font-size:.75rem} }
         </style>
     <link rel="stylesheet" href="/css/portfolio.css">
     </head>
@@ -236,6 +247,7 @@
                         <li><a href="/assets/demo/press-farm-demo.mp4?v=6352ffb6c9#t=99" data-cue="99" data-heading="Back to the kitchen" data-line="The chef orders the night before. I know what to pick in the morning, and the kitchen can check what arrives."><time datetime="PT99S">01:39</time><span>Back to the kitchen</span></a></li></ol>
                     </details>
                     <div class="farm-references">
+                        <a href="#receiver-check">Why did eight containers show up as 16?</a>
                         <a href="/assets/demo/press-farm-steps.html">Farm planning and weekly updates (00:51)</a>
                         <a href="https://pressfarm.io/about">Public farm page <span aria-hidden="true">↗</span></a>
                         <a href="https://github.com/MichealBreedlove/press-farm-os#readme">View the code on GitHub <span aria-hidden="true">↗</span></a>
@@ -265,6 +277,33 @@
                     </ol>
                 </section>
 
+                <section id="receiver-check" aria-labelledby="receiver-heading">
+                    <p class="work-label">Application support &nbsp; / &nbsp; Receiving</p>
+                    <h2 id="receiver-heading">Eight containers of kale. Why did the receiver see 16?</h2>
+                    <p>Sometimes I bring more than the kitchen ordered. So when I saw 16 large containers of Kale Mix on the receiving screen, my first question was whether I’d packed eight extra.</p>
+                    <p>For the December 18 order, the kitchen requested eight and the farm logged eight. I found no extra kale entry. All 15 ordered lines showed twice their logged quantities. The two additions, four containers of pea tendrils and three of fava tips, appeared correctly.</p>
+                    <p><strong>I traced the difference to the calculation.</strong> The app added the quantity marked fulfilled to the quantity logged for delivery. Both described the same eight containers. The receipt was still unsigned, so the records alone couldn’t tell me what physically arrived.</p>
+                    <p>I wrote one calculation for the dashboard and the receiver email. It uses the regular delivery entry when available, falls back to the fulfillment record and adds explicit extras once. Capping the total at eight would hide real over-deliveries.</p>
+                    <div class="rc-tests">
+                        <table aria-describedby="rc-note">
+                            <caption>Five tests for an order of eight containers</caption>
+                            <thead><tr><th scope="col">Fulfilled</th><th scope="col">Delivery<br>log</th><th scope="col">Extras</th><th scope="col">Receiver<br>total</th></tr></thead>
+                            <tbody>
+                                <tr><td>8</td><td>8</td><td>0</td><td>8</td></tr>
+                                <tr><td>8</td><td>8</td><td>8</td><td>16</td></tr>
+                                <tr><td>8</td><td>16</td><td>0</td><td>16</td></tr>
+                                <tr><td>5</td><td>5</td><td>0</td><td>5</td></tr>
+                                <tr><td>8</td><td><span aria-label="No entry">—</span></td><td>3</td><td>11</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="rc-note" class="work-note">These are offline test results. The first row reproduces the recorded quantities. The last row tests an extra entered before the regular delivery was logged.</p>
+                    <div class="farm-references">
+                        <a href="https://github.com/MichealBreedlove/press-farm-os/pull/23">Review the code change and tests <span aria-hidden="true">↗</span></a>
+                        <a href="/assets/demo/press-farm-demo.mp4?v=6352ffb6c9#t=20,71">See the order in the walkthrough</a>
+                    </div>
+                </section>
+
                 <section aria-labelledby="field">
                     <h2 id="field">One tap used to reload the whole order</h2>
                     <p>On November 30, 2026, the page took <strong>7–9 seconds</strong> to reload each time I checked off an item in the field. A slow connection could interrupt the refresh and leave me with an error screen mid-harvest.</p>
@@ -288,7 +327,7 @@
 
                 <section aria-labelledby="build">
                     <h2 id="build">What I maintain</h2>
-                    <p>I built and run the web app alongside my farm responsibilities. I used Claude Code for coding assistance. I deploy the Next.js app on Vercel, use TypeScript and Tailwind CSS for the interface and store orders in PostgreSQL on Supabase. I use Vitest to check the ordering rules.</p>
+                    <p>I built and run the web app alongside my farm responsibilities. I used Claude Code and Codex for coding assistance. I deploy the Next.js app on Vercel, use TypeScript and Tailwind CSS for the interface and store orders in PostgreSQL on Supabase. I use Vitest to check the ordering rules.</p>
                     <p>As the farm grows, I’ll need to test how quickly a longer harvest list loads on a slow connection in the field and what happens when two people update the same crop at once.</p>
                 </section>
                 <div class="work-links">
