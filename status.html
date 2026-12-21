@@ -4,7 +4,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-        <meta name="description" content="Infrastructure status — four-node AI private cloud with SLO tracking, burn-rate monitoring, and backup verification." />
+        <meta name="description" content="See how I checked three Linux workers when the dashboard marked them offline, with dated results from my Windows and Linux lab." />
         <meta name="author" content="Micheal Breedlove" />
         <title>Status | Micheal Breedlove — Cybersecurity &amp; Infrastructure Portfolio</title>
         <meta property="og:image" content="https://www.michealbreedlove.com/assets/og/mb-lab.png" />
@@ -16,12 +16,12 @@
         <meta name="twitter:image:alt" content="Micheal Breedlove, monitoring and recovery across four Windows and Linux nodes." />
         <link rel="canonical" href="https://www.michealbreedlove.com/status.html" />
         <meta property="og:title" content="Infrastructure Status - Micheal Breedlove" />
-        <meta property="og:description" content="Infrastructure metrics for a 4-node AI cluster with SRE automation — node health, SLOs, backups, and orchestration status." />
+        <meta property="og:description" content="Dated DNS and reachability checks for my Windows and Linux lab, plus historical reliability and recovery results." />
         <meta property="og:url" content="https://www.michealbreedlove.com/status.html" />
         <meta property="og:type" content="website" />
 
         <meta name="twitter:title" content="Infrastructure Status - Micheal Breedlove" />
-        <meta name="twitter:description" content="Infrastructure metrics for a 4-node AI cluster with SRE automation — node health, SLOs, backups, and orchestration status." />
+        <meta name="twitter:description" content="Dated DNS and reachability checks for my Windows and Linux lab, plus historical reliability and recovery results." />
 
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,7 +43,7 @@
             <div class="container px-5 my-5">
                 <div class="text-center mb-5">
                     <h1 class="display-5 fw-bolder mb-0"><span class="text-gradient d-inline">Lab status snapshot</span></h1>
-                    <p class="lead fw-light text-muted mt-2">Published checks from a personal lab. Reliability and backup figures are historical measurements from March 2026.</p>
+                    <p class="lead fw-light text-muted mt-2">I check each worker’s name and network response separately. A failed lookup used to show up as an outage.</p>
                     <p class="small text-muted">Node check · <span id="page-updated">—</span> <span id="page-updated-age"></span></p>
                 </div>
 
@@ -55,20 +55,31 @@
                             <div class="card-body p-4 text-center">
                                 <span id="overall-dot" class="d-inline-block rounded-circle bg-secondary me-2" style="width:12px;height:12px;"></span>
                                 <span id="overall-status" class="fw-bolder">Snapshot pending</span>
-                                <div class="small mt-2">The weekly check counts Jasper locally. For the other three, it checks the name first and then sends a ping. A missing reply can also mean that a route or firewall blocked the check.</div>
-                                <details class="small mt-2"><summary>What changed since the December 14 snapshot?</summary>
-                                    <p class="mt-2 mb-0">On December 14, 2026, only the collector was confirmed. The old check combined name lookup failures and unanswered pings. On December 20 I verified the DNS records for all three workers. Each private address led to a name that resolved back to the same address. That check ran without permission to send pings, so it left reachability unconfirmed.</p>
-                                    <p class="mt-2 mb-0">The collector now reports those steps separately. It keeps internal addresses and DNS names private. <a href="https://github.com/MichealBreedlove/Michealbreedlove.com/blob/main/scripts/Probe-DashboardNode.ps1">See the check</a> and <a href="https://github.com/MichealBreedlove/Michealbreedlove.com/blob/main/scripts/tests/Test-DashboardRefresh.ps1">its tests</a>.</p>
+                                <div id="overall-note" class="small mt-2" style="display:none;"></div>
+                                <div id="cd-nodes-list" class="row g-3 small mt-1 mb-3 text-start"></div>
+                                <div class="small text-muted">Jasper runs the check locally. An unanswered ping can also mean a firewall or network route blocked the reply.</div>
+                            </div>
+                        </div>
+
+                        <div class="card shadow border-0 rounded-4 mb-4" id="worker-check">
+                            <div class="card-body p-4">
+                                <h2 class="h5 fw-bolder mb-2">Why did three workers look offline?</h2>
+                                <p class="small text-muted mb-2">Troubleshooting notes · December 21, 2026 · Pacific time</p>
+                                <p>On December 14 the dashboard marked all three workers offline. The old check gave the same result for a failed name lookup and a missed ping. I found that the saved names no longer resolved.</p>
+                                <p>At 12:37 a.m. I verified all three worker addresses. For each address I looked up the name, then checked that the name led back to the same address. The collector couldn’t send pings during that check.</p>
+                                <p class="mb-2">A separate monitor reached Nova at 12:35 a.m. Mira and Orin remained unconfirmed.</p>
+                                <details class="small mt-2"><summary>How the collector verifies a name</summary>
+                                    <p class="mt-2 mb-0">If a saved name returns no address, the collector looks for one unambiguous local alias. It accepts the alias only if the reverse DNS lookup returns one name and that name resolves to the original private address.</p>
+                                    <p class="mt-2 mb-0">The public report omits internal addresses and DNS names. <a href="https://github.com/MichealBreedlove/Michealbreedlove.com/blob/main/scripts/Probe-DashboardNode.ps1">Read the collector code</a> or <a href="https://github.com/MichealBreedlove/Michealbreedlove.com/blob/main/scripts/tests/Test-DashboardRefresh.ps1">review the tests</a>.</p>
                                 </details>
-                                <div id="overall-note" class="small text-muted mt-1" style="display:none;"></div>
-                                <div id="measured-note" class="small text-muted mt-1" style="display:none;"></div>
                             </div>
                         </div>
 
                         <!-- Infrastructure -->
                         <div class="card shadow border-0 rounded-4 mb-4">
                             <div class="card-body p-4">
-                                <h2 class="h5 fw-bolder mb-4"><i class="bi bi-hdd-rack text-primary me-2"></i>Infrastructure</h2>
+                                <h2 class="h5 fw-bolder mb-4"><i class="bi bi-hdd-rack text-primary me-2"></i>Original lab hardware</h2>
+                                <p class="small text-muted">The lab started with the four machines below. I later consolidated the Linux workers, so I now track each worker separately from its physical host.</p>
                                 <div class="row g-3">
                                     <div class="col-6 col-md-3 text-center">
                                         <div class="display-6 fw-bolder text-primary">4</div>
@@ -116,7 +127,7 @@
                         <!-- Reliability -->
                         <div class="card shadow border-0 rounded-4 mb-4">
                             <div class="card-body p-4">
-                                <h2 class="h5 fw-bolder mb-4"><i class="bi bi-shield-check text-primary me-2"></i>Reliability</h2>
+                                <h2 class="h5 fw-bolder mb-4"><i class="bi bi-shield-check text-primary me-2"></i>Reliability · March 2026</h2>
                                 <div class="row g-3">
                                     <div class="col-6 col-md-3 text-center">
                                         <div class="display-6 fw-bolder text-primary">6</div>
@@ -127,8 +138,8 @@
                                         <div class="small text-muted"><a href="/assets/proof/test-report.md">Suites in March test report</a></div>
                                     </div>
                                     <div class="col-6 col-md-3 text-center">
-                                        <div class="display-6 fw-bolder text-success">0</div>
-                                        <div class="small text-muted">Open at March snapshot</div>
+                                        <div class="display-6 fw-bolder text-primary">1</div>
+                                        <div class="small text-muted"><a href="/assets/proof/incident-timeline.md">Incident with a published timeline</a></div>
                                     </div>
                                     <div class="col-6 col-md-3 text-center">
                                         <div class="display-6 fw-bolder text-primary">13m</div>
@@ -156,7 +167,7 @@
                         <!-- Security & Backups -->
                         <div class="card shadow border-0 rounded-4 mb-4">
                             <div class="card-body p-4">
-                                <h2 class="h5 fw-bolder mb-4"><i class="bi bi-lock text-primary me-2"></i>Security &amp; Backups</h2>
+                                <h2 class="h5 fw-bolder mb-4"><i class="bi bi-lock text-primary me-2"></i>Security and backups · March 2026</h2>
                                 <div class="row g-3">
                                     <div class="col-6 col-md-3 text-center">
                                         <div class="display-6 fw-bolder text-primary">11</div>
@@ -177,7 +188,7 @@
                                 </div>
                                 <hr class="my-3" />
                                 <div class="small text-muted">
-                                    Daily automated backups with CI-enforced secret scanning. Last verified weekly snapshot: <span id="backup-snapshot">—</span>.
+                                    The backup policy included daily runs and automated secret scanning. The last recorded weekly snapshot was on <span id="backup-snapshot">—</span>.
                                 </div>
                             </div>
                         </div>
@@ -185,31 +196,22 @@
                         <!-- Cluster Orchestration (dynamic) -->
                         <div class="card shadow border-0 rounded-4 mb-4">
                             <div class="card-body p-4">
-                                <h2 class="h5 fw-bolder mb-4"><i class="bi bi-cpu text-primary me-2"></i>Cluster Orchestration</h2>
+                                <h2 class="h5 fw-bolder mb-4"><i class="bi bi-cpu text-primary me-2"></i>Job scheduling and recovery</h2>
+                                <div id="measured-note" class="small text-muted mb-3" style="display:none;"></div>
                                 <div id="cluster-dash-loading" class="text-center text-muted py-3">
                                     <div class="spinner-border spinner-border-sm me-2" role="status"></div>Loading cluster data...
                                 </div>
                                 <div id="cluster-dash" style="display:none;">
                                     <div class="row g-3 mb-3">
-                                        <div class="col-6 col-md-3 text-center">
-                                            <div id="cd-nodes" class="display-6 fw-bolder text-primary">—</div>
-                                            <div class="small text-muted">Confirmed at last check</div>
-                                        </div>
-                                        <div class="col-6 col-md-3 text-center">
-                                            <div id="cd-status" class="display-6 fw-bolder text-muted">—</div>
-                                            <div class="small text-muted">Reachability</div>
-                                        </div>
-                                        <div class="col-6 col-md-3 text-center">
+                                        <div class="col-6 text-center">
                                             <div id="cd-completed" class="display-6 fw-bolder text-primary">—</div>
                                             <div class="small text-muted">Jobs (24h)</div>
                                         </div>
-                                        <div class="col-6 col-md-3 text-center">
+                                        <div class="col-6 text-center">
                                             <div id="cd-docs" class="display-6 fw-bolder text-primary">—</div>
                                             <div class="small text-muted">Shared Documents</div>
                                         </div>
                                     </div>
-                                    <hr class="my-3" />
-                                    <div id="cd-nodes-list" class="row g-2 small mb-3"></div>
                                     <hr class="my-3" />
                                     <div class="row g-2 small">
                                         <div class="col-md-6">
@@ -287,7 +289,7 @@
                                 <span class="proof-sep">&middot;</span>
                                 <a href="/proof.html">Proof Pack</a>
                             </div>
-                            <p class="small text-muted mt-3">Metrics reflect lab measurements. Sensitive details redacted.</p>
+                            <p class="small text-muted mt-3">The public snapshot omits private network details.</p>
                         </div>
 
                     </div>
@@ -305,12 +307,15 @@
             fetch('/assets/cluster/dashboard-data.json')
                 .then(r => r.json())
                 .then(d => {
-                    const unverified = d.nodes.filter(n => n.status === 'Unresolved' || n.status === 'Probe unavailable').length;
-                    const legacyPartial = d.nodes.some(n => n.status === 'Offline' && !n.resolution);
+                    const workers = d.nodes.filter(n => n.name !== 'Jasper');
+                    const dnsVerified = n => ['Verified alias', 'Configured DNS'].includes(n.resolution);
+                    const verified = workers.filter(dnsVerified).length;
+                    const legacy = workers.some(n => !n.resolution);
+                    const noProbe = workers.filter(n => n.status === 'Probe unavailable').length;
                     if (d.last_updated) {
                         document.getElementById('overall-status').textContent =
-                            d.nodes_online + ' of ' + d.nodes_total + ' nodes confirmed at last check' +
-                            (unverified ? ' · ' + unverified + ' unverified' : legacyPartial ? ' · earlier check' : '');
+                            d.nodes_online + ' of ' + d.nodes_total + ' nodes confirmed by the ' +
+                            (legacy ? 'earlier check' : 'collector');
                         document.getElementById('overall-dot').className = 'd-inline-block rounded-circle me-2 ' + (d.nodes_online === d.nodes_total ? 'bg-success' : 'bg-warning');
                         const checked = new Date(d.last_updated.replace(/Z?$/, 'Z'));
                         const snapDate = new Intl.DateTimeFormat('en-US', {
@@ -325,22 +330,28 @@
                                 ageDays === 1 ? '(snapshot 1 day old)' :
                                 '(snapshot ' + ageDays + ' days old)';
                         }
-                        // Honest banner: don't claim "operational" from a stale snapshot
-                        if (legacyPartial && ageDays <= 21) {
-                            const note = document.getElementById('overall-note');
-                            note.textContent = 'This check used the earlier collector. A separate check on December 20, 2026 verified all three remote DNS records. Their current reachability is unknown.';
-                            note.style.display = 'block';
+                        const note = document.getElementById('overall-note');
+                        if (legacy) {
+                            note.textContent = 'The older collector combined name lookups and pings. I verified all three remote DNS records separately on December 21, 2026.';
+                        } else {
+                            const direct = workers.filter(n => n.resolution === 'Configured address').length;
+                            const names = workers.length - direct;
+                            const facts = [];
+                            if (names) facts.push('DNS verified ' + verified + ' of ' + names + (names === 1 ? ' worker name.' : ' worker names.'));
+                            if (direct) facts.push(direct + (direct === 1 ? ' worker used a configured address.' : ' workers used configured addresses.'));
+                            if (noProbe) facts.push('Ping was unavailable for ' + noProbe + (noProbe === 1 ? ' worker.' : ' workers.'));
+                            note.textContent = facts.join(' ');
                         }
+                        note.style.display = 'block';
                         if (ageDays > 21) {
                             document.getElementById('overall-dot').className = 'd-inline-block rounded-circle bg-secondary me-2';
                             document.getElementById('overall-status').textContent = 'Archived Snapshot';
-                            const note = document.getElementById('overall-note');
                             note.textContent = 'The last reachability check is archived (' + snapDate + ').';
                             note.style.display = 'block';
                         }
                     }
                     // Only node reachability is re-checked by the weekly refresh. Say so.
-                    if (d.metrics_measured_at && d.last_updated && d.metrics_measured_at !== d.last_updated.slice(0, 10)) {
+                    if (d.metrics_measured_at) {
                         const m = document.getElementById('measured-note');
                         m.textContent = 'Queue, document, routing, drill, reliability and backup figures were last measured on ' + d.metrics_measured_at + '.';
                         m.style.display = 'block';
@@ -350,17 +361,13 @@
                         (d.reliability && d.reliability.last_weekly_snapshot) || 'N/A';
                     document.getElementById('cluster-dash-loading').style.display = 'none';
                     document.getElementById('cluster-dash').style.display = 'block';
-                    document.getElementById('cd-nodes').textContent = d.nodes_online + '/' + d.nodes_total;
-                    const statusEl = document.getElementById('cd-status');
-                    statusEl.textContent = unverified ? 'Unknown' : d.nodes_online === d.nodes_total ? 'All' : d.nodes_online > 0 ? 'Partial' : 'None';
-                    statusEl.className = 'display-6 fw-bolder ' + (d.cluster_status === 'Healthy' ? 'text-success' : 'text-warning');
                     document.getElementById('cd-completed').textContent = d.queue.completed_24h;
                     document.getElementById('cd-docs').textContent = d.knowledge.shared_documents;
                     const nodesList = document.getElementById('cd-nodes-list');
                     d.nodes.forEach(n => {
                         const color = n.status === 'Online' ? 'success' : 'warning';
-                        const addressChecked = n.resolution === 'Verified alias' || n.resolution === 'Configured DNS';
-                        const label = n.status === 'Online' ? (n.name === 'Jasper' ? 'Local' : 'Ping answered') :
+                        const addressChecked = dnsVerified(n);
+                        const label = n.status === 'Online' ? (n.name === 'Jasper' ? 'Local' : n.resolution ? 'Ping answered' : 'Reported online') :
                             n.status === 'Unresolved' ? 'Name unverified' :
                             n.status === 'Probe unavailable' ? 'Ping unavailable' :
                             n.status === 'No reply' ? 'No ping reply' : 'Unconfirmed';
@@ -371,7 +378,7 @@
                         const dot = document.createElement('span');
                         dot.className = 'd-inline-block rounded-circle bg-' + color + ' me-2';
                         dot.style.cssText = 'width:8px;height:8px;';
-                        heading.append(dot, n.name + ' · ' + (addressChecked ? 'DNS verified · ' : '') + label);
+                        heading.append(dot, n.name + ' · ' + (addressChecked ? 'DNS verified · ' : n.resolution === 'Configured address' ? 'Direct address · ' : '') + label);
                         const role = document.createElement('div');
                         role.className = 'text-muted ms-3';
                         role.textContent = n.role;

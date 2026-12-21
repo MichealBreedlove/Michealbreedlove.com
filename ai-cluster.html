@@ -209,9 +209,9 @@
           <div>
             <p class="kicker">Personal lab &nbsp; / &nbsp; IT operations</p>
             <h1>Inside my four-node lab</h1>
-            <p class="lede">I run local AI jobs on a Windows workstation and three Linux hosts. When several jobs slowed down together, I traced the problem to the one GPU they shared.</p>
+            <p class="lede">I built this lab with a Windows workstation and three Linux hosts. When several jobs slowed down together, I traced the problem to the one GPU they shared.</p>
             <div class="quick"><a href="#lab-paths">Review the evidence <span aria-hidden="true">↓</span></a><a href="#network-map">Explore the network <span aria-hidden="true">↓</span></a></div>
-            <p class="repo"><a href="https://github.com/MichealBreedlove/Lab">Lab repository <span aria-hidden="true">↗</span></a><a href="#star">Scheduling decisions</a></p>
+            <p class="repo"><a href="https://github.com/MichealBreedlove/Lab">Lab repository <span aria-hidden="true">↗</span></a><a href="#star">Scheduling decisions</a><a href="/status.html#worker-check">Why three workers looked offline</a></p>
           </div>
           <section id="lab-tour" aria-label="Lab video and transcript">
             <figure>
@@ -221,11 +221,11 @@
                 <track kind="captions" label="English" srclang="en" src="/assets/demo/lab-tour.vtt">
                 <a href="/assets/demo/lab-tour.mp4">Watch the video</a>
               </video>
-              <figcaption id="video-note"><span id="slide-title">01:12 · Silent walkthrough</span><span id="slide-caption">Lab diagrams, an incident timeline and output from a local restore drill.</span></figcaption>
+              <figcaption id="video-note"><span id="slide-title">01:12 · Silent walkthrough</span><span id="slide-caption">The original lab layout, an incident timeline and results from a local restore drill.</span></figcaption>
             </figure>
             <div id="tour-links">
               <details id="chapters">
-                <summary>9 chapters and transcript</summary>
+                <summary>9 chapters and transcript · Original lab layout</summary>
                 <ol>
                   <li><a data-start="0" href="/assets/demo/lab-tour.mp4#t=0" aria-label="Play Inside my four-node lab at 00:00"><time datetime="PT0S">00:00</time> Inside my four-node lab</a><p>I use a Windows workstation and three Linux hosts to run jobs, trace slowdowns and test recovery.</p><p>A diagram shows the Windows coordinator connected to three workers. A shared GPU serves model requests.</p></li>
                   <li><a data-start="7" href="/assets/demo/lab-tour.mp4#t=7" aria-label="Play How a job moves at 00:07"><time datetime="PT7S">00:07</time> How a job moves</a><p>My scheduler checks each worker’s role, health and past results. A shared file tracks the job as it runs.</p><p>The coordinator routes a job through the shared queue. The three workers handle automation, network checks and analysis. The queue records whether a job is pending, running or complete.</p></li>
@@ -335,7 +335,7 @@
         <section class="block" id="network-map" aria-labelledby="network-heading">
           <p class="kicker">Network design</p>
           <h2 id="network-heading">Which machines need access?</h2>
-          <p class="explainer">I group traffic by purpose and allow specific services across VLANs. Choose a traffic type to highlight its devices, then select a machine to inspect its job.</p>
+          <p class="explainer">This map shows the original layout, before I consolidated the Linux workers. Choose a traffic type to highlight its devices, then select a machine to inspect its job.</p>
           <div id="node-diagram">
             <nav class="choices" aria-label="Choose traffic to trace" data-tabs="routes">
               <a href="#storage">File sharing</a>
@@ -377,7 +377,7 @@
               </nav>
               <div class="route-text">
                 <p id="storage"><strong>File sharing.</strong> The storage host provides TrueNAS shares to the other three machines over NFS or SMB. A worker can be online and still lose access to the shared job queue.</p>
-                <p id="management"><strong>Administration.</strong> All four machines use this segment. SSH keys authenticate administrative sessions, Ansible manages Linux workers and OpenClaw coordinates jobs.</p>
+                <p id="management"><strong>Administration.</strong> All four machines used this segment. SSH keys authenticate administrative sessions, Ansible manages Linux workers and OpenClaw coordinates jobs.</p>
                 <p id="inference"><strong>AI requests.</strong> The workstation and storage host exchange model files and requests to Ollama. Only the workstation provides GPU inference.</p>
                 <p id="devices"><strong>Device isolation.</strong> Cameras and sensors use a separate segment. They have no role in cluster administration, model requests or storage access.</p>
               </div>
@@ -393,11 +393,11 @@
               </div>
               <div id="utility">
                 <h3>Utility host <small>Core i7 · 16 GB RAM · Proxmox VE</small></h3>
-                <p>This node handles network checks and lightweight virtual machines. On Linux my Bash collector records service state and enabled systemd units so I can compare settings between captures. <a href="https://github.com/MichealBreedlove/Lab/blob/main/tools/backup/linux/lab-backup.sh">Linux state collector</a></p>
+                <p>I used this node for network checks and lightweight virtual machines. On Linux my Bash collector records service state and enabled systemd units so I can compare settings between captures. <a href="https://github.com/MichealBreedlove/Lab/blob/main/tools/backup/linux/lab-backup.sh">Linux state collector</a></p>
               </div>
               <div id="compute">
                 <h3>Compute host <small>Dual Xeon · 16 GB ECC RAM · Proxmox VE</small></h3>
-                <p>I route heavier CPU tasks here. This machine can work through an analysis job while the workstation handles model requests. Its CPU capacity doesn’t replace the shared GPU. <a href="https://github.com/MichealBreedlove/Lab#readme">Hardware inventory</a></p>
+                <p>I routed heavier CPU tasks here so this machine could work through an analysis job while the workstation handled model requests. Both still depended on the same GPU for inference. <a href="https://github.com/MichealBreedlove/Lab#readme">Hardware inventory</a></p>
               </div>
               <div id="iot">
                 <h3>Connected devices <small>Sensors and cameras · Separate VLAN</small></h3>
@@ -414,7 +414,7 @@
             <p>I use one JSON file per job so I can see which worker took it and whether it finished. A timeout can return a job to the queue. I still check the target machine before retrying a change, because the first attempt may have succeeded.</p>
             <p>Each node builds its own search index from shared files. I can rebuild one index locally. If the shared files disappear, I need a separate backup of the source data.</p>
           </div>
-          <details class="notes"><summary>How jobs move through the four machines</summary>
+          <details class="notes"><summary>How jobs move between the coordinator and workers</summary>
             <ol>
               <li>The scheduler weighs each worker’s role, recent results, job duration and availability.</li>
               <li>A worker picks up a pending job and records whether it completed or failed. The watchdog checks processes, mounted shares and local indexes.</li>
