@@ -1,0 +1,38 @@
+PRESS Farm | Eight containers of Kale Mix
+Micheal Breedlove  /  48 seconds  /  On-screen narration
+
+I recorded the PressFarm chef, harvest and receiving components locally. One test order passes through all three views. The test uses an isolated in-memory order in place of the restaurant database and email services. The delivery date, receipt time and signer are test data.
+
+00:00   Kitchen  /  Eight containers. One order.
+The PRESS kitchen needs Kale Mix for Tuesday. Follow the same order through all three roles.
+
+00:04   Kitchen  /  Check the size and quantity.
+The chef selects eight large containers and checks the delivery date before submitting.
+
+00:10   Kitchen  /  Order submitted.
+The kitchen sees eight containers in its order history. The line stays pending until the farm picks it.
+
+00:14   Farm  /  One crop on the pick list.
+I open Tuesday’s harvest list. All eight containers are for PRESS, so I can check off the whole crop.
+
+00:19   Farm  /  Picked and accounted for.
+One tap marks the crop harvested and checks the PRESS allocation. The order is ready to pack.
+
+00:23   Farm  /  Send to receiving.
+I confirm the handoff. The order moves to In Progress so the receiver can check what’s coming.
+
+00:27   Farm  /  Farm work complete.
+I mark the order fulfilled. The kitchen still needs to verify what arrived.
+
+00:31   Receiving  /  Eight ordered. Eight delivered.
+The receiver opens Tuesday’s delivery and checks the count before marking Kale Mix received.
+
+00:36   Receiving  /  Sign the receipt.
+With the line verified, the receiver enters a name and selects Close out.
+
+00:40   Receiving  /  The receipt is locked.
+The receipt shows who signed and when. After a reload, the checkmark is still locked.
+
+00:45   Closed  /  Eight requested. Eight received.
+The chef, farm and receiver all see the same quantity.
+

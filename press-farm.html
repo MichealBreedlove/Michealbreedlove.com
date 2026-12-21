@@ -125,7 +125,7 @@
                 stroke-width: 1.7;
             }
             .work-story .farm-flow strong { display: block; margin-bottom: .25rem; font-size: 1rem; }
-            #farm-demo {scroll-margin-top:1rem;margin-top:1.4rem;padding:0;border:0}
+            #farm-demo {scroll-margin-top:1rem}
             .farm-tour {margin:0;overflow:hidden;border-radius:14px;border:1px solid #cbd8d5;background:#fff}
             .farm-tour video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#142922}
             .farm-tour figcaption {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;padding:.65rem 1rem;font-size:.9rem;color:#304841}
@@ -143,7 +143,7 @@
             @media screen and (min-width:52rem) {
                 .work-story {width:min(100% - 3rem,64rem);padding-top:1.5rem}
                 .work-story .work-tools {margin-bottom:1.4rem}
-                .work-story>section:not(#farm-demo),.work-story>.work-links {max-width:49rem;margin-inline:auto}
+                .work-story>section:not(#farm-demo):not(#order-signoff),.work-story>.work-links {max-width:49rem;margin-inline:auto}
             }
             @media screen and (max-width:36rem) {
                 .work-story .work-tools {margin-bottom:1.2rem}
@@ -192,6 +192,34 @@
             #receiver-check .work-label {color:#0a5e48;letter-spacing:.09em}
 
             @media (max-width:420px) {#receiver-check :is(th,td) {padding:.66rem .1rem} #receiver-check th {font-size:.75rem} }
+            #order-signoff {scroll-margin-top:1rem;margin-top:1.55rem;padding:0;border:0}
+            #order-signoff .work-label,#farm-demo .work-label {color:#0a5e48;letter-spacing:.09em;margin-bottom:.35rem}
+            #order-signoff h2,#farm-demo h2 {margin-bottom:.55rem}
+            #order-signoff .signoff-intro,#farm-demo .tour-intro {max-width:76ch;margin:0 0 1rem}
+            #order-signoff .signoff-steps {
+                display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;
+                padding:0;margin:0;background:#f3f8f5;border-bottom:1px solid #d3e1da
+            }
+            #order-signoff .signoff-steps a {
+                display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.15rem .5rem;
+                padding:.65rem .45rem;min-height:2.85rem;height:100%;line-height:1.4;font-size:.9rem;
+                text-decoration:none;color:#164f42
+            }
+            #order-signoff .signoff-steps time {font-size:.8rem;font-variant-numeric:tabular-nums;color:#356455}
+            #order-signoff .signoff-steps a:hover {background:#e0f0e7;text-decoration:underline}
+            #order-signoff .signoff-steps a[aria-current] {background:#dceee5;box-shadow:inset 0 -3px #246451}
+            #order-signoff a:focus-visible {outline:3px solid #9e4907;outline-offset:-3px}
+            #order-signoff .signoff-note {margin: .9rem 0 0;max-width:82ch;line-height:1.6}
+            #farm-demo {margin-top:2rem;padding-top:1.65rem;border-top:1px solid #d7e0ea}
+            @media screen and (max-width:44rem) {
+                #order-signoff .signoff-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+                #order-signoff .signoff-steps a {justify-content:flex-start;padding-left:.8rem}
+            }
+            @media screen and (max-width:36rem) {
+                #order-signoff .farm-tour {margin-inline:-.65rem}
+                #farm-demo > :is(.work-label,h2,.tour-intro) {margin-inline:.65rem}
+            }
+            @media print {#order-signoff .signoff-steps {display:none}}
         </style>
     <link rel="stylesheet" href="/css/portfolio.css">
     </head>
@@ -210,8 +238,35 @@
                     <p class="work-intro">I built PressFarm.io and use it every day to run the farm and supply the kitchens at PRESS and Understudy. It turns kitchen orders into harvest lists and shows the receiving team what to check when a delivery arrives.</p>
                 </header>
 
+                <section id="order-signoff" aria-labelledby="signoff-heading">
+                    <p class="work-label">One test order &nbsp; / &nbsp; 48 seconds</p>
+                    <h2 id="signoff-heading">Eight containers of kale, from checkout to sign-off</h2>
+                    <p class="signoff-intro">The chef orders eight large containers of Kale Mix. I check off the harvest, send the order to receiving and mark it fulfilled. The receiver verifies the count and signs. After a reload, the receipt stays locked.</p>
+                    <figure class="farm-tour">
+                        <video id="signoff-player" controls playsinline preload="none" width="1280" height="720" poster="/assets/demo/press-farm-signoff.webp" aria-labelledby="signoff-heading" aria-describedby="signoff-context">
+                            <source src="/assets/demo/press-farm-signoff.mp4" type="video/mp4">
+                            <track kind="captions" src="/assets/demo/press-farm-signoff.vtt" srclang="en" label="English">
+                            <a href="/assets/demo/press-farm-signoff.mp4">Watch the test order through sign-off</a>
+                        </video>
+                        <ol class="signoff-steps" aria-label="Jump to a step in the test order">
+                            <li><a href="/assets/demo/press-farm-signoff.mp4#t=0" data-start="0"><time datetime="PT0S">00:00</time>Order</a></li>
+                            <li><a href="/assets/demo/press-farm-signoff.mp4#t=14" data-start="14"><time datetime="PT14S">00:14</time>Harvest</a></li>
+                            <li><a href="/assets/demo/press-farm-signoff.mp4#t=31" data-start="31"><time datetime="PT31S">00:31</time>Receive</a></li>
+                            <li><a href="/assets/demo/press-farm-signoff.mp4#t=40" data-start="40"><time datetime="PT40S">00:40</time>Sign off</a></li>
+                        </ol>
+                        <figcaption>
+                            <span>00:48 &nbsp;·&nbsp; English captions</span>
+                            <a href="/assets/demo/press-farm-signoff.txt">Read transcript</a>
+                            <a href="/assets/demo/press-farm-signoff.mp4" download="PressFarm-order-signoff.mp4">Download MP4</a>
+                        </figcaption>
+                    </figure>
+                    <p id="signoff-context" class="work-note signoff-note">I ran the actual PressFarm screens locally with email disabled. The test order stayed on my computer, separate from the restaurants’ production database.</p>
+                </section>
+
                 <section id="farm-demo" aria-labelledby="tour-heading">
-                    <h2 id="tour-heading" class="visually-hidden">From a chef’s order to receiving</h2>
+                    <p class="work-label">PressFarm.io &nbsp; / &nbsp; On the farm</p>
+                    <h2 id="tour-heading">Inside the app our two kitchens use</h2>
+                    <p class="tour-intro">This recording from PressFarm.io follows a December delivery and shows how I manage availability, record extras and review farm reports.</p>
                     <figure class="farm-tour">
                         <video id="farm-player" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/demo/press-farm-poster.webp?v=6352ffb6c9" aria-label="From a chef’s order to receiving" aria-describedby="tour-caption">
                             <source src="/assets/demo/press-farm-demo.mp4?v=6352ffb6c9" type="video/mp4">
@@ -390,6 +445,41 @@
       if (play) play.catch(() => { /* The native controls remain available. */ });
     });
   });
+})();
+        </script>
+        <script>
+(() => {
+  const video = document.getElementById('signoff-player');
+  if (!video || typeof video.play !== 'function') return;
+  const steps = Array.from(document.querySelectorAll('#order-signoff .signoff-steps a[data-start]'));
+  function showStep() {
+    steps.forEach((link, i) => {
+      const next = steps[i + 1];
+      if (video.currentTime >= Number(link.dataset.start) && (!next || video.currentTime < Number(next.dataset.start))) {
+        link.setAttribute('aria-current', 'step');
+      } else link.removeAttribute('aria-current');
+    });
+  }
+  video.addEventListener('timeupdate', showStep);
+  video.addEventListener('seeked', showStep);
+  steps.forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || video.error) return;
+      const start = Number(link.dataset.start);
+      if (!Number.isFinite(start) || start < 0) return;
+      video.currentTime = start;
+      event.preventDefault();
+      video.focus({preventScroll:true});
+      video.scrollIntoView({block:'center',behavior:'auto'});
+      const playing = video.play();
+      if (playing) playing.catch(() => { /* Native controls remain available. */ });
+    });
+  });
+  const tour = document.getElementById('farm-player');
+  if (tour) {
+    video.addEventListener('play', () => { if (!tour.paused) tour.pause(); });
+    tour.addEventListener('play', () => { if (!video.paused) video.pause(); });
+  }
 })();
         </script>
     </body>
