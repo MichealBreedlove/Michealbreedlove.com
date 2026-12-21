@@ -23,6 +23,11 @@ async function run(data) {
   let old = await run(scenario);
   assert.ok(old['overall-status'].textContent.includes('earlier check'));
   assert.equal(old['cd-nodes-list'].children.length,4);
+  assert.ok(old['overall-note'].textContent.includes('three remote DNS records'));
+  const pacific = await run({...scenario,last_updated:'2026-12-21T06:42:49'});
+  assert.match(pacific['page-updated'].textContent, /Dec 20, 2026.*10:42.*PM.*PST/);
+  const summer = await run({...scenario,last_updated:'2026-07-10T07:12:00Z'});
+  assert.match(summer['page-updated'].textContent,/Jul 10, 2026.*12:12.*AM.*PDT/);
   assert.ok(JSON.stringify(old['cd-nodes-list']).includes('Unconfirmed'));
   scenario.nodes.forEach((n,i)=>{n.status=['Online','Probe unavailable','No reply','Unresolved'][i]; n.resolution=['Local','Verified alias','Configured DNS','Unverified'][i]});
   let current = await run(scenario);
