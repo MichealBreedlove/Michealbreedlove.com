@@ -44,7 +44,7 @@
                 <div class="text-center mb-5">
                     <h1 class="display-5 fw-bolder mb-0"><span class="text-gradient d-inline">Lab status snapshot</span></h1>
                     <p class="lead fw-light text-muted mt-2">Published checks from a personal lab. Reliability and backup figures are historical measurements from March 2026.</p>
-                    <p class="small text-muted">Node check: <span id="page-updated">—</span> <span id="page-updated-age"></span></p>
+                    <p class="small text-muted">Node check · <span id="page-updated">—</span> <span id="page-updated-age"></span></p>
                 </div>
 
                 <div class="row justify-content-center">
@@ -55,10 +55,10 @@
                             <div class="card-body p-4 text-center">
                                 <span id="overall-dot" class="d-inline-block rounded-circle bg-secondary me-2" style="width:12px;height:12px;"></span>
                                 <span id="overall-status" class="fw-bolder">Snapshot pending</span>
-                                <div class="small mt-2">The weekly check counts this computer locally. For the other three, it checks the name first and then sends a ping. A missing reply can also mean that a route or firewall blocked the check.</div>
+                                <div class="small mt-2">The weekly check counts Jasper locally. For the other three, it checks the name first and then sends a ping. A missing reply can also mean that a route or firewall blocked the check.</div>
                                 <details class="small mt-2"><summary>What changed since the December 14 snapshot?</summary>
                                     <p class="mt-2 mb-0">On December 14, 2026, only the collector was confirmed. The old check combined name lookup failures and unanswered pings. On December 20 I verified the DNS records for all three workers. Each private address led to a name that resolved back to the same address. That check ran without permission to send pings, so it left reachability unconfirmed.</p>
-                                    <p class="mt-2 mb-0">The collector now reports those steps separately. It keeps internal addresses and DNS names private.</p>
+                                    <p class="mt-2 mb-0">The collector now reports those steps separately. It keeps internal addresses and DNS names private. <a href="https://github.com/MichealBreedlove/Michealbreedlove.com/blob/main/scripts/Probe-DashboardNode.ps1">See the check</a> and <a href="https://github.com/MichealBreedlove/Michealbreedlove.com/blob/main/scripts/tests/Test-DashboardRefresh.ps1">its tests</a>.</p>
                                 </details>
                                 <div id="overall-note" class="small text-muted mt-1" style="display:none;"></div>
                                 <div id="measured-note" class="small text-muted mt-1" style="display:none;"></div>
@@ -312,16 +312,25 @@
                             d.nodes_online + ' of ' + d.nodes_total + ' nodes confirmed at last check' +
                             (unverified ? ' · ' + unverified + ' unverified' : legacyPartial ? ' · earlier check' : '');
                         document.getElementById('overall-dot').className = 'd-inline-block rounded-circle me-2 ' + (d.nodes_online === d.nodes_total ? 'bg-success' : 'bg-warning');
-                        const snapDate = d.last_updated.slice(0, 10);
+                        const checked = new Date(d.last_updated.replace(/Z?$/, 'Z'));
+                        const snapDate = new Intl.DateTimeFormat('en-US', {
+                            timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric',
+                            hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+                        }).format(checked);
                         document.getElementById('page-updated').textContent = snapDate;
-                        const ageDays = Math.floor((Date.now() - new Date(d.last_updated + 'Z').getTime()) / 86400000);
+                        const ageDays = Math.floor((Date.now() - checked.getTime()) / 86400000);
                         if (ageDays >= 0) {
                             document.getElementById('page-updated-age').textContent =
-                                ageDays === 0 ? '(snapshot from today)' :
+                                ageDays === 0 ? '(within 24 hours)' :
                                 ageDays === 1 ? '(snapshot 1 day old)' :
                                 '(snapshot ' + ageDays + ' days old)';
                         }
                         // Honest banner: don't claim "operational" from a stale snapshot
+                        if (legacyPartial && ageDays <= 21) {
+                            const note = document.getElementById('overall-note');
+                            note.textContent = 'This check used the earlier collector. A separate check on December 20, 2026 verified all three remote DNS records. Their current reachability is unknown.';
+                            note.style.display = 'block';
+                        }
                         if (ageDays > 21) {
                             document.getElementById('overall-dot').className = 'd-inline-block rounded-circle bg-secondary me-2';
                             document.getElementById('overall-status').textContent = 'Archived Snapshot';
@@ -333,8 +342,7 @@
                     // Only node reachability is re-checked by the weekly refresh. Say so.
                     if (d.metrics_measured_at && d.last_updated && d.metrics_measured_at !== d.last_updated.slice(0, 10)) {
                         const m = document.getElementById('measured-note');
-                        m.textContent = 'Node reachability was checked on ' + d.last_updated.slice(0, 10) +
-                            '. Queue, document, routing, drill, reliability and backup figures were last measured on ' + d.metrics_measured_at + '.';
+                        m.textContent = 'Queue, document, routing, drill, reliability and backup figures were last measured on ' + d.metrics_measured_at + '.';
                         m.style.display = 'block';
                         
                     }
