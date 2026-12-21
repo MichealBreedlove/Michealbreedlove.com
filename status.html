@@ -55,8 +55,11 @@
                             <div class="card-body p-4 text-center">
                                 <span id="overall-dot" class="d-inline-block rounded-circle bg-secondary me-2" style="width:12px;height:12px;"></span>
                                 <span id="overall-status" class="fw-bolder">Snapshot pending</span>
-                                <div class="small mt-2">The weekly collector counts its own machine locally and pings the other three. A missing reply can have several causes, including name resolution, routing or a blocked ping. This check cannot establish whether a machine is powered off.</div>
-                                <details class="small mt-2"><summary>Follow-up on December 19, 2026</summary><p class="mt-2 mb-0">A separate check could not resolve the three remote names from the environment available for testing. The published measurement is unchanged. The next step is to verify name resolution from the collector before checking individual services.</p></details>
+                                <div class="small mt-2">The weekly check counts this computer locally. For the other three, it checks the name first and then sends a ping. A missing reply can also mean that a route or firewall blocked the check.</div>
+                                <details class="small mt-2"><summary>What changed since the December 14 snapshot?</summary>
+                                    <p class="mt-2 mb-0">On December 14, 2026, only the collector was confirmed. The old check combined name lookup failures and unanswered pings. On December 20 I verified the DNS records for all three workers. Each private address led to a name that resolved back to the same address. That check ran without permission to send pings, so it left reachability unconfirmed.</p>
+                                    <p class="mt-2 mb-0">The collector now reports those steps separately. It keeps internal addresses and DNS names private.</p>
+                                </details>
                                 <div id="overall-note" class="small text-muted mt-1" style="display:none;"></div>
                                 <div id="measured-note" class="small text-muted mt-1" style="display:none;"></div>
                             </div>
@@ -190,7 +193,7 @@
                                     <div class="row g-3 mb-3">
                                         <div class="col-6 col-md-3 text-center">
                                             <div id="cd-nodes" class="display-6 fw-bolder text-primary">—</div>
-                                            <div class="small text-muted">Reachable at last check</div>
+                                            <div class="small text-muted">Confirmed at last check</div>
                                         </div>
                                         <div class="col-6 col-md-3 text-center">
                                             <div id="cd-status" class="display-6 fw-bolder text-muted">—</div>
@@ -302,8 +305,12 @@
             fetch('/assets/cluster/dashboard-data.json')
                 .then(r => r.json())
                 .then(d => {
+                    const unverified = d.nodes.filter(n => n.status === 'Unresolved' || n.status === 'Probe unavailable').length;
+                    const legacyPartial = d.nodes.some(n => n.status === 'Offline' && !n.resolution);
                     if (d.last_updated) {
-                        document.getElementById('overall-status').textContent = d.nodes_online + ' of ' + d.nodes_total + ' nodes reachable at last check';
+                        document.getElementById('overall-status').textContent =
+                            d.nodes_online + ' of ' + d.nodes_total + ' nodes confirmed at last check' +
+                            (unverified ? ' · ' + unverified + ' unverified' : legacyPartial ? ' · earlier check' : '');
                         document.getElementById('overall-dot').className = 'd-inline-block rounded-circle me-2 ' + (d.nodes_online === d.nodes_total ? 'bg-success' : 'bg-warning');
                         const snapDate = d.last_updated.slice(0, 10);
                         document.getElementById('page-updated').textContent = snapDate;
@@ -337,17 +344,31 @@
                     document.getElementById('cluster-dash').style.display = 'block';
                     document.getElementById('cd-nodes').textContent = d.nodes_online + '/' + d.nodes_total;
                     const statusEl = document.getElementById('cd-status');
-                    statusEl.textContent = d.nodes_online === d.nodes_total ? 'All' : d.nodes_online > 0 ? 'Partial' : 'None';
+                    statusEl.textContent = unverified ? 'Unknown' : d.nodes_online === d.nodes_total ? 'All' : d.nodes_online > 0 ? 'Partial' : 'None';
                     statusEl.className = 'display-6 fw-bolder ' + (d.cluster_status === 'Healthy' ? 'text-success' : 'text-warning');
                     document.getElementById('cd-completed').textContent = d.queue.completed_24h;
                     document.getElementById('cd-docs').textContent = d.knowledge.shared_documents;
                     const nodesList = document.getElementById('cd-nodes-list');
                     d.nodes.forEach(n => {
                         const color = n.status === 'Online' ? 'success' : 'warning';
-                        const label = n.status !== 'Online' ? 'No reply' : n.name === 'Jasper' ? 'Local' : 'Reply';
-                        nodesList.innerHTML += '<div class="col-md-6"><div class="d-flex justify-content-between py-1">' +
-                            '<span><span class="d-inline-block rounded-circle bg-' + color + ' me-2" style="width:8px;height:8px;"></span>' + n.name + ' · ' + label + '</span>' +
-                            '<span class="text-muted">' + n.role + '</span></div></div>';
+                        const addressChecked = n.resolution === 'Verified alias' || n.resolution === 'Configured DNS';
+                        const label = n.status === 'Online' ? (n.name === 'Jasper' ? 'Local' : 'Ping answered') :
+                            n.status === 'Unresolved' ? 'Name unverified' :
+                            n.status === 'Probe unavailable' ? 'Ping unavailable' :
+                            n.status === 'No reply' ? 'No ping reply' : 'Unconfirmed';
+                        const item = document.createElement('div');
+                        item.className = 'col-md-6';
+                        const heading = document.createElement('div');
+                        heading.className = 'fw-semibold';
+                        const dot = document.createElement('span');
+                        dot.className = 'd-inline-block rounded-circle bg-' + color + ' me-2';
+                        dot.style.cssText = 'width:8px;height:8px;';
+                        heading.append(dot, n.name + ' · ' + (addressChecked ? 'DNS verified · ' : '') + label);
+                        const role = document.createElement('div');
+                        role.className = 'text-muted ms-3';
+                        role.textContent = n.role;
+                        item.append(heading, role);
+                        nodesList.append(item);
                     });
                     document.getElementById('cd-adaptive').innerHTML = d.orchestrator.adaptive_routing_enabled
                         ? '<span class="text-success">Enabled</span>' : '<span class="text-muted">Disabled</span>';

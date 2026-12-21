@@ -1,62 +1,66 @@
 {
-    "last_updated":  "2026-12-14T17:00:05",
-    "metrics_measured_at":  "2026-03-06",
-    "nodes":  [
-                  {
-                      "name":  "Jasper",
-                      "role":  "Coordinator & AI Inference",
-                      "status":  "Online"
-                  },
-                  {
-                      "name":  "Nova",
-                      "role":  "Automation & Monitoring",
-                      "status":  "Offline"
-                  },
-                  {
-                      "name":  "Mira",
-                      "role":  "Network Analysis & Auditing",
-                      "status":  "Offline"
-                  },
-                  {
-                      "name":  "Orin",
-                      "role":  "Deep Analysis & Validation",
-                      "status":  "Offline"
-                  }
-              ],
-    "nodes_online":  1,
-    "nodes_total":  4,
-    "cluster_status":  "Degraded",
-    "queue":  {
-                  "pending":  0,
-                  "active":  0,
-                  "completed_24h":  2
-              },
-    "knowledge":  {
-                      "shared_documents":  11,
-                      "cluster_configs":  5
-                  },
-    "orchestrator":  {
-                         "status":  "Active",
-                         "adaptive_routing_enabled":  true,
-                         "autonomous_tasks_enabled":  true
-                     },
-    "capabilities":  [
-                         "Health-aware job orchestration across four compute nodes",
-                         "Adaptive routing based on observed node performance",
-                         "Autonomous task generation with approval gates for risky operations",
-                         "Shared Markdown memory corpus with local semantic indexing per node",
-                         "Nightly automated knowledge curation and archival",
-                         "Weekly cluster health snapshots",
-                         "Monthly disaster recovery validation drills",
-                         "Portable recovery bundle for rapid cluster rebuilds",
-                         "Self-healing runtime watchdog with automated incident response",
-                         "File-based durable job queue with retry and timeout handling",
-                         "ZFS snapshot-backed storage with 15-minute, daily, and weekly retention"
-                     ],
-    "reliability":  {
-                        "last_weekly_snapshot":  "2026-03-06",
-                        "last_dr_drill":  "2026-03-06",
-                        "snapshots_active":  true,
-                        "recovery_bundle":  true
-                    }
+  "last_updated": "2026-12-21T06:42:49",
+  "metrics_measured_at": "2026-03-06",
+  "nodes": [
+    {
+      "name": "Jasper",
+      "role": "Coordinator & AI Inference",
+      "status": "Online",
+      "resolution": "Local"
+    },
+    {
+      "name": "Nova",
+      "role": "Automation & Monitoring",
+      "status": "Probe unavailable",
+      "resolution": "Verified alias"
+    },
+    {
+      "name": "Mira",
+      "role": "Network Analysis & Auditing",
+      "status": "Probe unavailable",
+      "resolution": "Verified alias"
+    },
+    {
+      "name": "Orin",
+      "role": "Deep Analysis & Validation",
+      "status": "Probe unavailable",
+      "resolution": "Verified alias"
+    }
+  ],
+  "nodes_online": 1,
+  "nodes_total": 4,
+  "cluster_status": "Unverified",
+  "queue": {
+    "pending": 0,
+    "active": 0,
+    "completed_24h": 2
+  },
+  "knowledge": {
+    "shared_documents": 11,
+    "cluster_configs": 5
+  },
+  "orchestrator": {
+    "status": "Active",
+    "adaptive_routing_enabled": true,
+    "autonomous_tasks_enabled": true
+  },
+  "capabilities": [
+    "Health-aware job orchestration across four compute nodes",
+    "Adaptive routing based on observed node performance",
+    "Autonomous task generation with approval gates for risky operations",
+    "Shared Markdown memory corpus with local semantic indexing per node",
+    "Nightly automated knowledge curation and archival",
+    "Weekly cluster health snapshots",
+    "Monthly disaster recovery validation drills",
+    "Portable recovery bundle for rapid cluster rebuilds",
+    "Self-healing runtime watchdog with automated incident response",
+    "File-based durable job queue with retry and timeout handling",
+    "ZFS snapshot-backed storage with 15-minute, daily, and weekly retention"
+  ],
+  "reliability": {
+    "last_weekly_snapshot": "2026-03-06",
+    "last_dr_drill": "2026-03-06",
+    "snapshots_active": true,
+    "recovery_bundle": true
+  }
 }

@@ -1,55 +1,25 @@
 <#
 .SYNOPSIS
-    Regenerates assets/cluster/dashboard-data.json from live cluster state and
-    ships it to michealbreedlove.com via the squash-merge PR flow.
-
+    Collect the four-node portfolio snapshot on Windows PowerShell 5.1 or newer.
+    -NoShip reads the previous snapshot and returns the prospective JSON on stdout.
+    It does not sync, switch branches, write files, start a transcript or run gh.
 .DESCRIPTION
-    Designed to run unattended on Jasper (Windows) via Task Scheduler.
-
-    Pipeline:
-      1. Sync local clone to origin/main (handles stale index.lock).
-      2. Probe each cluster node for reachability.
-      3. Collect queue / knowledge metrics from configured paths, carrying
-         forward the previous snapshot's values for anything unavailable -
-         the script never publishes a broken or partial snapshot.
-      4. Write the new snapshot (schema matches what status.html reads).
-      5. Branch, commit, push, open a PR, squash-merge it, resync main.
-         (main rejects direct pushes; squash merge is the only allowed path.)
-
-    Configuration is read from %USERPROFILE%\.dashboard-refresh\config.json so
-    internal hostnames and filesystem paths never enter the public repo and
-    survive `git reset --hard`. See scripts/dashboard-refresh.config.sample.json.
-
-.NOTES
-    Compatible with Windows PowerShell 5.1 (Task Scheduler default).
-    Requires: git, gh (authenticated as MichealBreedlove).
-    Exit codes: 0 = shipped, 1 = fatal error (see log).
+    The scheduled task reads %USERPROFILE%\.dashboard-refresh\config.json.
+    Ship only the tracked dashboard snapshot from a clean, fast-forwardable main.
+    Private hostnames, aliases, paths, DNS answers and probe errors stay local.
 #>
-
 [CmdletBinding()]
 param(
     [string]$ConfigPath = (Join-Path $env:USERPROFILE '.dashboard-refresh\config.json'),
-    # Regenerate the JSON but skip commit/PR/merge - for testing.
     [switch]$NoShip
 )
-
 $ErrorActionPreference = 'Stop'
-
-# ---------------------------------------------------------------------------
-# Logging
-# ---------------------------------------------------------------------------
-$logDir = Join-Path $env:LOCALAPPDATA 'DashboardRefresh\logs'
-if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir -Force | Out-Null }
-$logFile = Join-Path $logDir ("refresh-{0}.log" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
-Start-Transcript -Path $logFile -Force | Out-Null
-
-# Keep the newest 20 logs.
-Get-ChildItem $logDir -Filter 'refresh-*.log' |
-    Sort-Object LastWriteTime -Descending |
-    Select-Object -Skip 20 |
-    Remove-Item -Force -ErrorAction SilentlyContinue
-
-function Write-Step { param([string]$Message) Write-Host ("[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $Message) }
+$script:RepoName = 'MichealBreedlove/Michealbreedlove.com'
+$script:Logging = $false
+function Write-Step {
+    param([string]$Message)
+    if (-not $NoShip) { Write-Host ("[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $Message) }
+}
 
 function Invoke-WithRetry {
     # Retries a script block up to $MaxAttempts with exponential backoff (2s, 4s, 8s, 16s).
@@ -80,12 +50,40 @@ function Invoke-Git {
     }
 }
 
+
+function Assert-DashboardCleanMain {
+    if (Test-Path -LiteralPath (Join-Path $script:RepoPath '.git\index.lock')) {
+        throw 'Git is locked. Leaving the checkout unchanged.'
+    }
+    if ((Invoke-Git rev-parse --abbrev-ref HEAD) -ne 'main') { throw 'The dashboard checkout must be on main.' }
+    if (Invoke-Git status --porcelain --untracked-files=all) { throw 'The checkout has local changes. Refresh stopped.' }
+    if ((Invoke-Git remote get-url origin) -notmatch '^(?:https://github\.com/|git@github\.com:)MichealBreedlove/Michealbreedlove\.com(?:\.git)?/?$') {
+        throw 'The dashboard origin does not match the portfolio repository.'
+    }
+}
+
+function Sync-DashboardMain {
+    Assert-DashboardCleanMain
+    Invoke-WithRetry -What 'git fetch' -Action { Invoke-Git fetch origin main }
+    Assert-DashboardCleanMain
+    Invoke-Git merge --ff-only origin/main
+    if ((Invoke-Git rev-parse HEAD) -ne (Invoke-Git rev-parse origin/main)) {
+        throw 'Local main has unpublished commits. Refresh stopped.'
+    }
+}
+
 try {
-    # -----------------------------------------------------------------------
+    if (-not $NoShip) {
+        $logDir = Join-Path $env:LOCALAPPDATA 'DashboardRefresh\logs'
+        if (-not (Test-Path -LiteralPath $logDir)) { New-Item -ItemType Directory -Path $logDir -Force | Out-Null }
+        $logFile = Join-Path $logDir ("refresh-{0}.log" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
+        Start-Transcript -Path $logFile -Force | Out-Null
+        $script:Logging = $true
+    }
     # Config
     # -----------------------------------------------------------------------
     $defaults = @{
-        repo_path  = 'C:\Users\mikej\Michealbreedlove.com'
+        repo_path  = (Join-Path $env:USERPROFILE 'Michealbreedlove.com')
         nodes      = @(
             @{ name = 'Jasper'; role = 'Coordinator & AI Inference';   host = 'localhost' },
             @{ name = 'Nova';   role = 'Automation & Monitoring';      host = 'nova' },
@@ -102,9 +100,9 @@ try {
         }
     }
 
-    if (Test-Path $ConfigPath) {
+    if (Test-Path -LiteralPath $ConfigPath) {
         Write-Step "Loading config from $ConfigPath"
-        $config = Get-Content $ConfigPath -Raw | ConvertFrom-Json
+        $config = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
     } else {
         Write-Step "No config at $ConfigPath - using built-in defaults (metrics carry forward from previous snapshot)"
         $config = New-Object psobject
@@ -126,67 +124,54 @@ try {
         param([string]$Name)
         $prop = $pathsConfig.PSObject.Properties[$Name]
         if ($null -eq $prop -or [string]::IsNullOrWhiteSpace($prop.Value)) { return $null }
-        if (-not (Test-Path $prop.Value)) {
-            Write-Step "WARNING: configured path '$Name' ($($prop.Value)) not found - carrying forward previous value"
+        if (-not (Test-Path -LiteralPath $prop.Value)) {
+            Write-Step "WARNING: configured path '$Name' not found - carrying forward previous value"
             return $null
         }
         return $prop.Value
     }
 
-    if (-not (Test-Path $script:RepoPath)) { throw "Repo path not found: $script:RepoPath" }
+    if (-not (Test-Path -LiteralPath $script:RepoPath)) { throw "Repo path not found: $script:RepoPath" }
     $jsonRelPath = 'assets/cluster/dashboard-data.json'
     $jsonPath    = Join-Path $script:RepoPath 'assets\cluster\dashboard-data.json'
 
     # -----------------------------------------------------------------------
-    # Sync repo to origin/main
-    # -----------------------------------------------------------------------
-    Write-Step "Syncing $script:RepoPath to origin/main"
-
-    # A remote session's mount can leave a stale index.lock the session can't remove.
-    $indexLock = Join-Path $script:RepoPath '.git\index.lock'
-    if ((Test-Path $indexLock) -and -not (Get-Process git -ErrorAction SilentlyContinue)) {
-        Write-Step "Removing stale index.lock"
-        Remove-Item $indexLock -Force
+    if (-not $NoShip) {
+        Sync-DashboardMain
+        $baseCommit = Invoke-Git rev-parse HEAD
     }
+    . (Join-Path $PSScriptRoot 'Probe-DashboardNode.ps1')
+    if (-not (Test-Path -LiteralPath $jsonPath)) { throw 'Previous snapshot not found.' }
+    $prev = Get-Content -LiteralPath $jsonPath -Raw | ConvertFrom-Json
 
-    Invoke-WithRetry -What 'git fetch' -Action { Invoke-Git fetch origin main }
-    Invoke-Git checkout main
-    # Never pull on main - squash merges make local history diverge; hard reset is the rule.
-    Invoke-Git reset --hard origin/main
-
-    # -----------------------------------------------------------------------
-    # Previous snapshot (carry-forward baseline)
-    # -----------------------------------------------------------------------
-    if (-not (Test-Path $jsonPath)) { throw "Previous snapshot not found: $jsonPath" }
-    $prev = Get-Content $jsonPath -Raw | ConvertFrom-Json
-
-    # -----------------------------------------------------------------------
-    # Probe nodes
-    # -----------------------------------------------------------------------
-    Write-Step "Probing cluster nodes"
+    # Publish only the fixed public labels and roles. Refuse missing, duplicate
+    # or extra entries rather than writing an incomplete or misleading snapshot.
+    if (@($nodesConfig).Count -ne $defaults.nodes.Count) { throw 'Expected exactly four dashboard nodes.' }
     $nodes = @()
-    foreach ($n in $nodesConfig) {
-        if ($n.host -eq 'localhost' -or $n.host -eq $env:COMPUTERNAME) {
-            $online = $true   # this script is running on it
-        } else {
-            $online = Test-Connection -ComputerName $n.host -Count 2 -Quiet -ErrorAction SilentlyContinue
+    foreach ($public in $defaults.nodes) {
+        $entry = @($nodesConfig | Where-Object { $_.name -eq $public.name })
+        if ($entry.Count -ne 1) { throw 'Each public label must have exactly one configured node.' }
+        $probe = Get-DashboardNodeProbe -Label $public.name -Target $entry[0].host
+        Write-Step ("  {0}: {1}, {2}" -f $public.name, $probe.resolution, $probe.status)
+        $nodes += [ordered]@{
+            name = $public.name
+            role = $public.role
+            status = $probe.status
+            resolution = $probe.resolution
         }
-        $status = if ($online) { 'Online' } else { 'Offline' }
-        Write-Step ("  {0} ({1}): {2}" -f $n.name, $n.host, $status)
-        $nodes += [ordered]@{ name = $n.name; role = $n.role; status = $status }
     }
     $nodesOnline = @($nodes | Where-Object { $_.status -eq 'Online' }).Count
-    $nodesTotal  = $nodes.Count
+    $nodesTotal = $nodes.Count
     $clusterStatus = if ($nodesOnline -eq $nodesTotal) { 'Healthy' }
-                     elseif ($nodesOnline -gt 0)       { 'Degraded' }
-                     else                              { 'Offline' }
+                     elseif (@($nodes | Where-Object { $_.status -in @('Unresolved', 'Probe unavailable') }).Count) { 'Unverified' }
+                     else { 'Partial' }
 
     # -----------------------------------------------------------------------
     # Queue metrics (file-based durable job queue)
     # -----------------------------------------------------------------------
     function Get-FileCount {
         param([string]$Path, [datetime]$Since)
-        $files = Get-ChildItem -Path $Path -File -ErrorAction SilentlyContinue
+        $files = Get-ChildItem -LiteralPath $Path -File -ErrorAction SilentlyContinue
         if ($PSBoundParameters.ContainsKey('Since')) {
             $files = $files | Where-Object { $_.LastWriteTime -ge $Since }
         }
@@ -211,9 +196,9 @@ try {
     $clusterConfigs = $prev.knowledge.cluster_configs
 
     $p = Get-ConfiguredPath 'knowledge_docs'
-    if ($p) { $sharedDocs = @(Get-ChildItem -Path $p -Filter '*.md' -File -Recurse -ErrorAction SilentlyContinue).Count }
+    if ($p) { $sharedDocs = @(Get-ChildItem -LiteralPath $p -Filter '*.md' -File -Recurse -ErrorAction SilentlyContinue).Count }
     $p = Get-ConfiguredPath 'cluster_configs'
-    if ($p) { $clusterConfigs = @(Get-ChildItem -Path $p -File -Recurse -ErrorAction SilentlyContinue).Count }
+    if ($p) { $clusterConfigs = @(Get-ChildItem -LiteralPath $p -File -Recurse -ErrorAction SilentlyContinue).Count }
 
     # -----------------------------------------------------------------------
     # Reliability
@@ -235,7 +220,7 @@ try {
     $lastWeeklySnapshot = $prev.reliability.last_weekly_snapshot
     $lastDrDrill = $prev.reliability.last_dr_drill
     $p = Get-ConfiguredPath 'dr_drill_marker'
-    if ($p) { $lastDrDrill = (Get-Item $p).LastWriteTime.ToString('yyyy-MM-dd') }
+    if ($p) { $lastDrDrill = (Get-Item -LiteralPath $p).LastWriteTime.ToString('yyyy-MM-dd') }
 
     # -----------------------------------------------------------------------
     # Build snapshot - schema must match status.html exactly.
@@ -275,66 +260,40 @@ try {
     $json = $snapshot | ConvertTo-Json -Depth 6
     $json = $json -replace '\\u0026', '&' -replace '\\u003c', '<' -replace '\\u003e', '>' -replace '\\u0027', "'"
     $json = $json + "`n"
-    [System.IO.File]::WriteAllText($jsonPath, $json, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Step ("Snapshot written: {0}/{1} nodes online, cluster {2}" -f $nodesOnline, $nodesTotal, $clusterStatus)
-
     if ($NoShip) {
-        Write-Step "-NoShip set - skipping commit/PR/merge. Repo left with local change."
-        exit 0
+        Write-Output $json
+        return
     }
 
-    # -----------------------------------------------------------------------
-    # Ship: branch -> commit -> push -> PR -> squash merge -> resync main
-    # -----------------------------------------------------------------------
-    $branch = "dashboard-refresh-{0}" -f (Get-Date -Format 'yyyyMMdd-HHmm')
-    Write-Step "Shipping on branch $branch"
-
+    # Recheck after probing. Never stage unrelated files or discard user work.
+    Assert-DashboardCleanMain
+    if ((Invoke-Git rev-parse HEAD) -ne $baseCommit) { throw 'Checkout changed while collecting measurements.' }
+    $branch = "dashboard-refresh-{0}" -f (Get-Date -Format 'yyyyMMdd-HHmmss')
     Invoke-Git checkout -b $branch
-    Invoke-Git add -A
-    Invoke-Git commit -m "chore: weekly status snapshot refresh ($today)"
-
+    [System.IO.File]::WriteAllText($jsonPath, $json, (New-Object System.Text.UTF8Encoding($false)))
+    $title = "chore: weekly status snapshot refresh ($today)"
+    Invoke-Git commit --only -m $title -- $jsonRelPath
     Invoke-WithRetry -What 'git push' -Action { Invoke-Git push -u origin $branch }
-
-    # The task does not run from inside the clone, so gh cannot infer the branch
-    # or read commits for --fill. Name the head and give the title explicitly.
-    & gh pr create --base main --head $branch --repo MichealBreedlove/Michealbreedlove.com `
-        --title "chore: weekly status snapshot refresh ($today)" `
-        --body "Automated weekly refresh of assets/cluster/dashboard-data.json (node reachability)."
-    if ($LASTEXITCODE -ne 0) { throw "gh pr create failed with code $LASTEXITCODE" }
-
-    # Merge commits are disabled repo-wide; squash is the allowed path. Retry
-    # briefly in case GitHub is still computing mergeability, then fall back to
-    # auto-merge (fires once required checks pass).
+    if (Invoke-Git status --porcelain --untracked-files=all) { throw 'Checkout changed after upload. Review before merging.' }
+    Invoke-Git checkout main
+    & gh pr create --base main --head $branch --repo $script:RepoName --title $title --body 'Weekly node checks. Private network data excluded.'
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create dashboard pull request.' }
     try {
         Invoke-WithRetry -What 'gh pr merge' -MaxAttempts 4 -Action {
-            & gh pr merge $branch --squash --delete-branch --repo MichealBreedlove/Michealbreedlove.com
-            if ($LASTEXITCODE -ne 0) { throw "gh pr merge exited with code $LASTEXITCODE" }
+            & gh pr merge $branch --squash --delete-branch --repo $script:RepoName
+            if ($LASTEXITCODE -ne 0) { throw 'Merge not ready.' }
         }
     } catch {
-        Write-Step "Direct merge failed - enabling auto-merge instead"
-        & gh pr merge $branch --squash --delete-branch --auto --repo MichealBreedlove/Michealbreedlove.com
-        if ($LASTEXITCODE -ne 0) { throw "gh pr merge --auto failed with code $LASTEXITCODE" }
+        & gh pr merge $branch --squash --auto --delete-branch --repo $script:RepoName
+        if ($LASTEXITCODE -ne 0) { throw 'Could not enable auto-merge.' }
+        Write-Step 'Merge queued. The previous snapshot remains live until required checks pass.'
     }
-
-    # After a squash merge never pull - always hard reset onto origin/main.
-    Invoke-Git checkout main
-    Invoke-WithRetry -What 'git fetch' -Action { Invoke-Git fetch origin main }
-    Invoke-Git reset --hard origin/main
-    # Drop the local branch if gh's --delete-branch didn't (it can't while checked
-    # out). EAP is relaxed first: with 'Stop', redirected native stderr throws.
-    $ErrorActionPreference = 'Continue'
-    & git -C $script:RepoPath branch -D $branch 2>$null
-    $ErrorActionPreference = 'Stop'
-
-    Write-Step "Done - snapshot shipped, main resynced."
-    exit 0
+    Sync-DashboardMain
+    Write-Step 'Refresh submitted. Main synchronized.'
 } catch {
-    Write-Step ("FATAL: {0}" -f $_.Exception.Message)
-    # Best effort: leave the clone in a clean state for the next run.
-    $ErrorActionPreference = 'Continue'
-    try { & git -C $script:RepoPath checkout main 2>$null } catch { }
-    try { & git -C $script:RepoPath reset --hard origin/main 2>$null } catch { }
+    if ($NoShip) { throw }
+    Write-Step ("Refresh stopped. Inspect the checkout before retrying. {0}" -f $_.Exception.Message)
     exit 1
 } finally {
-    Stop-Transcript | Out-Null
+    if ($script:Logging) { Stop-Transcript | Out-Null }
 }
